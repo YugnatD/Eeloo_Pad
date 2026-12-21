@@ -1,0 +1,158 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="p1" name="Façade + liaisons">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;Eeloo Pad v2 – découpage proposé&lt;/b&gt;&lt;br&gt;Positions vues de face, échelle ≈ 2 px/mm (repris de la carte v1). Vert = PCB de façade, bleu = carte mère (montée directement derrière l'écran), gris = éléments montés sur le boîtier (pas de PCB)." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="-60" width="760" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="panel" value="Façade du boîtier (≈ 352 × 228 mm)" style="rounded=1;arcSize=2;dashed=1;fillColor=none;strokeColor=#999999;verticalAlign=bottom;align=left;spacingLeft=110;fontColor=#999999;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="704" height="470" as="geometry"/>
+        </mxCell>
+        <mxCell id="top" value="&lt;b&gt;1. RANGÉE DU HAUT&lt;/b&gt; ≈ 300 × 30 mm&lt;br&gt;15 touches MX (ORB/SURF, SEA/EARTH, TGT/ORB, AG1–AG10, SAS, RCS) + 13 LED SK6812MINI-E&lt;br&gt;+ LIGHT / GEAR / BRAKE (extension en L) · 2 × PCA9535 (0x20, 0x22 – INT commun)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="56" y="40" width="606" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="disp" value="&lt;b&gt;2. AFFICHEURS&lt;/b&gt; ≈ 225 × 65 mm (forme en T)&lt;br&gt;6 × HT16K33 + 12 modules 14 segments (TIME / APO / PERI)&lt;br&gt;– logique 5 V" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=bottom;spacingBottom=8;" vertex="1" parent="1">
+          <mxGeometry x="144" y="164" width="450" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="disp2" value="" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="264" y="112" width="330" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="disp3" value="" style="fillColor=#d5e8d4;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="266" y="160" width="326" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="top2" value="LIGHT · GEAR · BRAKE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="142" y="103" width="116" height="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="top3" value="" style="fillColor=#d5e8d4;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="143" y="98" width="114" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="keypad" value="&lt;b&gt;4. PAVÉ DROIT&lt;/b&gt;&lt;br&gt;≈ 42 × 118 mm&lt;br&gt;&lt;br&gt;10 touches SAS&lt;br&gt;(PRO…ANTI-MNV)&lt;br&gt;+ STAB&lt;br&gt;+ 11 LED&lt;br&gt;+ PCA9535 (0x21)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="654" y="246" width="84" height="236" as="geometry"/>
+        </mxCell>
+        <mxCell id="thr" value="&lt;b&gt;5. THROTTLE&lt;/b&gt;&lt;br&gt;≈ 90 × 20 mm&lt;br&gt;slider RV1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;horizontal=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="248" width="40" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="jsg" value="Joystick G&lt;br&gt;(boîtier)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="113" y="295" width="82" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="jsd" value="Joystick D&lt;br&gt;(boîtier)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#999999;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="551" y="290" width="82" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="mainbehind" value="" style="rounded=1;arcSize=4;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="268" y="250" width="228" height="226" as="geometry"/>
+        </mxCell>
+        <mxCell id="screen" value="&lt;b&gt;Écran navball&lt;/b&gt;&lt;br&gt;Waveshare ESP32-P4 3.4C&lt;br&gt;enfiché sur la carte mère :&lt;br&gt;header 2×20 (J8) + 4 entretoises M3&lt;br&gt;(carré 75 mm)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#999999;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="282" y="262" width="200" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="stage" value="STAGE&lt;br&gt;XB2-BS542&lt;br&gt;(boîtier)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="530" y="390" width="80" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;3. CARTE MÈRE&lt;/b&gt; ≈ 100 × 100 mm (derrière l'écran, porte le module ESP32-P4)&lt;br&gt;RP2040 + flash + quartz · hub USB CH334F + USB-C PC&lt;br&gt;jack 12 V + buck LMR33630 · ADS7830 + protections RC&lt;br&gt;TCA9617 (I2C 5 V) · SN74AHCT1G125 (données LED)&lt;br&gt;driver vibreur · STAGE / JOY_BTN_G / JOY_BTN_D sur GPIO RP2040&lt;br&gt;header J8 (USB1 du hub + 5 V vers l'écran) · LED8 = LED d'état" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="252" y="580" width="340" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="pc" value="PC (USB)" style="shape=mxgraph.basic.rect;rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="60" y="610" width="90" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="psu" value="Alim 12 V" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="60" y="670" width="90" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="vib" value="Vibreur" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="690" y="640" width="80" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=3;strokeColor=#82b366;endArrow=none;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="top" target="main">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="20" y="70"/><mxPoint x="20" y="560"/><mxPoint x="360" y="560"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=3;strokeColor=#d6b656;endArrow=none;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="disp" target="main">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="250" y="250"/><mxPoint x="250" y="540"/><mxPoint x="400" y="540"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=3;strokeColor=#82b366;endArrow=none;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="keypad" target="main">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="696" y="540"/><mxPoint x="540" y="540"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#666666;endArrow=none;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="thr" target="main">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="80" y="520"/><mxPoint x="290" y="520"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#666666;endArrow=none;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="jsg" target="main">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="154" y="500"/><mxPoint x="310" y="500"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#666666;endArrow=none;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="jsd" target="main">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="640" y="331"/><mxPoint x="640" y="520"/><mxPoint x="560" y="520"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#b85450;endArrow=none;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="stage" target="main">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="570" y="500"/><mxPoint x="520" y="500"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=4;strokeColor=#6c8ebf;dashed=1;endArrow=none;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="screen" target="main">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="USB-C" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#666666;endArrow=none;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="pc" target="main">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="jack 5,5×2,1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#666666;endArrow=none;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="psu" target="main">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" value="JST-EH 2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=#666666;endArrow=none;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="main" target="vib">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l1" value="&lt;b&gt;IDC 2×5 – bus 3,3 V&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;fontSize=10;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;horizontal=0;fontColor=#4d7a3a;" vertex="1" parent="1">
+          <mxGeometry x="4" y="250" width="32" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="l2" value="&lt;b&gt;IDC 2×3&lt;br&gt;bus 5 V&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;fontSize=10;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;fontColor=#9c7d1e;" vertex="1" parent="1">
+          <mxGeometry x="202" y="390" width="62" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="l3" value="&lt;b&gt;IDC 2×5 – bus 3,3 V&lt;/b&gt;&lt;br&gt;(même nappe que la rangée du haut)" style="text;html=1;whiteSpace=wrap;fontSize=10;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;align=left;fontColor=#4d7a3a;" vertex="1" parent="1">
+          <mxGeometry x="702" y="492" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="l4" value="JST 3" style="text;html=1;whiteSpace=wrap;fontSize=10;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="84" y="440" width="40" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="l5" value="4 × JST&lt;br&gt;(X/Y/R + bouton)" style="text;html=1;whiteSpace=wrap;fontSize=10;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;align=left;" vertex="1" parent="1">
+          <mxGeometry x="158" y="420" width="90" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="l6" value="4 × JST" style="text;html=1;whiteSpace=wrap;fontSize=10;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;horizontal=0;" vertex="1" parent="1">
+          <mxGeometry x="622" y="395" width="16" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="l7" value="JST-EH 2" style="text;html=1;whiteSpace=wrap;fontSize=10;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;align=left;" vertex="1" parent="1">
+          <mxGeometry x="574" y="474" width="50" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="l8" value="&lt;b&gt;header 2×20 J8&lt;/b&gt;&lt;br&gt;(USB1 + 5 V)" style="text;html=1;whiteSpace=wrap;fontSize=10;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;align=left;fontColor=#4a6c9b;" vertex="1" parent="1">
+          <mxGeometry x="388" y="474" width="90" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="led" value="&lt;b&gt;Chaîne LED&lt;/b&gt; : carte mère → rangée du haut (13) → retour → pavé (11) → retour.&lt;br&gt;LED8 (ancien témoin STAGE) → LED d'état sur la carte mère, en fin de chaîne." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="740" width="700" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p2" name="Brochages nappes">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="t1" value="&lt;b&gt;Bus 3,3 V – IDC 2×5, 2,54 mm (rangée du haut, pavé)&lt;/b&gt;&lt;table border=&quot;1&quot; cellpadding=&quot;4&quot; style=&quot;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td&gt;1 +5V&lt;/td&gt;&lt;td&gt;2 +5V&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3 GND&lt;/td&gt;&lt;td&gt;4 GND&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5 SDA (3,3 V)&lt;/td&gt;&lt;td&gt;6 SCL (3,3 V)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;7 INT PCA9535&lt;/td&gt;&lt;td&gt;8 +3,3V&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;9 LED data aller&lt;/td&gt;&lt;td&gt;10 LED data retour&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;Adresses PCA9535 par résistances A0–A2 : rangée du haut 0x20 + 0x22 (18 touches, sorties INT open-drain reliées), pavé 0x21." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="420" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="t2" value="&lt;b&gt;Bus 5 V – IDC 2×3, 2,54 mm (afficheurs)&lt;/b&gt;&lt;table border=&quot;1&quot; cellpadding=&quot;4&quot; style=&quot;border-collapse:collapse&quot;&gt;&lt;tr&gt;&lt;td&gt;1 +5V&lt;/td&gt;&lt;td&gt;2 +5V&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3 GND&lt;/td&gt;&lt;td&gt;4 GND&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5 SDA (5 V, après TCA9617)&lt;/td&gt;&lt;td&gt;6 SCL (5 V)&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;Taille différente du bus 3,3 V : impossible d&#39;inverser les nappes.&lt;br&gt;+5 V doublé : 12 digits + 6 HT16K33." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="40" width="440" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="t3" value="&lt;b&gt;Connecteurs boîtier sur la carte mère&lt;/b&gt;&lt;br&gt;• Joystick G / D : 3 × JST 3 broches (3V3 · signal · GND) + 1 JST bouton chacun – entrées protégées 100 Ω / 10 nF / 1 MΩ&lt;br&gt;• Throttle : JST 3 broches (même protection)&lt;br&gt;• EXT1 : JST 3 broches (réserve)&lt;br&gt;• STAGE : JST-EH 2 (XB2-BS542, contact NC, lecture inversée)&lt;br&gt;• Vibreur : JST-EH 2&lt;br&gt;• Écran : module Waveshare enfiché sur le header 2×20 J8 (USB1 FS + alim 5 V), 4 entretoises M3 – ne pas brancher son Type-C « USB » en même temps&lt;br&gt;• PC : USB-C · Alim : jack 12 V 5,5×2,1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="900" height="180" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,234 @@
+(footprint "Schneider_XB2_22.5mm_PanelMount"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Panel mounting for Schneider Harmony XB2 22mm pushbutton (e.g. XB2-BS542): 22.5mm hole drawn on Edge.Cuts (too big for a drill), no tracks/vias within r=16.5mm (bezel and nut), copper-free ring to r=12.5mm, no B.Cu tracks/vias within r=20.5mm (rear collar clamp screws press on the back of the PCB, no screw holes needed per Schneider panel cut-out), head 40mm, rear body ~30x40mm, PCB used as panel (1-6mm)")
+	(tags "Schneider XB2 22mm pushbutton emergency stop panel hole")
+	(property "Reference" "H10"
+		(at 0 -17.2 0)
+		(layer "F.Fab")
+		(uuid "3e520dd5-41fe-44d8-902a-77b90d9d1257")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "XB2-BS542 22.5mm"
+		(at 0 21.5 0)
+		(layer "F.Fab")
+		(uuid "94f2f819-11e2-45db-8a80-fcfc723e371c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b812e619-81dc-4b99-b8d7-a58b08a43002")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "09bdd6ad-ad5e-4e46-a169-22595b1f92ea")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 15.5 0)
+		(stroke
+			(width 0.15)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "af5b9f9b-17ed-4e05-9b1b-ebbb0f92f9bb")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 11.25 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "Dwgs.User")
+		(uuid "3c375327-8068-40c9-9f90-9c51a0e5a5e6")
+	)
+	(fp_rect
+		(start -16 -21)
+		(end 16 21)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "B.CrtYd")
+		(uuid "12688878-e1fd-4f7a-ba94-cc3096d250ba")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 20.25 0)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "3ac2fad0-c1c6-48d1-af62-a5fd33e11da0")
+	)
+	(fp_rect
+		(start -15 -20)
+		(end 15 20)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "B.Fab")
+		(uuid "66875172-dc36-4e7b-969b-7d32ff94da19")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 20 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "bf14a8e9-005d-4766-b128-f0eff0b59ada")
+	)
+	(fp_text user "STAGE"
+		(at 0 -17.3 0)
+		(layer "F.SilkS")
+		(uuid "4033b9f0-7fc6-4288-a51f-ef4e334feb21")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+		)
+	)
+	(fp_circle
+		(center 0 0)
+		(end 11.25 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "Edge.Cuts")
+		(uuid "702fe577-bede-448e-b0a9-2530b734dd54")
+	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "27e3ac8a-572b-4706-b729-c67a955ee6b9")
+		(name "XB2 bezel keepout (no tracks/vias under bezel and nut)")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 16.5000 0.0000) (xy 16.4372 1.4381) (xy 16.2493 2.8652) (xy 15.9378 4.2705) (xy 15.5049 5.6433) (xy 14.9541 6.9732) (xy 14.2894 8.2500) (xy 13.5160 9.4640) (xy 12.6397 10.6060) (xy 11.6673 11.6673) (xy 10.6060 12.6397) (xy 9.4640 13.5160) (xy 8.2500 14.2894) (xy 6.9732 14.9541) (xy 5.6433 15.5049) (xy 4.2705 15.9378) (xy 2.8652 16.2493) (xy 1.4381 16.4372) (xy 0.0000 16.5000) (xy -1.4381 16.4372) (xy -2.8652 16.2493) (xy -4.2705 15.9378) (xy -5.6433 15.5049) (xy -6.9732 14.9541) (xy -8.2500 14.2894) (xy -9.4640 13.5160) (xy -10.6060 12.6397) (xy -11.6673 11.6673) (xy -12.6397 10.6060) (xy -13.5160 9.4640) (xy -14.2894 8.2500) (xy -14.9541 6.9732) (xy -15.5049 5.6433) (xy -15.9378 4.2705) (xy -16.2493 2.8652) (xy -16.4372 1.4381) (xy -16.5000 0.0000) (xy -16.4372 -1.4381) (xy -16.2493 -2.8652) (xy -15.9378 -4.2705) (xy -15.5049 -5.6433) (xy -14.9541 -6.9732) (xy -14.2894 -8.2500) (xy -13.5160 -9.4640) (xy -12.6397 -10.6060) (xy -11.6673 -11.6673) (xy -10.6060 -12.6397) (xy -9.4640 -13.5160) (xy -8.2500 -14.2894) (xy -6.9732 -14.9541) (xy -5.6433 -15.5049) (xy -4.2705 -15.9378) (xy -2.8652 -16.2493) (xy -1.4381 -16.4372) (xy -0.0000 -16.5000) (xy 1.4381 -16.4372) (xy 2.8652 -16.2493) (xy 4.2705 -15.9378) (xy 5.6433 -15.5049) (xy 6.9732 -14.9541) (xy 8.2500 -14.2894) (xy 9.4640 -13.5160) (xy 10.6060 -12.6397) (xy 11.6673 -11.6673) (xy 12.6397 -10.6060) (xy 13.5160 -9.4640) (xy 14.2894 -8.2500) (xy 14.9541 -6.9732) (xy 15.5049 -5.6433) (xy 15.9378 -4.2705) (xy 16.2493 -2.8652) (xy 16.4372 -1.4381)
+			)
+		)
+	)
+	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "374a0dc5-f9dd-4bfd-88e2-3b4feaf957c9")
+		(name "XB2 hole ring (copper-free 1.25 mm around the 22.5 mm cutout)")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 12.5000 0.0000) (xy 12.4524 1.0894) (xy 12.3101 2.1706) (xy 12.0741 3.2352) (xy 11.7462 4.2753) (xy 11.3288 5.2827) (xy 10.8253 6.2500) (xy 10.2394 7.1697) (xy 9.5756 8.0348) (xy 8.8388 8.8388) (xy 8.0348 9.5756) (xy 7.1697 10.2394) (xy 6.2500 10.8253) (xy 5.2827 11.3288) (xy 4.2753 11.7462) (xy 3.2352 12.0741) (xy 2.1706 12.3101) (xy 1.0894 12.4524) (xy 0.0000 12.5000) (xy -1.0894 12.4524) (xy -2.1706 12.3101) (xy -3.2352 12.0741) (xy -4.2753 11.7462) (xy -5.2827 11.3288) (xy -6.2500 10.8253) (xy -7.1697 10.2394) (xy -8.0348 9.5756) (xy -8.8388 8.8388) (xy -9.5756 8.0348) (xy -10.2394 7.1697) (xy -10.8253 6.2500) (xy -11.3288 5.2827) (xy -11.7462 4.2753) (xy -12.0741 3.2352) (xy -12.3101 2.1706) (xy -12.4524 1.0894) (xy -12.5000 0.0000) (xy -12.4524 -1.0894) (xy -12.3101 -2.1706) (xy -12.0741 -3.2352) (xy -11.7462 -4.2753) (xy -11.3288 -5.2827) (xy -10.8253 -6.2500) (xy -10.2394 -7.1697) (xy -9.5756 -8.0348) (xy -8.8388 -8.8388) (xy -8.0348 -9.5756) (xy -7.1697 -10.2394) (xy -6.2500 -10.8253) (xy -5.2827 -11.3288) (xy -4.2753 -11.7462) (xy -3.2352 -12.0741) (xy -2.1706 -12.3101) (xy -1.0894 -12.4524) (xy -0.0000 -12.5000) (xy 1.0894 -12.4524) (xy 2.1706 -12.3101) (xy 3.2352 -12.0741) (xy 4.2753 -11.7462) (xy 5.2827 -11.3288) (xy 6.2500 -10.8253) (xy 7.1697 -10.2394) (xy 8.0348 -9.5756) (xy 8.8388 -8.8388) (xy 9.5756 -8.0348) (xy 10.2394 -7.1697) (xy 10.8253 -6.2500) (xy 11.3288 -5.2827) (xy 11.7462 -4.2753) (xy 12.0741 -3.2352) (xy 12.3101 -2.1706) (xy 12.4524 -1.0894)
+			)
+		)
+	)
+	(zone
+		(layers "B.Cu")
+		(uuid "87a3cf4d-08a6-472c-a74c-1691f73285ab")
+		(name "XB2 rear collar keepout (B.Cu, clamp screws press here)")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 20.5000 0.0000) (xy 20.4220 1.7867) (xy 20.1886 3.5598) (xy 19.8015 5.3058) (xy 19.2637 7.0114) (xy 18.5793 8.6637) (xy 17.7535 10.2500) (xy 16.7926 11.7583) (xy 15.7039 13.1771) (xy 14.4957 14.4957) (xy 13.1771 15.7039) (xy 11.7583 16.7926) (xy 10.2500 17.7535) (xy 8.6637 18.5793) (xy 7.0114 19.2637) (xy 5.3058 19.8015) (xy 3.5598 20.1886) (xy 1.7867 20.4220) (xy 0.0000 20.5000) (xy -1.7867 20.4220) (xy -3.5598 20.1886) (xy -5.3058 19.8015) (xy -7.0114 19.2637) (xy -8.6637 18.5793) (xy -10.2500 17.7535) (xy -11.7583 16.7926) (xy -13.1771 15.7039) (xy -14.4957 14.4957) (xy -15.7039 13.1771) (xy -16.7926 11.7583) (xy -17.7535 10.2500) (xy -18.5793 8.6637) (xy -19.2637 7.0114) (xy -19.8015 5.3058) (xy -20.1886 3.5598) (xy -20.4220 1.7867) (xy -20.5000 0.0000) (xy -20.4220 -1.7867) (xy -20.1886 -3.5598) (xy -19.8015 -5.3058) (xy -19.2637 -7.0114) (xy -18.5793 -8.6637) (xy -17.7535 -10.2500) (xy -16.7926 -11.7583) (xy -15.7039 -13.1771) (xy -14.4957 -14.4957) (xy -13.1771 -15.7039) (xy -11.7583 -16.7926) (xy -10.2500 -17.7535) (xy -8.6637 -18.5793) (xy -7.0114 -19.2637) (xy -5.3058 -19.8015) (xy -3.5598 -20.1886) (xy -1.7867 -20.4220) (xy -0.0000 -20.5000) (xy 1.7867 -20.4220) (xy 3.5598 -20.1886) (xy 5.3058 -19.8015) (xy 7.0114 -19.2637) (xy 8.6637 -18.5793) (xy 10.2500 -17.7535) (xy 11.7583 -16.7926) (xy 13.1771 -15.7039) (xy 14.4957 -14.4957) (xy 15.7039 -13.1771) (xy 16.7926 -11.7583) (xy 17.7535 -10.2500) (xy 18.5793 -8.6637) (xy 19.2637 -7.0114) (xy 19.8015 -5.3058) (xy 20.1886 -3.5598) (xy 20.4220 -1.7867)
+			)
+		)
+	)
+	(embedded_fonts no)
+)
