@@ -2,5 +2,5 @@
 
 (rule "SK6812MINI-E reverse-mount pads next to their own cutout"
 	(constraint edge_clearance (min 0.25mm))
-	(condition "A.memberOfFootprint('LED*')")
+	(condition "A.Type == 'Pad' && A.memberOfFootprint('LED*')")
 )

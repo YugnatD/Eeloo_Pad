@@ -46,3 +46,16 @@ Notes : `router.py` interdit maintenant les vias dans les pads CMS (`no_via_in_p
 | `padfree.py` | Reroute un réseau autour d'un pad GND en lui laissant un dégagement pour le plan |
 
 Notes : `router.py` interdit maintenant les vias dans les pads CMS (`no_via_in_pad=True`). Le remplissage des zones par Python diffère de celui de KiCad (faux îlots) → pour livrer, faire `kicad-cli pcb drc --refill-zones --save-board` avec le .kicad_pro/.kicad_dru à côté.
+| `vianudge.py` | Écarte les vias dont le trou est à < 0,15 mm d'un pad CMS du même réseau |
+| `debris.py` | Supprime segments de longueur nulle, doublons exacts et segments couverts par un segment colinéaire |
+| `gndislands.py` | Connectivité GND à partir du remplissage ENREGISTRÉ (sans re-remplir) : liste les groupes isolés |
+| `islandstitch.py` | Ajoute un via de couture pour chaque groupe GND isolé (là où l'autre face est le plan principal) |
+| `pcbpower.py`, `place121.py` | Historique : valeurs alim, ajout C121 (100 µF / 35 V), retour FB après D13, recherche d'emplacement |
+| `sch_protect.py`, `sch_root.py` | Schéma : protection connecteurs (100 Ω + 10 nF + 1 MΩ / 1 kΩ), C122, TP4–TP7, champs LCSC/MPN |
+| `padd_lib.py`, `pcb_add.py`, `pcb_add2.py`, `pcbsync.py`, `tp5move.py`, `btnfix.py` | PCB : ajout/placement/routage des nouvelles empreintes, synchro valeurs/champs avec le schéma |
+| `widen.py` | Élargit un réseau là où la clearance le permet (`widen.py in out NET 0.6`) |
+| `diodecu.py` | Zones de cuivre (dissipation) sur les pads de D11/D13 + connexions pleines buck |
+| `ripzone.py` | Arrache un réseau dans un cercle et reconnecte |
+| `acute.py` | Liste les angles aigus hors pads |
+| `stitch2.py` | Couture GND (≥ 2 liaisons/îlot) à partir du remplissage ENREGISTRÉ |
+| `viajoin.py` | Remplace un via utilisé sur une seule face par une jonction de pistes |

@@ -1,0 +1,10 @@
+import sys; SRC,OUT=sys.argv[1],sys.argv[2]
+exec(open('padd_lib_sl.py').read())
+b.FindFootprintByReference('J11').SetDNP(True)
+fp=new_fp('RV','RV1','R59')
+r=place(fp,V(FromMM(22.5),FromMM(164)),6.0,sides=('F',),rots=(90,270),netmap={'1':'GND','2':'/control_module/THROTTLE_IN','3':'+3.3V'})
+print('RV1',r)
+for p in fp.Pads(): p.SetNet(b.FindNet({'1':'GND','2':'/control_module/THROTTLE_IN','3':'+3.3V'}[p.GetNumber()]))
+print('THROTTLE_IN',connect('/control_module/THROTTLE_IN',(14.45,120,160,238.05),ws=(0.25,0.2)))
+print('+3.3V',connect('+3.3V',(14.45,100,90,238.05),ws=(0.3,0.25)))
+b.Save(OUT)

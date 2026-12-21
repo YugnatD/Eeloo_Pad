@@ -51,3 +51,7 @@ navball/esp32p4/crash.txt
 # ---------- outils PCB ----------
 tools/kicad_routing/backups/
 __pycache__/
+
+# ---------- copies de sauvegarde locales (v2, boîtier) ----------
+kicad_v2/*/backup/
+enclosure/backup/
