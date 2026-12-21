@@ -1,0 +1,180 @@
+{
+ "commands": [
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Foot1",
+    "diameter": "foot_d",
+    "height": "foot_dp + 1 mm",
+    "base": [
+     32.5,
+     -34.0,
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "BackL"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Foot2",
+    "diameter": "foot_d",
+    "height": "foot_dp + 1 mm",
+    "base": [
+     32.5,
+     -222.6,
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "BackL"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Foot3",
+    "diameter": "foot_d",
+    "height": "foot_dp + 1 mm",
+    "base": [
+     351.0,
+     -34.0,
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "BackR"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Foot4",
+    "diameter": "foot_d",
+    "height": "foot_dp + 1 mm",
+    "base": [
+     351.0,
+     -222.6,
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "BackR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Vent1",
+    "length": 2.5,
+    "width": 21.0,
+    "height": "Tb + 2 mm",
+    "center": [
+     207.5,
+     -155.5,
+     "-(D + Tb/2)"
+    ],
+    "operation": "cut",
+    "targets": [
+     "BackR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Vent2",
+    "length": 2.5,
+    "width": 21.0,
+    "height": "Tb + 2 mm",
+    "center": [
+     212.5,
+     -155.5,
+     "-(D + Tb/2)"
+    ],
+    "operation": "cut",
+    "targets": [
+     "BackR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Vent3",
+    "length": 2.5,
+    "width": 21.0,
+    "height": "Tb + 2 mm",
+    "center": [
+     217.5,
+     -155.5,
+     "-(D + Tb/2)"
+    ],
+    "operation": "cut",
+    "targets": [
+     "BackR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Vent4",
+    "length": 2.5,
+    "width": 21.0,
+    "height": "Tb + 2 mm",
+    "center": [
+     222.5,
+     -155.5,
+     "-(D + Tb/2)"
+    ],
+    "operation": "cut",
+    "targets": [
+     "BackR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Vent5",
+    "length": 2.5,
+    "width": 21.0,
+    "height": "Tb + 2 mm",
+    "center": [
+     227.5,
+     -155.5,
+     "-(D + Tb/2)"
+    ],
+    "operation": "cut",
+    "targets": [
+     "BackR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Vent6",
+    "length": 2.5,
+    "width": 21.0,
+    "height": "Tb + 2 mm",
+    "center": [
+     232.5,
+     -155.5,
+     "-(D + Tb/2)"
+    ],
+    "operation": "cut",
+    "targets": [
+     "BackR"
+    ]
+   }
+  }
+ ]
+}

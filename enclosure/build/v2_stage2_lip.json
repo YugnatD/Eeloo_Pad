@@ -1,0 +1,220 @@
+{
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "LipTop1",
+    "length": 71,
+    "width": "lip_w",
+    "height": "lip_h + 1 mm",
+    "center": [
+     59.5,
+     "-(iy0 + lip_clr + lip_w/2)",
+     "-D + lip_h/2 - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "BackL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "LipTop2",
+    "length": 70,
+    "width": "lip_w",
+    "height": "lip_h + 1 mm",
+    "center": [
+     140.0,
+     "-(iy0 + lip_clr + lip_w/2)",
+     "-D + lip_h/2 - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "BackL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "LipTop3",
+    "length": 70,
+    "width": "lip_w",
+    "height": "lip_h + 1 mm",
+    "center": [
+     240.0,
+     "-(iy0 + lip_clr + lip_w/2)",
+     "-D + lip_h/2 - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "BackR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "LipTop4",
+    "length": 74.5,
+    "width": "lip_w",
+    "height": "lip_h + 1 mm",
+    "center": [
+     322.25,
+     "-(iy0 + lip_clr + lip_w/2)",
+     "-D + lip_h/2 - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "BackR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "LipBot1",
+    "length": 71,
+    "width": "lip_w",
+    "height": "lip_h + 1 mm",
+    "center": [
+     59.5,
+     "-(iy1 - lip_clr - lip_w/2)",
+     "-D + lip_h/2 - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "BackL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "LipBot2",
+    "length": 70,
+    "width": "lip_w",
+    "height": "lip_h + 1 mm",
+    "center": [
+     140.0,
+     "-(iy1 - lip_clr - lip_w/2)",
+     "-D + lip_h/2 - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "BackL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "LipBot3",
+    "length": 90,
+    "width": "lip_w",
+    "height": "lip_h + 1 mm",
+    "center": [
+     250.0,
+     "-(iy1 - lip_clr - lip_w/2)",
+     "-D + lip_h/2 - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "BackR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "LipBot4",
+    "length": 54.5,
+    "width": "lip_w",
+    "height": "lip_h + 1 mm",
+    "center": [
+     332.25,
+     "-(iy1 - lip_clr - lip_w/2)",
+     "-D + lip_h/2 - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "BackR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "LipLeft1",
+    "length": "lip_w",
+    "width": 97.5,
+    "height": "lip_h + 1 mm",
+    "center": [
+     "ix0 + lip_clr + lip_w/2",
+     -74.25,
+     "-D + lip_h/2 - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "BackL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "LipRight1",
+    "length": "lip_w",
+    "width": 97.5,
+    "height": "lip_h + 1 mm",
+    "center": [
+     "ix1 - lip_clr - lip_w/2",
+     -74.25,
+     "-D + lip_h/2 - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "BackR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "LipLeft2",
+    "length": "lip_w",
+    "width": 98.1,
+    "height": "lip_h + 1 mm",
+    "center": [
+     "ix0 + lip_clr + lip_w/2",
+     -182.05,
+     "-D + lip_h/2 - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "BackL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "LipRight2",
+    "length": "lip_w",
+    "width": 98.1,
+    "height": "lip_h + 1 mm",
+    "center": [
+     "ix1 - lip_clr - lip_w/2",
+     -182.05,
+     "-D + lip_h/2 - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "BackR"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+[
+ {
+  "command": "body.print_face",
+  "params": {
+   "body": "FrontL",
+   "point": [
+    25,
+    -25,
+    0
+   ]
+  }
+ },
+ {
+  "command": "body.print_face",
+  "params": {
+   "body": "FrontR",
+   "point": [
+    360,
+    -25,
+    0
+   ]
+  }
+ },
+ {
+  "command": "body.print_face",
+  "params": {
+   "body": "BackL",
+   "point": [
+    25,
+    -25,
+    -56
+   ]
+  }
+ },
+ {
+  "command": "body.print_face",
+  "params": {
+   "body": "BackR",
+   "point": [
+    360,
+    -25,
+    -56
+   ]
+  }
+ },
+ {
+  "command": "body.print_face",
+  "params": {
+   "body": "Splice_Top",
+   "point": [
+    215,
+    -23,
+    -30
+   ]
+  }
+ },
+ {
+  "command": "body.print_face",
+  "params": {
+   "body": "Splice_Bottom",
+   "point": [
+    228,
+    -230.6,
+    -30
+   ]
+  }
+ },
+ {
+  "command": "save",
+  "params": {}
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/FrontL.step",
+   "bodies": [
+    "FrontL"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/FrontL.stl",
+   "bodies": [
+    "FrontL"
+   ],
+   "lay_on_print_faces": true
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/FrontR.step",
+   "bodies": [
+    "FrontR"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/FrontR.stl",
+   "bodies": [
+    "FrontR"
+   ],
+   "lay_on_print_faces": true
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/BackL.step",
+   "bodies": [
+    "BackL"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/BackL.stl",
+   "bodies": [
+    "BackL"
+   ],
+   "lay_on_print_faces": true
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/BackR.step",
+   "bodies": [
+    "BackR"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/BackR.stl",
+   "bodies": [
+    "BackR"
+   ],
+   "lay_on_print_faces": true
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/Splice_Top.step",
+   "bodies": [
+    "Splice_Top"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/Splice_Top.stl",
+   "bodies": [
+    "Splice_Top"
+   ],
+   "lay_on_print_faces": true
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/Splice_Bottom.step",
+   "bodies": [
+    "Splice_Bottom"
+   ]
+  }
+ },
+ {
+  "command": "file.export_stl",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/Splice_Bottom.stl",
+   "bodies": [
+    "Splice_Bottom"
+   ],
+   "lay_on_print_faces": true
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/case_only_assembled.step",
+   "bodies": [
+    "FrontL",
+    "FrontR",
+    "BackL",
+    "BackR",
+    "Splice_Top",
+    "Splice_Bottom"
+   ]
+  }
+ },
+ {
+  "command": "file.export_step",
+  "params": {
+   "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/export/assembly_fitcheck.step"
+  }
+ }
+]

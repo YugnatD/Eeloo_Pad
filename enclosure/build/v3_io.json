@@ -1,0 +1,439 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "io_arm_t",
+    "expression": "8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "io_pilot_l",
+    "expression": "8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "eh_h",
+    "expression": "10 mm"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "IO_ArmL",
+    "length": 7.0,
+    "width": 26.0,
+    "height": "33 mm",
+    "center": [
+     125.5,
+     -29.5,
+     "z_io + 16.5 mm"
+    ],
+    "operation": "new",
+    "body_name": "IO_ArmL"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "IO_ArmL_slope",
+    "body": "IO_ArmL",
+    "edges": [
+     [
+      125.5,
+      -42.5,
+      -10
+     ]
+    ],
+    "distance": "33 mm - io_arm_t"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "IO_ArmL_join",
+    "target": "FrontL",
+    "tools": [
+     "IO_ArmL"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "IO_ArmR",
+    "length": 6.8,
+    "width": 26.0,
+    "height": "33 mm",
+    "center": [
+     168.6,
+     -29.5,
+     "z_io + 16.5 mm"
+    ],
+    "operation": "new",
+    "body_name": "IO_ArmR"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "IO_ArmR_slope",
+    "body": "IO_ArmR",
+    "edges": [
+     [
+      168.6,
+      -42.5,
+      -10
+     ]
+    ],
+    "distance": "33 mm - io_arm_t"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "IO_ArmR_join",
+    "target": "FrontL",
+    "tools": [
+     "IO_ArmR"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Pilot_H30",
+    "diameter": "pilot_d",
+    "height": "io_pilot_l + 1 mm",
+    "base": [
+     126,
+     -38.5,
+     "z_io - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Pilot_H31",
+    "diameter": "pilot_d",
+    "height": "io_pilot_l + 1 mm",
+    "base": [
+     168,
+     -38.5,
+     "z_io - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Pilot_H32",
+    "diameter": "pilot_d",
+    "height": "io_pilot_l + 1 mm",
+    "base": [
+     126,
+     -21.5,
+     "z_io - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Pilot_H33",
+    "diameter": "pilot_d",
+    "height": "io_pilot_l + 1 mm",
+    "base": [
+     168,
+     -21.5,
+     "z_io - 1 mm"
+    ],
+    "axis": [
+     0,
+     0,
+     1
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Jack_Opening",
+    "length": 9.8,
+    "width": 5,
+    "height": "11.6 mm",
+    "center": [
+     160.0,
+     -15.5,
+     "z_io + 5.35 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "USBC_Opening",
+    "length": 9.6,
+    "width": 5,
+    "height": "3.9 mm",
+    "center": [
+     136.0,
+     -15.5,
+     "z_io + 1.63 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "USBC_Pocket",
+    "length": 13.5,
+    "width": 3.2,
+    "height": "8 mm",
+    "center": [
+     136.0,
+     -14.6,
+     "z_io + 1.63 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "J27px",
+    "length": 8.94,
+    "width": 7.35,
+    "height": "3.26 mm - 0.02 mm",
+    "center": [
+     136.0,
+     -20.175,
+     "z_io + 1.63 mm"
+    ],
+    "operation": "new",
+    "body_name": "J27_USBC"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "J30px",
+    "length": 9.3,
+    "width": 9.5,
+    "height": "vh_h",
+    "center": [
+     154.75,
+     -36.35,
+     "z_io + vh_h/2 + 0.01 mm"
+    ],
+    "operation": "new",
+    "body_name": "J30_VH_header"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "J1px",
+    "length": 13.6,
+    "width": 4.8,
+    "height": "eh_h",
+    "center": [
+     202.9,
+     -134.9,
+     "z_main - pcb_t - eh_h/2 - 0.06 mm"
+    ],
+    "operation": "new",
+    "body_name": "J1_EH_main"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KO12_a",
+    "length": 9.3,
+    "width": 20.4,
+    "height": "vh_ko",
+    "center": [
+     154.75,
+     -41.8,
+     "z_io + vh_h + vh_ko/2 + 0.05 mm"
+    ],
+    "operation": "new",
+    "body_name": "KO_DC_wire2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KO12_b",
+    "length": 9.3,
+    "width": 8.5,
+    "height": "32 mm",
+    "center": [
+     154.75,
+     -47.75,
+     "-32 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "KO_DC_wire2"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KO12_c",
+    "length": 75.9,
+    "width": 8,
+    "height": "8 mm",
+    "center": [
+     188.05,
+     -48.0,
+     "-44 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "KO_DC_wire2"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KO12_d",
+    "length": 8,
+    "width": 158,
+    "height": "8 mm",
+    "center": [
+     222.0,
+     -123.0,
+     "-44 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "KO_DC_wire2"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KOu_a",
+    "length": 12.6,
+    "width": 23.4,
+    "height": "10 mm",
+    "center": [
+     136.0,
+     -47.3,
+     "z_io + eh_h + 5 mm"
+    ],
+    "operation": "new",
+    "body_name": "KO_USB_cable2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KOu_b",
+    "length": 77.3,
+    "width": 6,
+    "height": "7 mm",
+    "center": [
+     168.35,
+     -56.0,
+     "-33 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "KO_USB_cable2"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KOu_c",
+    "length": 8,
+    "width": 78.5,
+    "height": "7 mm",
+    "center": [
+     203.0,
+     -92.25,
+     "-33 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "KO_USB_cable2"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KOu_d",
+    "length": 8,
+    "width": 7,
+    "height": "8 mm",
+    "center": [
+     203.0,
+     -134.5,
+     "z_main - pcb_t - eh_h - 4.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "KO_USB_cable2"
+    ]
+   }
+  }
+ ]
+}

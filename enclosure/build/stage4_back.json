@@ -1,0 +1,549 @@
+{
+ "commands": [
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "-(D + Tb)",
+    "name": "BackSk"
+   }
+  },
+  {
+   "command": "sketch.rectangle.rounded",
+   "params": {
+    "p0": [
+     "ix0 - wall",
+     "-(iy1 + wall)"
+    ],
+    "p1": [
+     "ix1 + wall",
+     "-(iy0 - wall)"
+    ],
+    "radius": "r_out"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "Tb",
+    "name": "BackPlate",
+    "body_name": "Back",
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew1",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "ix0 + 3.5 mm",
+     "-(iy0 + 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB1",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "ix0 + 3.5 mm",
+     "-(iy0 + 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew2",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "ix0 + 3.5 mm",
+     "-(iy1 - 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB2",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "ix0 + 3.5 mm",
+     "-(iy1 - 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew3",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "ix1 - 3.5 mm",
+     "-(iy0 + 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB3",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "ix1 - 3.5 mm",
+     "-(iy0 + 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew4",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "ix1 - 3.5 mm",
+     "-(iy1 - 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB4",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "ix1 - 3.5 mm",
+     "-(iy1 - 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew5",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "100 mm",
+     "-(iy0 + 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB5",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "100 mm",
+     "-(iy0 + 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew6",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "180 mm",
+     "-(iy0 + 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB6",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "180 mm",
+     "-(iy0 + 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew7",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "200 mm",
+     "-(iy0 + 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB7",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "200 mm",
+     "-(iy0 + 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew8",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "280 mm",
+     "-(iy0 + 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB8",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "280 mm",
+     "-(iy0 + 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew9",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "100 mm",
+     "-(iy1 - 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB9",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "100 mm",
+     "-(iy1 - 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew10",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "180 mm",
+     "-(iy1 - 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB10",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "180 mm",
+     "-(iy1 - 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew11",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "200 mm",
+     "-(iy1 - 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB11",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "200 mm",
+     "-(iy1 - 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew12",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "300 mm",
+     "-(iy1 - 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB12",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "300 mm",
+     "-(iy1 - 3.5 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew13",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "ix0 + 3.5 mm",
+     "-(128 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB13",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "ix0 + 3.5 mm",
+     "-(128 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackScrew14",
+    "diameter": "m3_clr",
+    "height": "Tb + 2 mm",
+    "base": [
+     "ix1 - 3.5 mm",
+     "-(128 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackCB14",
+    "diameter": "m3_cb",
+    "height": "m3_cb_d + 1 mm",
+    "base": [
+     "ix1 - 3.5 mm",
+     "-(128 mm)",
+     "-(D + Tb) - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "MotorRing",
+    "diameter": "14 mm",
+    "height": "3 mm",
+    "base": [
+     110,
+     -205,
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "MotorSeat",
+    "diameter": "10.4 mm",
+    "height": "4 mm",
+    "base": [
+     110,
+     -205,
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Back"
+    ]
+   }
+  }
+ ]
+}

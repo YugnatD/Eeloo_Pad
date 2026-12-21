@@ -1,0 +1,1717 @@
+{
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop1",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     143.561,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot1",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     143.561,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_1"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap1",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     143.561,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_1"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop2",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     162.611,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot2",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     162.611,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_2"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap2",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     162.611,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_2"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop3",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     181.661,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot3",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     181.661,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_3"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap3",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     181.661,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop4",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     200.711,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot4",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     200.711,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_4"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap4",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     200.711,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop5",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     219.761,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot5",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     219.761,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_5"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap5",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     219.761,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop6",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     238.811,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot6",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     238.811,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_6"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap6",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     238.811,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop7",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     257.861,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_7"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot7",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     257.861,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_7"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap7",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     257.861,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_7"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop8",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     106.68,
+     -60.808,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_8"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot8",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     106.68,
+     -60.808,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_8"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap8",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     106.68,
+     -60.808,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_8"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop9",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     68.58,
+     -60.808,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_9"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot9",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     68.58,
+     -60.808,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_9"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap9",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     68.58,
+     -60.808,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_9"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop10",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     87.63,
+     -60.808,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_10"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot10",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     87.63,
+     -60.808,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_10"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap10",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     87.63,
+     -60.808,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_10"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop11",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     44.552,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_11"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot11",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     44.552,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_11"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap11",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     44.552,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_11"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop12",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     25.502,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_12"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot12",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     25.502,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_12"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap12",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     25.502,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_12"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop13",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     63.602,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_13"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot13",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     63.602,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_13"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap13",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     63.602,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_13"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop14",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     289.103,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_14"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot14",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     289.103,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_14"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap14",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     289.103,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_14"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop15",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     308.153,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_15"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot15",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     308.153,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_15"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap15",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     308.153,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_15"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop16",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     86.411,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_16"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot16",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     86.411,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_16"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap16",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     86.411,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_16"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop17",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     105.461,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_17"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot17",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     105.461,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_17"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap17",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     105.461,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_17"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop18",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     124.511,
+     -26.924,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_18"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot18",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     124.511,
+     -26.924,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_18"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap18",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     124.511,
+     -26.924,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_18"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop19",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     343.525,
+     -128.0,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_19"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot19",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     343.525,
+     -128.0,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_19"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap19",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     343.525,
+     -128.0,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_19"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop20",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     353.05,
+     -166.1,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_20"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot20",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     353.05,
+     -166.1,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_20"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap20",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     353.05,
+     -166.1,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_20"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop21",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     334.0,
+     -166.1,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_21"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot21",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     334.0,
+     -166.1,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_21"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap21",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     334.0,
+     -166.1,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_21"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop22",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     353.05,
+     -147.05,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_22"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot22",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     353.05,
+     -147.05,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_22"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap22",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     353.05,
+     -147.05,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_22"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop23",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     334.0,
+     -147.05,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_23"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot23",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     334.0,
+     -147.05,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_23"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap23",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     334.0,
+     -147.05,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_23"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop24",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     334.0,
+     -185.15,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_24"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot24",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     334.0,
+     -185.15,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_24"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap24",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     334.0,
+     -185.15,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_24"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop25",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     353.05,
+     -185.15,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_25"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot25",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     353.05,
+     -185.15,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_25"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap25",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     353.05,
+     -185.15,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_25"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop26",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     334.0,
+     -204.2,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_26"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot26",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     334.0,
+     -204.2,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_26"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap26",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     334.0,
+     -204.2,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_26"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop27",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     353.05,
+     -204.2,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_27"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot27",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     353.05,
+     -204.2,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_27"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap27",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     353.05,
+     -204.2,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_27"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop28",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     353.05,
+     -223.25,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_28"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot28",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     353.05,
+     -223.25,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_28"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap28",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     353.05,
+     -223.25,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_28"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXtop29",
+    "length": 15.6,
+    "width": 15.6,
+    "height": 6.6,
+    "center": [
+     334.0,
+     -223.25,
+     3.3
+    ],
+    "operation": "new",
+    "body_name": "MX_29"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXbot29",
+    "length": 13.9,
+    "width": 13.9,
+    "height": "mx_pcb",
+    "center": [
+     334.0,
+     -223.25,
+     "-mx_pcb/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "MX_29"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Cap29",
+    "length": 18,
+    "width": 18,
+    "height": 8,
+    "center": [
+     334.0,
+     -223.25,
+     11.0
+    ],
+    "operation": "new",
+    "body_name": "Keycap_29"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_L_flange",
+    "diameter": 49.6,
+    "height": 2.5,
+    "base": [
+     67.0,
+     -158.45,
+     0
+    ],
+    "operation": "new",
+    "body_name": "JS_L"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_L_boot",
+    "diameter": 35,
+    "height": 45,
+    "base": [
+     67.0,
+     -158.45,
+     12
+    ],
+    "operation": "join",
+    "targets": [
+     "JS_L"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_L_neck",
+    "diameter": 8,
+    "height": 9.5,
+    "base": [
+     67.0,
+     -158.45,
+     2.5
+    ],
+    "operation": "join",
+    "targets": [
+     "JS_L"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "JS_L_body",
+    "length": 40.4,
+    "width": 40.4,
+    "height": 25.5,
+    "center": [
+     67.0,
+     -158.45,
+     "-js_panel - 12.75 mm"
+    ],
+    "operation": "new",
+    "body_name": "JS_L_body"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "JS_L_potY",
+    "length": 6.2,
+    "width": 17,
+    "height": 17,
+    "center": [
+     43.7,
+     -158.45,
+     "-js_panel - 12.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "JS_L_body"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "JS_L_potX",
+    "length": 17,
+    "width": 6.2,
+    "height": 17,
+    "center": [
+     67.0,
+     -181.75,
+     "-js_panel - 12.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "JS_L_body"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_R_flange",
+    "diameter": 49.6,
+    "height": 2.5,
+    "base": [
+     295.8,
+     -158.45,
+     0
+    ],
+    "operation": "new",
+    "body_name": "JS_R"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_R_boot",
+    "diameter": 35,
+    "height": 45,
+    "base": [
+     295.8,
+     -158.45,
+     12
+    ],
+    "operation": "join",
+    "targets": [
+     "JS_R"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_R_neck",
+    "diameter": 8,
+    "height": 9.5,
+    "base": [
+     295.8,
+     -158.45,
+     2.5
+    ],
+    "operation": "join",
+    "targets": [
+     "JS_R"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "JS_R_body",
+    "length": 40.4,
+    "width": 40.4,
+    "height": 25.5,
+    "center": [
+     295.8,
+     -158.45,
+     "-js_panel - 12.75 mm"
+    ],
+    "operation": "new",
+    "body_name": "JS_R_body"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "JS_R_potY",
+    "length": 6.2,
+    "width": 17,
+    "height": 17,
+    "center": [
+     272.5,
+     -158.45,
+     "-js_panel - 12.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "JS_R_body"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "JS_R_potX",
+    "length": 17,
+    "width": 6.2,
+    "height": 17,
+    "center": [
+     295.8,
+     -181.75,
+     "-js_panel - 12.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "JS_R_body"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "XB2_head",
+    "diameter": 40,
+    "height": 20,
+    "base": [
+     270.5,
+     -207.0,
+     0
+    ],
+    "operation": "new",
+    "body_name": "XB2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "XB2_shank",
+    "diameter": 22,
+    "height": "T",
+    "base": [
+     270.5,
+     -207.0,
+     "-T"
+    ],
+    "operation": "new",
+    "body_name": "XB2_shank"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "XB2_body",
+    "length": 30,
+    "width": 40,
+    "height": 45,
+    "center": [
+     270.5,
+     -207.0,
+     "-T - 22.5 mm"
+    ],
+    "operation": "new",
+    "body_name": "XB2_rear"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Motor",
+    "diameter": 10,
+    "height": 2.7,
+    "base": [
+     110,
+     -205,
+     "-D"
+    ],
+    "operation": "new",
+    "body_name": "Vib_motor"
+   }
+  }
+ ]
+}

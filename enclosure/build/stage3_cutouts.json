@@ -1,0 +1,1971 @@
+{
+ "commands": [
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket1",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     143.561,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket2",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     162.611,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket3",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     181.661,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket4",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     200.711,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket5",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     219.761,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket6",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     238.811,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket7",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     257.861,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket8",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     106.68,
+     -60.808,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket9",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     68.58,
+     -60.808,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket10",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     87.63,
+     -60.808,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket11",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     44.552,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket12",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     25.502,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket13",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     63.602,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket14",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     289.103,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket15",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     308.153,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket16",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     86.411,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket17",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     105.461,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket18",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     124.511,
+     -26.924,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket19",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     343.525,
+     -128.0,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket20",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     353.05,
+     -166.1,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket21",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     334.0,
+     -166.1,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket22",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     353.05,
+     -147.05,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket23",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     334.0,
+     -147.05,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket24",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     334.0,
+     -185.15,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket25",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     353.05,
+     -185.15,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket26",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     334.0,
+     -204.2,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket27",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     353.05,
+     -204.2,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket28",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     353.05,
+     -223.25,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXPocket29",
+    "length": "mx_pocket",
+    "width": "mx_pocket",
+    "height": "T + 1 mm - Tclip",
+    "center": [
+     334.0,
+     -223.25,
+     "-(T + 1 mm + Tclip)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole1",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     143.561,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole2",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     162.611,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole3",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     181.661,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole4",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     200.711,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole5",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     219.761,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole6",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     238.811,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole7",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     257.861,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole8",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     106.68,
+     -60.808,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole9",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     68.58,
+     -60.808,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole10",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     87.63,
+     -60.808,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole11",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     44.552,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole12",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     25.502,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole13",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     63.602,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole14",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     289.103,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole15",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     308.153,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole16",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     86.411,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole17",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     105.461,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole18",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     124.511,
+     -26.924,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole19",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     343.525,
+     -128.0,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole20",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     353.05,
+     -166.1,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole21",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     334.0,
+     -166.1,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole22",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     353.05,
+     -147.05,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole23",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     334.0,
+     -147.05,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole24",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     334.0,
+     -185.15,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole25",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     353.05,
+     -185.15,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole26",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     334.0,
+     -204.2,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole27",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     353.05,
+     -204.2,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole28",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     353.05,
+     -223.25,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MXHole29",
+    "length": "mx_hole",
+    "width": "mx_hole",
+    "height": "T + 2 mm",
+    "center": [
+     334.0,
+     -223.25,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "WinTop",
+    "length": "101.428 mm - 2*win_lip",
+    "width": "21.138 mm - 2*win_lip",
+    "height": "T + 2 mm",
+    "center": [
+     175.852,
+     -64.184,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "WinBL",
+    "length": "101.36 mm - 2*win_lip",
+    "width": "21.12 mm - 2*win_lip",
+    "height": "T + 2 mm",
+    "center": [
+     120.813,
+     -102.248,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "WinBR",
+    "length": "101.36 mm - 2*win_lip",
+    "width": "21.12 mm - 2*win_lip",
+    "height": "T + 2 mm",
+    "center": [
+     236.256,
+     -101.773,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "ScreenOpening",
+    "diameter": "scr_open",
+    "height": "T + 2 mm",
+    "base": [
+     "150 mm + main_dx",
+     "-(150 mm + main_dy)",
+     "-T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "SliderSlot",
+    "length": "slot_w",
+    "width": "slot_l",
+    "height": "T + 2 mm",
+    "center": [
+     33.2,
+     -158.9,
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "JS_L_Pocket",
+    "length": "js_pocket",
+    "width": "js_pocket",
+    "height": "T + 1 mm - js_panel",
+    "center": [
+     67.0,
+     -158.45,
+     "-(T + 1 mm + js_panel)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_L_Hole",
+    "diameter": "js_hole",
+    "height": "T + 2 mm",
+    "base": [
+     67.0,
+     -158.45,
+     "-T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_L_M2_1",
+    "diameter": "js_screw",
+    "height": "T + 2 mm",
+    "base": [
+     50.75,
+     -142.2,
+     "-T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_L_M2_2",
+    "diameter": "js_screw",
+    "height": "T + 2 mm",
+    "base": [
+     83.25,
+     -142.2,
+     "-T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_L_M2_3",
+    "diameter": "js_screw",
+    "height": "T + 2 mm",
+    "base": [
+     50.75,
+     -174.7,
+     "-T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_L_M2_4",
+    "diameter": "js_screw",
+    "height": "T + 2 mm",
+    "base": [
+     83.25,
+     -174.7,
+     "-T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "JS_R_Pocket",
+    "length": "js_pocket",
+    "width": "js_pocket",
+    "height": "T + 1 mm - js_panel",
+    "center": [
+     295.8,
+     -158.45,
+     "-(T + 1 mm + js_panel)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_R_Hole",
+    "diameter": "js_hole",
+    "height": "T + 2 mm",
+    "base": [
+     295.8,
+     -158.45,
+     "-T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_R_M2_1",
+    "diameter": "js_screw",
+    "height": "T + 2 mm",
+    "base": [
+     279.55,
+     -142.2,
+     "-T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_R_M2_2",
+    "diameter": "js_screw",
+    "height": "T + 2 mm",
+    "base": [
+     312.05,
+     -142.2,
+     "-T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_R_M2_3",
+    "diameter": "js_screw",
+    "height": "T + 2 mm",
+    "base": [
+     279.55,
+     -174.7,
+     "-T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "JS_R_M2_4",
+    "diameter": "js_screw",
+    "height": "T + 2 mm",
+    "base": [
+     312.05,
+     -174.7,
+     "-T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "XB2_Hole",
+    "diameter": "xb2_d",
+    "height": "T + 2 mm",
+    "base": [
+     270.5,
+     -207.0,
+     "-T - 1 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Pilot_H5",
+    "diameter": "pilot_d",
+    "height": "pilot_l + 0.5 mm",
+    "base": [
+     75.0,
+     -26.92,
+     "z_top - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Pilot_H6",
+    "diameter": "pilot_d",
+    "height": "pilot_l + 0.5 mm",
+    "base": [
+     273.5,
+     -26.92,
+     "z_top - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Pilot_H20",
+    "diameter": "pilot_d",
+    "height": "pilot_l + 0.5 mm",
+    "base": [
+     362.8,
+     -114.8,
+     "z_top - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Pilot_H12",
+    "diameter": "pilot_d",
+    "height": "pilot_l + 0.5 mm",
+    "base": [
+     361.8,
+     -233.5,
+     "z_top - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Pilot_H21",
+    "diameter": "pilot_d",
+    "height": "pilot_l + 0.5 mm",
+    "base": [
+     327.0,
+     -233.5,
+     "z_top - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_H22",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     66.0,
+     -102.0,
+     "z_disp - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_H23",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     291.0,
+     -102.0,
+     "z_disp - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_H24",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     178.7,
+     -102.0,
+     "z_disp - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_H25",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     128.0,
+     -82.0,
+     "z_disp - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_H26",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     224.0,
+     -82.0,
+     "z_disp - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_H27",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     23.2,
+     -118.5,
+     "z_thr - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_H28",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     23.2,
+     -160.0,
+     "z_thr - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_H29",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     23.2,
+     -201.5,
+     "z_thr - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_MainPost1",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "100 mm + main_dx",
+     "-(100 mm + main_dy)",
+     "z_main - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_MainPost2",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "200 mm + main_dx",
+     "-(100 mm + main_dy)",
+     "z_main - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_MainPost3",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "100 mm + main_dx",
+     "-(200 mm + main_dy)",
+     "z_main - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_MainPost4",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "200 mm + main_dx",
+     "-(200 mm + main_dy)",
+     "z_main - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss1",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "ix0 + 3.5 mm",
+     "-(iy0 + 3.5 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss2",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "ix0 + 3.5 mm",
+     "-(iy1 - 3.5 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss3",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "ix1 - 3.5 mm",
+     "-(iy0 + 3.5 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss4",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "ix1 - 3.5 mm",
+     "-(iy1 - 3.5 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss5",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "100 mm",
+     "-(iy0 + 3.5 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss6",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "180 mm",
+     "-(iy0 + 3.5 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss7",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "200 mm",
+     "-(iy0 + 3.5 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss8",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "280 mm",
+     "-(iy0 + 3.5 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss9",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "100 mm",
+     "-(iy1 - 3.5 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss10",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "180 mm",
+     "-(iy1 - 3.5 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss11",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "200 mm",
+     "-(iy1 - 3.5 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss12",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "300 mm",
+     "-(iy1 - 3.5 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss13",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "ix0 + 3.5 mm",
+     "-(128 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Ins_BackBoss14",
+    "diameter": "ins_d",
+    "height": "ins_l + 0.5 mm",
+    "base": [
+     "ix1 - 3.5 mm",
+     "-(128 mm)",
+     "-D - 0.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "USB_Cutout",
+    "length": "usb_w",
+    "width": "wall + 2 mm",
+    "height": "usb_h",
+    "center": [
+     205,
+     "-(iy0 - wall/2)",
+     "-port_z"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "USB_Screw1",
+    "diameter": "3.2 mm",
+    "height": "wall + 2 mm",
+    "base": [
+     "205 mm + -1*usb_screw/2",
+     "-(iy0 - wall - 1 mm)",
+     "-port_z"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "USB_Screw2",
+    "diameter": "3.2 mm",
+    "height": "wall + 2 mm",
+    "base": [
+     "205 mm + 1*usb_screw/2",
+     "-(iy0 - wall - 1 mm)",
+     "-port_z"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "DC_Hole",
+    "diameter": "dc_d",
+    "height": "wall + 2 mm",
+    "base": [
+     258,
+     "-(iy0 - wall - 1 mm)",
+     "-port_z"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  }
+ ]
+}

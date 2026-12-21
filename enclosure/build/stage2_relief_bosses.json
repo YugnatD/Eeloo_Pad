@@ -1,0 +1,781 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mx_hole",
+    "expression": "14 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mx_pocket",
+    "expression": "15.6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "win_lip",
+    "expression": "1 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "scr_open",
+    "expression": "89 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_w",
+    "expression": "3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_l",
+    "expression": "65 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "js_hole",
+    "expression": "41 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "js_pocket",
+    "expression": "44 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "js_panel",
+    "expression": "1.6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "js_screw",
+    "expression": "2.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "xb2_d",
+    "expression": "22.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_d",
+    "expression": "7 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_d",
+    "expression": "4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ins_l",
+    "expression": "6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pilot_d",
+    "expression": "2.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pilot_l",
+    "expression": "4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "post_d",
+    "expression": "8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bb_d",
+    "expression": "8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bb_h",
+    "expression": "12 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "usb_w",
+    "expression": "13 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "usb_h",
+    "expression": "7 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "usb_screw",
+    "expression": "28 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dc_d",
+    "expression": "12.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "port_z",
+    "expression": "35 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_clr",
+    "expression": "3.4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_cb",
+    "expression": "6.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m3_cb_d",
+    "expression": "1.8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "back_seam_x",
+    "expression": "190 mm"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "ReliefTopA",
+    "length": 301.5,
+    "width": 35.5,
+    "height": "relief + 1 mm",
+    "center": [
+     166.75,
+     -35.25,
+     "-(2*T + 1 mm - relief)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "ReliefTopB",
+    "length": 58.0,
+    "width": 23.0,
+    "height": "relief + 1 mm",
+    "center": [
+     87.5,
+     -62.5,
+     "-(2*T + 1 mm - relief)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "ReliefKey",
+    "length": 45.35,
+    "width": 129.05,
+    "height": "relief + 1 mm",
+    "center": [
+     344.675,
+     -174.525,
+     "-(2*T + 1 mm - relief)/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H5",
+    "diameter": "boss_d",
+    "height": "-z_top - (T - relief)",
+    "base": [
+     75.0,
+     -26.92,
+     "z_top"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H6",
+    "diameter": "boss_d",
+    "height": "-z_top - (T - relief)",
+    "base": [
+     273.5,
+     -26.92,
+     "z_top"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H20",
+    "diameter": "boss_d",
+    "height": "-z_top - (T - relief)",
+    "base": [
+     362.8,
+     -114.8,
+     "z_top"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H12",
+    "diameter": "boss_d",
+    "height": "-z_top - (T - relief)",
+    "base": [
+     361.8,
+     -233.5,
+     "z_top"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H21",
+    "diameter": "boss_d",
+    "height": "-z_top - (T - relief)",
+    "base": [
+     327.0,
+     -233.5,
+     "z_top"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H22",
+    "diameter": "boss_d",
+    "height": "-z_disp - T",
+    "base": [
+     66.0,
+     -102.0,
+     "z_disp"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H23",
+    "diameter": "boss_d",
+    "height": "-z_disp - T",
+    "base": [
+     291.0,
+     -102.0,
+     "z_disp"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H24",
+    "diameter": "boss_d",
+    "height": "-z_disp - T",
+    "base": [
+     178.7,
+     -102.0,
+     "z_disp"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H25",
+    "diameter": "boss_d",
+    "height": "-z_disp - T",
+    "base": [
+     128.0,
+     -82.0,
+     "z_disp"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H26",
+    "diameter": "boss_d",
+    "height": "-z_disp - T",
+    "base": [
+     224.0,
+     -82.0,
+     "z_disp"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H27",
+    "diameter": "boss_d",
+    "height": "-z_thr - T",
+    "base": [
+     23.2,
+     -118.5,
+     "z_thr"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H28",
+    "diameter": "boss_d",
+    "height": "-z_thr - T",
+    "base": [
+     23.2,
+     -160.0,
+     "z_thr"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Boss_H29",
+    "diameter": "boss_d",
+    "height": "-z_thr - T",
+    "base": [
+     23.2,
+     -201.5,
+     "z_thr"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "MainPost1",
+    "diameter": "post_d",
+    "height": "-z_main - T",
+    "base": [
+     "100 mm + main_dx",
+     "-(100 mm + main_dy)",
+     "z_main"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "MainPost2",
+    "diameter": "post_d",
+    "height": "-z_main - T",
+    "base": [
+     "200 mm + main_dx",
+     "-(100 mm + main_dy)",
+     "z_main"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "MainPost3",
+    "diameter": "post_d",
+    "height": "-z_main - T",
+    "base": [
+     "100 mm + main_dx",
+     "-(200 mm + main_dy)",
+     "z_main"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "MainPost4",
+    "diameter": "post_d",
+    "height": "-z_main - T",
+    "base": [
+     "200 mm + main_dx",
+     "-(200 mm + main_dy)",
+     "z_main"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss1",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "ix0 + 3.5 mm",
+     "-(iy0 + 3.5 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss2",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "ix0 + 3.5 mm",
+     "-(iy1 - 3.5 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss3",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "ix1 - 3.5 mm",
+     "-(iy0 + 3.5 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss4",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "ix1 - 3.5 mm",
+     "-(iy1 - 3.5 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss5",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "100 mm",
+     "-(iy0 + 3.5 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss6",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "180 mm",
+     "-(iy0 + 3.5 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss7",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "200 mm",
+     "-(iy0 + 3.5 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss8",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "280 mm",
+     "-(iy0 + 3.5 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss9",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "100 mm",
+     "-(iy1 - 3.5 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss10",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "180 mm",
+     "-(iy1 - 3.5 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss11",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "200 mm",
+     "-(iy1 - 3.5 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss12",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "300 mm",
+     "-(iy1 - 3.5 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss13",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "ix0 + 3.5 mm",
+     "-(128 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "BackBoss14",
+    "diameter": "bb_d",
+    "height": "bb_h",
+    "base": [
+     "ix1 - 3.5 mm",
+     "-(128 mm)",
+     "-D"
+    ],
+    "operation": "join",
+    "targets": [
+     "Front"
+    ]
+   }
+  }
+ ]
+}

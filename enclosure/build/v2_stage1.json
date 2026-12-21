@@ -1,0 +1,1080 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vh_h",
+    "expression": "11.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vh_ko",
+    "expression": "15 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_t",
+    "expression": "1.8 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_h",
+    "expression": "7 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_w",
+    "expression": "2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_h",
+    "expression": "3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_clr",
+    "expression": "0.3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "foot_d",
+    "expression": "12 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "foot_dp",
+    "expression": "1 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_t",
+    "expression": "6 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_h",
+    "expression": "14 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "splice_t",
+    "expression": "3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_d",
+    "expression": "1.9 mm"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "ScrCase",
+    "diameter": "115 mm",
+    "height": "9.6 mm",
+    "base": [
+     "150 mm + main_dx",
+     "-(150 mm + main_dy)",
+     "z_main + scr_off - 5.85 mm"
+    ],
+    "operation": "new",
+    "body_name": "ScreenModule_simpl"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "ScrRear",
+    "length": "85.5 mm",
+    "width": "65 mm",
+    "height": "7.6 mm",
+    "center": [
+     "150 mm + main_dx",
+     "-(150 mm + main_dy) - 4.5 mm",
+     "z_main + scr_off - 7.55 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "ScreenModule_simpl"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "ScrUSBA",
+    "length": "12.23 mm",
+    "width": "13.1 mm",
+    "height": "6.99 mm",
+    "center": [
+     "150 mm + main_dx + 37.145 mm",
+     "-(150 mm + main_dy) + 3.5 mm",
+     "z_main + scr_off - 8.255 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "ScreenModule_simpl"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "J8hdr",
+    "length": "50.8 mm",
+    "width": "5.08 mm",
+    "height": "5.905 mm",
+    "center": [
+     "139.74 mm + main_dx",
+     "-(174.47 mm + main_dy)",
+     "z_main - 0.0525 mm"
+    ],
+    "operation": "new",
+    "body_name": "J8_2x20_header_proxy"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "VH_J45",
+    "length": "9.300000000000011 mm",
+    "width": "9.5 mm",
+    "height": "vh_h",
+    "center": [
+     "190.75 mm + main_dx",
+     "-(172.55 mm + main_dy)",
+     "z_main - pcb_t - vh_h/2"
+    ],
+    "operation": "new",
+    "body_name": "J45_VH_header"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KO_VH",
+    "length": "9.300000000000011 mm",
+    "width": "9.5 mm",
+    "height": "vh_ko",
+    "center": [
+     "190.75 mm + main_dx",
+     "-(172.55 mm + main_dy)",
+     "z_main - pcb_t - vh_h - vh_ko/2"
+    ],
+    "operation": "new",
+    "body_name": "KO_DC_wire"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KO_W1",
+    "length": 27,
+    "width": 8,
+    "height": "8 mm",
+    "center": [
+     235.5,
+     -198.0,
+     "-44 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "KO_DC_wire"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KO_W2",
+    "length": 8,
+    "width": 162,
+    "height": "8 mm",
+    "center": [
+     245.0,
+     -121.0,
+     "-44 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "KO_DC_wire"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KO_W3",
+    "length": 21,
+    "width": 8,
+    "height": "17 mm",
+    "center": [
+     251.5,
+     -41.0,
+     "-39.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "KO_DC_wire"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "KO_USB",
+    "length": 13,
+    "width": 81,
+    "height": "9 mm",
+    "center": [
+     203.5,
+     -85.5,
+     "-24.5 mm"
+    ],
+    "operation": "new",
+    "body_name": "KO_USB_cable"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "DCflange",
+    "diameter": "15 mm",
+    "height": "2 mm",
+    "base": [
+     "dc_x",
+     "-(iy0 - wall)",
+     "-port_z"
+    ],
+    "operation": "new",
+    "body_name": "DC_panel_jack_M12",
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "DCthread",
+    "diameter": "12 mm",
+    "height": "wall",
+    "base": [
+     "dc_x",
+     "-(iy0 - wall)",
+     "-port_z"
+    ],
+    "operation": "join",
+    "targets": [
+     "DC_panel_jack_M12"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "DCnut",
+    "diameter": "17 mm",
+    "height": "2.5 mm",
+    "base": [
+     "dc_x",
+     "-iy0",
+     "-port_z"
+    ],
+    "operation": "join",
+    "targets": [
+     "DC_panel_jack_M12"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "DCbody",
+    "diameter": "11 mm",
+    "height": "15.5 mm",
+    "base": [
+     "dc_x",
+     "-iy0 - 2.5 mm",
+     "-port_z"
+    ],
+    "operation": "join",
+    "targets": [
+     "DC_panel_jack_M12"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "USBext",
+    "length": "30 mm",
+    "width": "22 mm",
+    "height": "11 mm",
+    "center": [
+     "usb_x",
+     "-(iy0 + 11 mm)",
+     "-port_z"
+    ],
+    "operation": "new",
+    "body_name": "USBC_panel_extension"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "USBflange",
+    "length": "36 mm",
+    "width": "1.5 mm",
+    "height": "11 mm",
+    "center": [
+     "usb_x",
+     "-(iy0 - wall - 0.75 mm)",
+     "-port_z"
+    ],
+    "operation": "new",
+    "body_name": "USBC_panel_ext_flange"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibH1",
+    "length": 106.0,
+    "width": "rib_t",
+    "height": "rib_h + 1 mm",
+    "center": [
+     68.0,
+     -80.5,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibH2",
+    "length": 138.0,
+    "width": "rib_t",
+    "height": "rib_h + 1 mm",
+    "center": [
+     299.5,
+     -80.5,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibH3",
+    "length": 77.0,
+    "width": "rib_t",
+    "height": "rib_h + 1 mm",
+    "center": [
+     81.5,
+     -125.0,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibH4",
+    "length": 77.0,
+    "width": "rib_t",
+    "height": "rib_h + 1 mm",
+    "center": [
+     281.5,
+     -125.0,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibH5",
+    "length": 77.0,
+    "width": "rib_t",
+    "height": "rib_h + 1 mm",
+    "center": [
+     81.5,
+     -190.0,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibH6",
+    "length": 105.0,
+    "width": "rib_t",
+    "height": "rib_h + 1 mm",
+    "center": [
+     67.5,
+     -230.0,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibV1a",
+    "length": "rib_t",
+    "width": 29.0,
+    "height": "rib_h + 1 mm",
+    "center": [
+     43.0,
+     -130.5,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibV1b",
+    "length": "rib_t",
+    "width": 68.0,
+    "height": "rib_h + 1 mm",
+    "center": [
+     43.0,
+     -206.0,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibV2",
+    "length": "rib_t",
+    "width": 124.0,
+    "height": "rib_h + 1 mm",
+    "center": [
+     120.0,
+     -178.0,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibV3",
+    "length": "rib_t",
+    "width": 124.0,
+    "height": "rib_h + 1 mm",
+    "center": [
+     245.0,
+     -178.0,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibV4",
+    "length": "rib_t",
+    "width": 187.5,
+    "height": "rib_h + 1 mm",
+    "center": [
+     320.0,
+     -146.25,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibV5",
+    "length": "rib_t",
+    "width": 35.5,
+    "height": "rib_h + 1 mm",
+    "center": [
+     275.0,
+     -70.25,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "RibV6",
+    "length": "rib_t",
+    "width": 61.5,
+    "height": "rib_h + 1 mm",
+    "center": [
+     38.0,
+     -83.25,
+     "-(T + rib_h/2) + 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PadT1",
+    "length": 14.0,
+    "width": "pad_t + 1 mm",
+    "height": "pad_h",
+    "center": [
+     220.3,
+     "-(iy0 + pad_t/2) + 0.5 mm",
+     "-30 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PadT2",
+    "length": 14.0,
+    "width": "pad_t + 1 mm",
+    "height": "pad_h",
+    "center": [
+     238.3,
+     "-(iy0 + pad_t/2) + 0.5 mm",
+     "-30 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PadB1",
+    "length": 14.0,
+    "width": "pad_t + 1 mm",
+    "height": "pad_h",
+    "center": [
+     233.0,
+     "-(iy1 - pad_t/2) - 0.5 mm",
+     "-30 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PadB2",
+    "length": 14.0,
+    "width": "pad_t + 1 mm",
+    "height": "pad_h",
+    "center": [
+     251.0,
+     "-(iy1 - pad_t/2) - 0.5 mm",
+     "-30 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "FrontR"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "SpliceTop",
+    "length": "32 mm",
+    "width": "splice_t",
+    "height": "pad_h",
+    "center": [
+     229.3,
+     "-(iy0 + pad_t + splice_t/2)",
+     "-30 mm"
+    ],
+    "operation": "new",
+    "body_name": "Splice_Top"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "SpliceBot",
+    "length": "32 mm",
+    "width": "splice_t",
+    "height": "pad_h",
+    "center": [
+     242.0,
+     "-(iy1 - pad_t - splice_t/2)",
+     "-30 mm"
+    ],
+    "operation": "new",
+    "body_name": "Splice_Bottom"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "InsT1",
+    "diameter": "ins_d",
+    "height": "5 mm",
+    "base": [
+     220.3,
+     "-(iy0 + pad_t)",
+     "-30 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SpT1",
+    "diameter": "m3_clr",
+    "height": "splice_t + 2 mm",
+    "base": [
+     220.3,
+     "-(iy0 + pad_t + splice_t + 1 mm)",
+     "-30 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Splice_Top"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "InsT2",
+    "diameter": "ins_d",
+    "height": "5 mm",
+    "base": [
+     238.3,
+     "-(iy0 + pad_t)",
+     "-30 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontR"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SpT2",
+    "diameter": "m3_clr",
+    "height": "splice_t + 2 mm",
+    "base": [
+     238.3,
+     "-(iy0 + pad_t + splice_t + 1 mm)",
+     "-30 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Splice_Top"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "InsB1",
+    "diameter": "ins_d",
+    "height": "5 mm",
+    "base": [
+     233.0,
+     "-(iy1 - pad_t)",
+     "-30 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SpB1",
+    "diameter": "m3_clr",
+    "height": "splice_t + 2 mm",
+    "base": [
+     233.0,
+     "-(iy1 - pad_t - splice_t - 1 mm)",
+     "-30 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Splice_Bottom"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "InsB2",
+    "diameter": "ins_d",
+    "height": "5 mm",
+    "base": [
+     251.0,
+     "-(iy1 - pad_t)",
+     "-30 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontR"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SpB2",
+    "diameter": "m3_clr",
+    "height": "splice_t + 2 mm",
+    "base": [
+     251.0,
+     "-(iy1 - pad_t - splice_t - 1 mm)",
+     "-30 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Splice_Bottom"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PinTopWall1",
+    "diameter": "pin_d",
+    "height": "8 mm",
+    "base": [
+     "229.3 mm - 4 mm",
+     "-(iy0 - wall/2)",
+     "-10 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL",
+     "FrontR"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PinBotWall1",
+    "diameter": "pin_d",
+    "height": "8 mm",
+    "base": [
+     "242 mm - 4 mm",
+     "-(iy1 + wall/2)",
+     "-10 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL",
+     "FrontR"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PinTopWall2",
+    "diameter": "pin_d",
+    "height": "8 mm",
+    "base": [
+     "229.3 mm - 4 mm",
+     "-(iy0 - wall/2)",
+     "-45 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL",
+     "FrontR"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PinBotWall2",
+    "diameter": "pin_d",
+    "height": "8 mm",
+    "base": [
+     "242 mm - 4 mm",
+     "-(iy1 + wall/2)",
+     "-45 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL",
+     "FrontR"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PinPanel88_1",
+    "diameter": "pin_d",
+    "height": "6 mm",
+    "base": [
+     185.0,
+     "-85 mm",
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL",
+     "FrontR"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PinPanel88_2",
+    "diameter": "pin_d",
+    "height": "6 mm",
+    "base": [
+     215.0,
+     "-85 mm",
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL",
+     "FrontR"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PinPanel116_1",
+    "diameter": "pin_d",
+    "height": "8 mm",
+    "base": [
+     210.0,
+     "-112.5 mm",
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL",
+     "FrontR"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PinPanel116_2",
+    "diameter": "pin_d",
+    "height": "8 mm",
+    "base": [
+     235.0,
+     "-112.5 mm",
+     "-T/2"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL",
+     "FrontR"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ]
+   }
+  }
+ ]
+}
