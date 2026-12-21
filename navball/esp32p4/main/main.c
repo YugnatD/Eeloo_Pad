@@ -12,9 +12,14 @@
  *    PROTOCOL below and tools/navball_sim.py,
  *  - double or triple buffering in the DPI frame buffers (CONFIG_BSP_LCD_DPI_BUFFER_NUMS), swapped at the end of a refresh,
  *  - demo animation when no attitude was received for 2 s,
- *  - no render while the attitude does not change; FPS / timing / load printed every 2 s.
+ *  - no render while the attitude does not change; FPS / timing / load printed every 2 s,
+ *  - touch menu (menu.c): a translucent button near the rim opens a panel to choose the view:
+ *    navball, docking (dock.c, in the style of the Docking Port Alignment Indicator mod), landing,
+ *    maneuver, orbit, rendezvous, ascent (views.c), and a settings page (brightness, navball
+ *    numbers / markers / grid, night mode, automatic docking / landing view), saved in NVS.
  */
 #include <stdio.h>
+#include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
@@ -35,9 +40,17 @@
 #include "driver/usb_serial_jtag_vfs.h"
 #include "bsp/esp-bsp.h"
 #include "bsp/display.h"
+#include "bsp/touch.h"
 #include <ctype.h>
 #include "navball.h"
 #include "hud.h"
+#include "dock.h"
+#include "menu.h"
+#include "gfx.h"
+#include "views.h"
+#include "demo.h"
+#include "nvs_flash.h"
+#include "nvs.h"
 
 static const char *TAG = "navball";
 
@@ -70,6 +83,7 @@ static navball_ctx_t ctx;
  *   M <heading> <pitch>            next maneuver
  *   P - / N - / R - / T - / M -    hide that marker (e.g. no target, no maneuver node)
  *   <h> <p> <r>                    three bare numbers = attitude (old RP2040 test format)
+ *   V <view> [night]               test: show view 0..6 (menu order), night mode 0/1 (not saved)
  * Marker directions are in the same local frame as the attitude (north / east / up).
  * BINARY frames (sent by the KSP plugin plugin/KSP1_Serial, can be mixed with text lines):
  *   0xEE 0x5A | type | len | payload | crc8 (poly 0x07 over type, len, payload)
@@ -77,6 +91,14 @@ static navball_ctx_t ctx;
  *   valid, bits 5-6 speed mode), then 8 x float3 little-endian: right, top, nose (vessel axes),
  *   prograde, normal, radial out, target, maneuver; all unit vectors in the frame x = east,
  *   y = up, z = north (= the navball frame), so the vessel axes are directly the matrix M.
+ *   type 0x02 DOCKING, 41 bytes: u8 flags (bit0 target port valid, bit1 target without port), then
+ *   10 floats: translation x, y (deg), orientation x, y (deg), roll (deg 0..360), transverse
+ *   velocity x, y (m/s), closure speed (m/s), closure distance (m), distance (m); computed by the
+ *   plugin like DPAI, see dock.h.
+ *   type 0x03 FLIGHT, 137 bytes: u8 flags (FL_*), char body[8], 32 floats in the order of
+ *   flight_data_t (views.h): surface, orbit, maneuver node and orbit after the node.
+ *   type 0x04 RENDEZVOUS, 161 bytes: u8 flags (RV_*), 40 floats in the order of rdv_data_t:
+ *   distance, speeds, closest approach, relative inclination, curve span, 32 curve samples.
  * Without any data for 2 s the navball runs a demo. */
 enum { D_PRO, D_NRM, D_RAD, D_TGT, D_MNV, D_COUNT };
 typedef struct {
@@ -88,6 +110,13 @@ typedef struct {
 
 
 static navstate_t g_state;              /* written by the RX tasks, read by the render loop */
+static dock_data_t g_dock;              /* docking gauge values, same lock */
+static flight_data_t g_flight;          /* FLIGHT frame, same lock */
+static rdv_data_t g_rdv;                /* RENDEZVOUS frame, same lock */
+static volatile uint8_t g_view;         /* VIEW_* */
+static volatile uint8_t g_page;         /* PAGE_* (menu closed / views / settings) */
+static volatile int g_hot = MENU_NONE;  /* menu item under the finger while pressed */
+static settings_t g_set = SETTINGS_DEFAULT;   /* written by the touch task, same lock */
 static portMUX_TYPE g_state_lock = portMUX_INITIALIZER_UNLOCKED;
 static volatile int64_t att_last_us = -DEMO_TIMEOUT_US;
 static SemaphoreHandle_t att_sem;       /* given at every accepted line */
@@ -113,6 +142,16 @@ static void parse_line(char *s)
     if (isalpha((unsigned char)s[0])) {
         char cmd = (char)toupper((unsigned char)s[0]);
         s++;
+        if (cmd == 'V') {                      /* test: V <view> [night 0/1], not saved */
+            char *e;
+            long vw = strtol(s, &e, 10);
+            if (e == s || vw < 0 || vw >= VIEW_N) return;
+            g_view = (uint8_t)vw;
+            long nm = strtol(e, &s, 10);
+            if (s != e) g_set.night = nm ? 1 : 0;
+            xSemaphoreGive(att_sem);
+            return;
+        }
         if (cmd == 'A') {
             if (!parse_floats(s, v, 3)) return;
             item = -1;
@@ -146,6 +185,12 @@ static void parse_line(char *s)
 #define SYNC0 0xEE
 #define SYNC1 0x5A
 #define TYPE_NAVBALL 0x01
+#define TYPE_DOCKING 0x02
+#define TYPE_FLIGHT 0x03
+#define TYPE_RENDEZVOUS 0x04
+/* the frames are copied straight into these structs: their floats must be contiguous */
+_Static_assert(offsetof(flight_data_t, next_ap) - offsetof(flight_data_t, alt) == 31 * sizeof(float), "flight_data_t layout");
+_Static_assert(offsetof(rdv_data_t, curve[RV_CURVE_N - 1]) - offsetof(rdv_data_t, dist) == 39 * sizeof(float), "rdv_data_t layout");
 static volatile uint32_t rx_frames, rx_crc_errors;
 
 static uint8_t crc8(const uint8_t *p, int n, uint8_t crc)
@@ -159,10 +204,55 @@ static uint8_t crc8(const uint8_t *p, int n, uint8_t crc)
 
 static void handle_frame(uint8_t type, const uint8_t *p, int len)
 {
+    if (type == TYPE_DOCKING && len == 41) {
+        float v[10];
+        memcpy(v, p + 1, sizeof v);
+        dock_data_t dk;
+        memset(&dk, 0, sizeof dk);              /* padding too: the state is compared with memcmp */
+        dk.flags = p[0];
+        dk.trans_x = v[0]; dk.trans_y = v[1]; dk.orient_x = v[2]; dk.orient_y = v[3]; dk.roll = v[4];
+        dk.tvel_x = v[5]; dk.tvel_y = v[6]; dk.closure_v = v[7]; dk.closure_d = v[8]; dk.distance = v[9];
+        taskENTER_CRITICAL(&g_state_lock);
+        g_dock = dk;
+        taskEXIT_CRITICAL(&g_state_lock);
+        rx_frames++;
+        att_last_us = esp_timer_get_time();
+        xSemaphoreGive(att_sem);
+        return;
+    }
+    if (type == TYPE_FLIGHT && len == 137) {
+        flight_data_t fl;
+        memset(&fl, 0, sizeof fl);
+        fl.flags = p[0];
+        for (int i = 0; i < 8; i++) fl.body[i] = (char)toupper(p[1 + i]);
+        float *dst = &fl.alt;                   /* the 32 floats are contiguous in flight_data_t */
+        memcpy(dst, p + 9, 32 * sizeof(float));
+        taskENTER_CRITICAL(&g_state_lock);
+        g_flight = fl;
+        taskEXIT_CRITICAL(&g_state_lock);
+        rx_frames++;
+        att_last_us = esp_timer_get_time();
+        xSemaphoreGive(att_sem);
+        return;
+    }
+    if (type == TYPE_RENDEZVOUS && len == 161) {
+        rdv_data_t rv;
+        memset(&rv, 0, sizeof rv);
+        rv.flags = p[0];
+        memcpy(&rv.dist, p + 1, 40 * sizeof(float));   /* contiguous from dist to curve[] */
+        taskENTER_CRITICAL(&g_state_lock);
+        g_rdv = rv;
+        taskEXIT_CRITICAL(&g_state_lock);
+        rx_frames++;
+        att_last_us = esp_timer_get_time();
+        xSemaphoreGive(att_sem);
+        return;
+    }
     if (type != TYPE_NAVBALL || len != 97) return;
     float v[24];
     memcpy(v, p + 1, sizeof v);                 /* little-endian floats, same as the P4 */
     navstate_t upd;
+    memset(&upd, 0, sizeof upd);
     for (int i = 0; i < 3; i++) {               /* columns of M: right, top, nose */
         upd.M[3 * i + 0] = v[0 + i];
         upd.M[3 * i + 1] = v[3 + i];
@@ -261,6 +351,124 @@ static void serial_init(void)
     }
 }
 
+/* ---------- settings (NVS) ---------- */
+static void settings_save(const settings_t *st)
+{
+    nvs_handle_t h;
+    if (nvs_open("eeloo", NVS_READWRITE, &h) != ESP_OK) return;
+    nvs_set_blob(h, "settings", st, sizeof *st);
+    nvs_commit(h);
+    nvs_close(h);
+}
+
+static void settings_load(void)
+{
+    esp_err_t e = nvs_flash_init();
+    if (e == ESP_ERR_NVS_NO_FREE_PAGES || e == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        nvs_flash_erase();
+        e = nvs_flash_init();
+    }
+    nvs_handle_t h;
+    if (e == ESP_OK && nvs_open("eeloo", NVS_READONLY, &h) == ESP_OK) {
+        settings_t st;
+        size_t sz = sizeof st;
+        if (nvs_get_blob(h, "settings", &st, &sz) == ESP_OK && sz == sizeof st && st.version == SETTINGS_VERSION) g_set = st;
+        nvs_close(h);
+    }
+    if (g_set.brightness < 10 || g_set.brightness > 100) g_set.brightness = 100;
+    if (g_set.view >= VIEW_N) g_set.view = VIEW_NAVBALL;
+    g_view = g_set.view;
+    bsp_display_brightness_set(g_set.brightness);
+    ESP_LOGI(TAG, "settings: brightness %d %%, view %d, numbers %d, markers %d, grid %d, night %d, auto dock %d, auto land %d",
+             g_set.brightness, g_set.view, g_set.numbers, g_set.markers, g_set.grid, g_set.night, g_set.auto_dock, g_set.auto_land);
+}
+
+static volatile int8_t g_auto_view = -1;       /* view selected by the automatic switch, -1 = none */
+
+/* action of a tap released on menu item 'item' */
+static void menu_action(int item)
+{
+    settings_t st = g_set;
+    bool changed = true;
+    switch (item) {
+    case MENU_BUTTON:     g_page = g_page == PAGE_CLOSED ? PAGE_VIEWS : PAGE_CLOSED; changed = false; break;
+    case MENU_NONE:       g_page = PAGE_CLOSED; changed = false; break;
+    case HIT_SETTINGS:    g_page = PAGE_SETTINGS; changed = false; break;
+    case HIT_BACK:        g_page = PAGE_VIEWS; changed = false; break;
+    case HIT_BRIGHT_DOWN: st.brightness = st.brightness > 20 ? st.brightness - 10 : 10; break;
+    case HIT_BRIGHT_UP:   st.brightness = st.brightness < 90 ? st.brightness + 10 : 100; break;
+    case HIT_NUMBERS:     st.numbers ^= 1; break;
+    case HIT_MARKERS:     st.markers ^= 1; break;
+    case HIT_GRID:        st.grid ^= 1; break;
+    case HIT_NIGHT:       st.night ^= 1; break;
+    case HIT_AUTO_DOCK:   st.auto_dock ^= 1; break;
+    case HIT_AUTO_LAND:   st.auto_land ^= 1; break;
+    default:
+        if (item >= 0 && item < VIEW_N) {
+            g_view = item; g_page = PAGE_CLOSED; g_auto_view = -1;
+            st.view = item;
+        } else changed = false;
+    }
+    if (!changed) return;
+    taskENTER_CRITICAL(&g_state_lock);
+    g_set = st;
+    taskEXIT_CRITICAL(&g_state_lock);
+    bsp_display_brightness_set(st.brightness);
+    settings_save(&st);
+}
+
+static bool pressable(int item)
+{
+    return item == MENU_BUTTON || (item >= 0 && item <= HIT_SETTINGS) || (item >= HIT_BRIGHT_DOWN && item <= HIT_BACK);
+}
+
+/* ---------- touch: menu button and entries ----------
+ * The GT911 interrupt line is not wired on this board, so it is polled (50 Hz, low priority).
+ * Button behaviour: the item pressed lights up, its action runs on release if the finger is
+ * still on it; a tap outside the open menu closes it. */
+static void touch_task(void *arg)
+{
+    esp_lcd_touch_handle_t tp = arg;
+    bool down = false;
+    int item = MENU_NONE, x = 0, y = 0;
+    while (1) {
+        vTaskDelay(pdMS_TO_TICKS(20));
+        esp_lcd_touch_point_data_t pt[1];
+        uint8_t n = 0;
+        if (esp_lcd_touch_read_data(tp) != ESP_OK) continue;
+        esp_lcd_touch_get_data(tp, pt, &n, 1);
+        int hot = g_hot;
+        if (n) {
+            x = pt[0].x; y = pt[0].y;
+            int h = menu_hit(x, y, g_page, W, H);
+            if (!down) {
+                down = true; item = h;
+                ESP_LOGI(TAG, "touch %d,%d -> item %d", x, y, item);
+            }
+            hot = (h == item && pressable(item)) ? item : MENU_NONE;
+        } else if (down) {
+            down = false;
+            if (menu_hit(x, y, g_page, W, H) == item) {
+                menu_action(item);
+                ESP_LOGI(TAG, "menu page %d, view %d", g_page, g_view);
+            }
+            g_hot = MENU_NONE;
+            xSemaphoreGive(att_sem);
+            continue;
+        }
+        if (hot != g_hot) { g_hot = hot; xSemaphoreGive(att_sem); }
+    }
+}
+
+static void touch_init(void)
+{
+    bsp_display_cfg_t cfg;
+    memset(&cfg, 0, sizeof cfg);                /* only touch_flags is used: no swap / mirror */
+    esp_lcd_touch_handle_t tp = NULL;
+    if (bsp_touch_new(&cfg, &tp) != ESP_OK || !tp) { ESP_LOGE(TAG, "touch init failed"); return; }
+    xTaskCreate(touch_task, "touch", 3072, tp, 4, NULL);
+}
+
 /* ---------- rendering on both cores ---------- */
 static TaskHandle_t main_task, worker_task;
 static volatile int band_y0, band_y1;
@@ -269,6 +477,21 @@ static marker_draw_t g_draw[12];         /* markers of the frame being rendered 
 static int g_ndraw;
 static label_draw_t g_labels[HUD_MAX_LABELS];   /* heading / pitch numbers of the frame */
 static int g_nlabels;
+static volatile uint8_t g_rview;        /* view of the frame being rendered */
+static volatile uint8_t g_rnight;       /* night mode for the frame being rendered */
+
+/* night mode: red monochrome, two pixels per 32-bit word with packed lane arithmetic:
+ * l = (4 r5 + 4 g6 + 2 b5) / 8 (0..54) -> red = l / 2, a little green = l / 8 */
+static void night_strip(uint16_t *p, int n)
+{
+    uint32_t *w = (uint32_t *)p;
+    for (int i = 0; i < n / 2; i++) {
+        uint32_t v = w[i];
+        uint32_t r = (v >> 11) & 0x001F001F, g = (v >> 5) & 0x003F003F, b = v & 0x001F001F;
+        uint32_t l = ((r << 2) + (g << 2) + (b << 1)) >> 3;
+        w[i] = (((l >> 1) & 0x001F001F) << 11) | (((l >> 3) & 0x00070007) << 5);
+    }
+}
 
 #if RENDER_DIV == 1
 /* Full resolution: each core renders its band as strips of STRIP_ROWS rows into a small buffer in
@@ -312,9 +535,13 @@ static void render_band(int y0, int y1)
     for (int y = y0; y <= y1; y += STRIP_ROWS, k ^= 1) {
         int n = y1 - y + 1 < STRIP_ROWS ? y1 - y + 1 : STRIP_ROWS;
         if (st->busy[k]) { xSemaphoreTake(st->done[k], portMAX_DELAY); st->busy[k] = false; }
-        navball_render_rows_to(&ctx, y, y + n - 1, st->buf[k], W, 1);
-        hud_blit_labels(g_labels, g_nlabels, st->buf[k], y, y + n - 1, W, ctx.cx, ctx.cy, ctx.radius_px);
-        hud_blit(g_draw, g_ndraw, st->buf[k], y, y + n - 1, W, ctx.cx, ctx.cy, ctx.radius_px);
+        if (g_rview == VIEW_NAVBALL) {
+            navball_render_rows_to(&ctx, y, y + n - 1, st->buf[k], W, 1);
+            hud_blit_labels(g_labels, g_nlabels, st->buf[k], y, y + n - 1, W, ctx.cx, ctx.cy, ctx.radius_px);
+            hud_blit(g_draw, g_ndraw, st->buf[k], y, y + n - 1, W, ctx.cx, ctx.cy, ctx.radius_px);
+        }
+        gfx_render_rows(st->buf[k], y, y + n - 1, W);  /* other views and the menu */
+        if (g_rnight) night_strip(st->buf[k], n * W);
         esp_cache_msync(st->buf[k], n * W * 2, ESP_CACHE_MSYNC_FLAG_DIR_C2M | ESP_CACHE_MSYNC_FLAG_UNALIGNED);
         ESP_ERROR_CHECK(esp_async_memcpy(st->mcp, ctx.fb + y * W, st->buf[k], n * W * 2, strip_copied, st->done[k]));
         st->busy[k] = true;
@@ -425,7 +652,7 @@ static void demo_state(navstate_t *s, float t)
 }
 
 /* project the markers of state s (attitude matrix M) to screen sprites, back side hidden */
-static int project_markers(const navstate_t *s, marker_draw_t *out)
+static int project_markers(const navstate_t *s, marker_draw_t *out, bool markers)
 {
     static const uint8_t type[D_COUNT][2] = {
         {MK_PROGRADE, MK_RETROGRADE}, {MK_NORMAL, MK_ANTINORMAL}, {MK_RADIAL_OUT, MK_RADIAL_IN},
@@ -435,7 +662,7 @@ static int project_markers(const navstate_t *s, marker_draw_t *out)
     int n = 0;
     for (int oi = 0; oi < D_COUNT; oi++) {
         const int i = order[oi];
-        if (!(s->on & (1 << i))) continue;
+        if (!markers || !(s->on & (1 << i))) continue;
         const float *d = s->d[i], *M = s->M;
         for (int sign = 0; sign < 2; sign++) {
             const int t = type[i][sign];
@@ -467,6 +694,9 @@ void app_main(void)
     strips_init();
 #endif
 
+    ESP_LOGI(TAG, "free RAM: internal %u, largest block %u, PSRAM %u",
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL), (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL),
+             (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
     {   /* check the SIMD kernel against its C reference before using it */
         navball_ctx_t t;
         float Mt[9];
@@ -479,6 +709,8 @@ void app_main(void)
     main_task = xTaskGetCurrentTaskHandle();
     xTaskCreatePinnedToCore(render_worker, "render1", 4096, NULL, 5, &worker_task, 1);
     serial_init();
+    settings_load();
+    touch_init();
     vTaskPrioritySet(NULL, 5);
 
     /* triple buffering: 'shown' is on screen (or being replaced), 'pending' was handed to the
@@ -486,7 +718,12 @@ void app_main(void)
     int shown = 0, pending = -1;
     int split = 0;
     int frames = 0;
-    navstate_t last;
+    struct {                                   /* what is on screen: only the data of the view shown */
+        navstate_t nav; dock_data_t dock; flight_data_t fl; rdv_data_t rdv;
+        settings_t set; uint8_t view, page; int hot;
+    } last, cur;
+    int prev_want = -1, auto_prev = VIEW_NAVBALL;   /* automatic view switch */
+    int64_t auto_off_since = 0;
     memset(&last, 0xFF, sizeof last);
     int64_t t_stat = esp_timer_get_time(), render_acc = 0, core1_acc = 0, ppa_acc = 0, frame_acc = 0;
     int64_t next_frame = t_stat;
@@ -501,22 +738,68 @@ void app_main(void)
 #if TARGET_FPS
         next_frame = (next_frame > t_frame ? next_frame : t_frame) + 1000000 / TARGET_FPS;
 #endif
-        navstate_t st;
         bool demo = t_frame - att_last_us > DEMO_TIMEOUT_US;
+        memset(&cur, 0, sizeof cur);
+        taskENTER_CRITICAL(&g_state_lock);
+        cur.set = g_set;
+        const float dock_dist = (g_dock.flags & DOCK_F_PORT) ? g_dock.distance : 1e9f;
+        const flight_data_t *gf = &g_flight;
+        const bool descending = (gf->flags & FL_VALID) && !(gf->flags & FL_LANDED);
+        const float alt_r = gf->alt_radar, vs = gf->vspeed;
+        taskEXIT_CRITICAL(&g_state_lock);
+
+        /* automatic view switch: docking when a target port is close, landing when descending
+         * low; back to the previous view 5 s after the condition ends (hysteresis on the limits) */
+        if (!demo) {
+            bool cd = cur.set.auto_dock && dock_dist < (prev_want == VIEW_DOCKING ? 60 : 50);
+            bool cl = cur.set.auto_land && descending && alt_r < (prev_want == VIEW_LANDING ? 2500 : 2000)
+                      && vs < (prev_want == VIEW_LANDING ? 0.5f : -1);
+            int want = cd ? VIEW_DOCKING : cl ? VIEW_LANDING : -1;
+            if (g_auto_view >= 0 && g_view != g_auto_view) g_auto_view = -1;   /* changed by hand */
+            if (want != prev_want) {
+                if (want >= 0 && g_view != want) {
+                    if (g_auto_view < 0) auto_prev = g_view;
+                    g_view = want; g_auto_view = want;
+                    ESP_LOGI(TAG, "auto view %d", want);
+                }
+                prev_want = want;
+            }
+            if (g_auto_view >= 0) {
+                if (want == g_auto_view) auto_off_since = 0;
+                else if (!auto_off_since) auto_off_since = t_frame;
+                else if (t_frame - auto_off_since > 5000000) {
+                    g_view = auto_prev; g_auto_view = -1; auto_off_since = 0;
+                    ESP_LOGI(TAG, "auto view ended, back to %d", auto_prev);
+                }
+            }
+        }
+
+        cur.view = g_view; cur.page = g_page; cur.hot = g_hot;
         if (demo) {
-            memset(&st, 0, sizeof st);
-            demo_state(&st, t_frame / 1e6f);
+            float t = t_frame / 1e6f;
+            switch (cur.view) {
+            case VIEW_NAVBALL:    demo_state(&cur.nav, t); break;
+            case VIEW_DOCKING:    demo_dock(&cur.dock, t); break;
+            case VIEW_RENDEZVOUS: demo_rdv(&cur.rdv, t); break;
+            default:              demo_flight(&cur.fl, t); break;
+            }
         } else {
             taskENTER_CRITICAL(&g_state_lock);
-            st = g_state;
+            switch (cur.view) {
+            case VIEW_NAVBALL:    cur.nav = g_state; break;
+            case VIEW_DOCKING:    cur.dock = g_dock; break;
+            case VIEW_RENDEZVOUS: cur.rdv = g_rdv; break;
+            default:              cur.fl = g_flight; break;
+            }
             taskEXIT_CRITICAL(&g_state_lock);
         }
-        if (memcmp(&st, &last, sizeof st) == 0) {
+        const navstate_t st = cur.nav;
+        if (memcmp(&cur, &last, sizeof cur) == 0) {
             /* nothing changed: no render, wait for the next attitude (or the demo timeout) */
             xSemaphoreTake(att_sem, pdMS_TO_TICKS(50));
             next_frame = 0;                        /* render the next change at once */
         } else {
-            last = st;
+            last = cur;
 
             if (NFB == 2 && pending >= 0) {            /* double buffering: no free buffer until the swap */
                 xSemaphoreTake(vsync_sem, pdMS_TO_TICKS(100));
@@ -527,9 +810,27 @@ void app_main(void)
 
             /* 1. render the ball on both cores */
             uint16_t *target = RENDER_DIV > 1 ? rbuf : fbs[back];
-            navball_prepare(&ctx, target, RW, RH, RW, st.M, 1);
-            g_ndraw = RENDER_DIV == 1 ? project_markers(&st, g_draw) : 0;   /* markers: full resolution only */
-            g_nlabels = RENDER_DIV == 1 ? hud_navball_labels(st.M, RW / 2, RH / 2, (RW - 2) / 2, g_labels) : 0;
+            g_rview = RENDER_DIV == 1 ? cur.view : VIEW_NAVBALL;   /* other views: full resolution only */
+            g_rnight = cur.set.night;
+            gfx_begin(RW, RH);
+            g_ndraw = g_nlabels = 0;
+            switch (g_rview) {
+            case VIEW_NAVBALL:
+                navball_prepare(&ctx, target, RW, RH, RW, st.M, cur.set.grid);
+                if (RENDER_DIV == 1) {                 /* markers and numbers: full resolution only */
+                    g_ndraw = project_markers(&st, g_draw, cur.set.markers);
+                    if (cur.set.numbers) g_nlabels = hud_navball_labels(st.M, RW / 2, RH / 2, (RW - 2) / 2, g_labels);
+                }
+                break;
+            case VIEW_DOCKING:    dock_build(&cur.dock, RW, RH); break;
+            case VIEW_LANDING:    view_landing(&cur.fl, RW, RH); break;
+            case VIEW_MANEUVER:   view_maneuver(&cur.fl, RW, RH); break;
+            case VIEW_ORBIT:      view_orbit(&cur.fl, RW, RH); break;
+            case VIEW_RENDEZVOUS: view_rendezvous(&cur.rdv, RW, RH); break;
+            case VIEW_ASCENT:     view_ascent(&cur.fl, RW, RH); break;
+            }
+            if (g_rview != VIEW_NAVBALL) ctx.fb = target;
+            if (RENDER_DIV == 1) menu_build(cur.view, cur.page, cur.hot, &cur.set, RW, RH);
             int y0 = 0, y1 = RH - 1;                   /* full rows; the bands clip/clear as needed */
             /* split row, multiple of 16 (no shared cache line, strip aligned), moved so both cores
              * finish together (core 0 also serves the interrupts) */
@@ -540,8 +841,8 @@ void app_main(void)
             render_band(mid, y1);                      /* core 0: bottom band */
             int64_t core0_us = esp_timer_get_time() - t_b;
             ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
-            if (core0_us > worker_us + 800 && split < 160) split += 16;
-            else if (worker_us > core0_us + 800 && split > -160) split -= 16;
+            if (core0_us > worker_us + 800 && split < 288) split += 16;      /* the views are heavier at the bottom */
+            else if (worker_us > core0_us + 800 && split > -288) split -= 16;
             int64_t t_render = esp_timer_get_time();
 
             /* 2. scale into the back frame buffer (PPA) */
@@ -566,11 +867,11 @@ void app_main(void)
         if (now - t_stat > 2000000) {
             float dt = (now - t_stat) / 1e6f, n = frames ? frames : 1;
             /* load = share of the time the cores spend rendering: 100 % - load is free */
-            ESP_LOGI(TAG, "%.1f fps (cap %d) | render %.1f ms/frame (core1 %.1f, split %+d) + PPA %.1f | load %.0f %% | %s (nose hdg %.1f pitch %.1f, %d sprites, %d labels) | rx frames %u, crc err %u",
+            ESP_LOGI(TAG, "%.1f fps (cap %d) | render %.1f ms/frame (core1 %.1f, split %+d) + PPA %.1f | load %.0f %% | view %d %s (nose hdg %.1f pitch %.1f, %d sprites, %d labels, %d prims) | rx frames %u, crc err %u",
                      frames / dt, TARGET_FPS, render_acc / 1e3f / n, core1_acc / 1e3f / n, split, ppa_acc / 1e3f / n,
-                     (render_acc + ppa_acc) / 1e4f / dt, demo ? "demo" : "serial",
-                     fmodf(atan2f(last.M[2], last.M[8]) * 57.29578f + 360.0f, 360.0f), asinf(fminf(1, fmaxf(-1, last.M[5]))) * 57.29578f,
-                     g_ndraw, g_nlabels, (unsigned)rx_frames, (unsigned)rx_crc_errors);
+                     (render_acc + ppa_acc) / 1e4f / dt, last.view, demo ? "demo" : "serial",
+                     fmodf(atan2f(last.nav.M[2], last.nav.M[8]) * 57.29578f + 360.0f, 360.0f), asinf(fminf(1, fmaxf(-1, last.nav.M[5]))) * 57.29578f,
+                     g_ndraw, g_nlabels, gfx_count(), (unsigned)rx_frames, (unsigned)rx_crc_errors);
             frames = 0; render_acc = core1_acc = ppa_acc = frame_acc = 0; t_stat = now;
         }
     }

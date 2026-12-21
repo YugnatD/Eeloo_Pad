@@ -43,9 +43,46 @@ Binary frames from the KSP plugin (`plugin/KSP1_Serial`), mixed freely with text
 type 0x01 NAVBALL, 97 bytes: u8 flags (bit0..4 prograde, normal, radial, target, maneuver;
 bits 5-6 speed mode), float3 right, top, nose, prograde, normal, radialOut, target, maneuver
 (unit vectors, x = east, y = up, z = north; the vessel axes are used directly as the matrix)
+type 0x02 DOCKING, 41 bytes: u8 flags (bit0 target port valid, bit1 target without port),
+float transX, transY, orientX, orientY (deg), roll (deg 0..360), tvelX, tvelY (m/s),
+closureV (m/s), closureD (m), distance (m) -- computed by the plugin like DPAI
+type 0x03 FLIGHT, 137 bytes: u8 flags, char body[8], 32 floats (surface, engines, orbit,
+maneuver node, orbit after the node), order of flight_data_t in main/views.h
+type 0x04 RENDEZVOUS, 161 bytes: u8 flags, 8 floats (distance, speeds, closest approach,
+relative inclination, span) + 32 distance samples over the coming orbit
 ```
+Test command (text): `V <view> [night]` shows a view (0..6, menu order), night mode 0/1, not saved.
 The log line shows `rx frames` / `crc err` counters.
 No line for 2 s → built-in demo. Simulator: `tools/navball_sim.py --port /dev/ttyACM0 --log`.
+
+## Touch menu, views and settings
+The translucent ☰ button (lower right, inside the round area) opens the menu: 7 views in two
+columns + SETTINGS. Tap an entry to pick it, tap outside to close; entries light up while pressed,
+the action runs on release.
+- **NAVBALL**, **DOCKING** (below), **LANDING** (horizontal drift scope, radar altitude and
+  vertical speed bars, suicide burn countdown and bar), **MANEUVER** (burn vector seen from the
+  nose, countdown to the burn start, delta-v left), **ORBIT** (orbit in its plane with Ap / Pe,
+  vessel, orbit after the node), **RENDEZVOUS** (distance to the target over the coming orbit,
+  closest approach), **ASCENT** (altitude tape with Ap and atmosphere, pitch dial, Q and G).
+- **SETTINGS** (saved in NVS with the last view): brightness, navball numbers / markers / grid,
+  night mode (red monochrome), automatic docking view (target port < 50 m) and landing view
+  (descending below 2 km); the automatic switch goes back to the previous view 5 s after.
+  These only change what the screen shows: the board sends nothing to the game.
+- Without data for 2 s each view shows demo values.
+- Drawing: `main/gfx.c`, an ordered list of anti-aliased primitives rasterised per strip (lines by
+  spans, rings, triangles, rounded boxes, sprites, text). Render time per frame: navball 19 ms,
+  other views 11-16 ms, night mode +6 ms (30 fps everywhere).
+- The font atlas is copied to internal SRAM at start-up (`hud.c`): read from flash it thrashed the
+  128 KB L2 cache and made text 2-3x slower.
+
+## Docking view
+Styled after the Docking Port Alignment Indicator mod (DPAI, NavyFish, MIT): same scales and exponents.
+- green cross lines (CDI) = where we are relative to the target port axis (red = behind the port),
+- cyan ring = alignment of our axis with the port axis (arrow beyond 60°), cyan triangle = roll,
+- yellow prograde / retrograde icon = transverse velocity (edge = 3.5 m/s), prograde when closing,
+- readouts: R° roll, DST distance, CVEL closing speed, CDST distance along the port axis.
+Target = the targeted docking port, or the free port of the targeted vessel closest to us.
+Simulator: `tools/views_sim.py --port /dev/ttyACM0` (DOCKING, FLIGHT and RENDEZVOUS frames).
 
 ## Performance (720×720)
 - Each core renders 16-row strips in internal SRAM, a DMA copies them to the PSRAM frame buffer.
@@ -59,5 +96,12 @@ No line for 2 s → built-in demo. Simulator: `tools/navball_sim.py --port /dev/
 - `main/main.c` — display, buffers, strips + DMA, frame pacing, serial RX (UART0 + USB-Serial-JTAG), protocol, demo
 - `main/navball.c` — ball renderer (fixed-point, attitude matrix, tables), scalar + SIMD row paths
 - `main/navball_simd.S` — SIMD kernel
-- `main/hud.c` — marker sprites (procedural, anti-aliased) and their blending
+- `main/hud.c` — marker sprites (procedural, anti-aliased), heading / pitch labels, text
+- `main/dock.c` — docking view (anti-aliased lines, rings, triangles rasterised per strip)
+- `main/menu.c` — touch menu (views page, settings page) and its hit test
+- `main/gfx.c` — 2D vector layer used by the views and the menu
+- `main/views.c` — landing, maneuver, orbit, rendezvous, ascent views
+- `main/demo.c` — demo data of the views
+- `tools/gen_font.py` — generates `main/navball_font.h` (glyph atlas)
+- `tools/views_sim.py` — sends DOCKING / FLIGHT / RENDEZVOUS frames (docking approach, Mun descent)
 - `tools/navball_sim.py` — orbital scene simulator speaking the protocol

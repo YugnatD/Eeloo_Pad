@@ -10,6 +10,7 @@ typedef enum {
     MK_TARGET, MK_ANTITARGET,
     MK_MANEUVER,
     MK_LEVEL,                   /* fixed vessel symbol at the centre */
+    MK_ALIGN,                   /* docking view: alignment marker */
     MK_COUNT
 } marker_type_t;
 
@@ -27,12 +28,16 @@ typedef struct {
     int16_t x0, y0, x1, y1;     /* screen bounding box */
     uint8_t alpha;              /* fade near the rim, 0..255 */
     uint8_t n;
-    char txt[5];
+    uint16_t color;             /* RGB565 fill colour (white by default) */
+    char txt[21];               /* up to 20 characters, '^' = degree sign */
 } label_draw_t;
 
 /* builds a label: centre (ox, oy) on screen, A = screen vector of one glyph pixel along the
  * text line, B = screen vector of one glyph pixel downwards */
 void hud_label(label_draw_t *l, const char *txt, float ox, float oy, float ax, float ay, float bx, float by, uint8_t alpha);
+/* flat (screen-aligned) text: (x, y) = anchor at mid-height, align -1 left / 0 centre / 1 right,
+ * scale = screen pixels per glyph pixel */
+void hud_text(label_draw_t *l, const char *txt, float x, float y, float scale, int align, uint16_t color);
 void hud_blit_labels(const label_draw_t *l, int n, uint16_t *dst, int y0, int y1, int stride, int cx, int cy, int r);
 
 #define HUD_MAX_LABELS 28
