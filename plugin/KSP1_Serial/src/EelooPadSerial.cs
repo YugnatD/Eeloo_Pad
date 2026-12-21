@@ -60,7 +60,9 @@ namespace EelooPadSerial
     [KSPAddon(KSPAddon.Startup.Flight, false)]
     public class EelooFlight : MonoBehaviour
     {
-        private float nextNavball;
+        private float nextNavball, nextRdv;
+        private int tick;
+        private RendezvousPacket rdv = new RendezvousPacket();
 
         void Update()
         {
@@ -71,6 +73,19 @@ namespace EelooPadSerial
             if (v == null || v.mainBody == null || v.ReferenceTransform == null) return;
             NavballPacket p = NavballData.Read(v);
             EelooPadSerial.Navball.Send(Protocol.Frame(Protocol.TYPE_NAVBALL, p.Payload()));
+            // the other views of the same board (chosen in its touch menu); rates keep the 115200 baud
+            // USB-UART link below ~60 % (NAVBALL 30 Hz, DOCKING 30 Hz with a target, FLIGHT 15 Hz, RENDEZVOUS 2 Hz)
+            tick++;
+            if (v.targetObject != null || tick % 30 == 0)
+                EelooPadSerial.Navball.Send(Protocol.Frame(Protocol.TYPE_DOCKING, DockingData.Read(v).Payload()));
+            if (tick % 2 == 0)
+                EelooPadSerial.Navball.Send(Protocol.Frame(Protocol.TYPE_FLIGHT, FlightData.Read(v).Payload()));
+            if (Time.unscaledTime >= nextRdv)
+            {
+                nextRdv = Time.unscaledTime + 0.5f;
+                rdv = RendezvousData.Read(v);
+            }
+            EelooPadSerial.Navball.Send(Protocol.Frame(Protocol.TYPE_RENDEZVOUS, rdv.Payload()));
         }
     }
 
@@ -135,6 +150,230 @@ namespace EelooPadSerial
         {
             Vector3 l = toLocal * (Vector3)world;
             return new Vec3(l.x, l.y, l.z);
+        }
+    }
+
+    /* Docking gauge, same maths as NavyFish's Docking Port Alignment Indicator
+     * (DockingPortAlignmentIndicator.cs, MIT licence, (C) 2014 Bryan Fishman). */
+    public static class DockingData
+    {
+        public static DockingPacket Read(Vessel v)
+        {
+            DockingPacket p = new DockingPacket();
+            ITargetable tgt = v.targetObject;
+            if (tgt == null) return p;
+            ModuleDockingNode port = FindPort(v, tgt);
+            if (port == null || port.GetTransform() == null) { p.flags = 2; return p; }
+
+            // DPAI formulas with Unity's own transform axes (KSP: up = nose, forward = belly, right = right)
+            Transform self = v.ReferenceTransform, target = port.GetTransform();
+            Vector3 portOut = target.forward.normalized, rollRef = -target.up;
+
+            p.orientX = AngleAroundNormal(-portOut, self.up, self.forward);
+            p.orientY = AngleAroundNormal(-portOut, self.up, -self.right);
+            p.roll = (360 - AngleAroundNormal(rollRef, self.forward, self.up)) % 360;
+
+            Vector3 targetToOwnship = self.position - target.position;
+            p.transX = AngleAroundNormal(targetToOwnship, portOut, self.forward);
+            p.transY = AngleAroundNormal(targetToOwnship, portOut, -self.right);
+            int negOnBack = (Mathf.Abs(p.transX) >= 90 || Mathf.Abs(p.transY) >= 90) ? -1 : 1;
+
+            Vector3 relVel = (Vector3)FlightGlobals.ship_tgtVelocity;
+            float normalVelocity = Vector3.Dot(relVel, portOut);
+            p.closureV = -normalVelocity * negOnBack;
+            Vector3 transverse = relVel - normalVelocity * portOut;
+            p.tvelX = Vector3.Dot(transverse, self.right);
+            p.tvelY = Vector3.Dot(transverse, self.forward);  // belly = down on the screen
+
+            p.distance = targetToOwnship.magnitude;
+            p.closureD = Vector3.Dot(targetToOwnship, portOut);
+            p.flags = 1;
+            return p;
+        }
+
+        /* the targeted docking port, or (target = vessel) its free port closest to us, like DPAI */
+        private static ModuleDockingNode FindPort(Vessel v, ITargetable tgt)
+        {
+            ModuleDockingNode dn = tgt as ModuleDockingNode;
+            if (dn != null) return dn;
+            Vessel tv = tgt as Vessel;
+            if (tv == null || !tv.loaded) return null;
+            ModuleDockingNode best = null;
+            float bestD = float.MaxValue;
+            Vector3 me = v.ReferenceTransform.position;
+            foreach (ModuleDockingNode n in tv.FindPartModulesImplementing<ModuleDockingNode>())
+            {
+                if (n.GetTransform() == null || n.state == null) continue;
+                if (n.state.StartsWith("Docked") || n.state.StartsWith("PreAttached") || n.state == "Disabled") continue;
+                float d = (n.GetTransform().position - me).sqrMagnitude;
+                if (d < bestD) { bestD = d; best = n; }
+            }
+            return best;
+        }
+
+        private static float AngleSigned(Vector3 v1, Vector3 v2, Vector3 up)
+        {
+            float a = Vector3.Angle(v1, v2);
+            return Vector3.Dot(Vector3.Cross(v1, v2), up) < 0 ? -a : a;
+        }
+
+        private static float AngleAroundNormal(Vector3 a, Vector3 b, Vector3 up)
+        {
+            return AngleSigned(Vector3.Cross(up, a), Vector3.Cross(up, b), up);
+        }
+    }
+
+    /* FLIGHT frame: surface, engines, orbit, maneuver node (landing / ascent / maneuver / orbit views) */
+    public static class FlightData
+    {
+        public static FlightPacket Read(Vessel v)
+        {
+            FlightPacket p = new FlightPacket();
+            float[] f = p.f;
+            CelestialBody body = v.mainBody;
+            Orbit o = v.orbit;
+            double ut = Planetarium.GetUniversalTime();
+            Transform t = v.ReferenceTransform;
+            Vector3d com = v.CoMD, up = (com - body.position).normalized;
+            Vector3d nose = t.up, top = -t.forward, right = t.right;
+            int flags = 1;
+            if (v.Landed || v.Splashed) flags |= 2;
+            if (body.atmosphere) flags |= 4;
+            p.body = body.bodyName.ToUpperInvariant();
+
+            f[FlightPacket.ALT] = (float)v.altitude;
+            f[FlightPacket.ALT_RADAR] = (float)v.radarAltitude;
+            f[FlightPacket.VSPEED] = (float)v.verticalSpeed;
+            f[FlightPacket.HSPEED] = (float)v.horizontalSrfSpeed;
+            f[FlightPacket.SRF_SPEED] = (float)v.srfSpeed;
+
+            // horizontal drift in the pilot's frame: forward = the nose when level, the cockpit top
+            // when the vessel stands upright (rocket landing), blended in between
+            double k = Math.Abs(Vector3d.Dot(nose, up));
+            Vector3d fwd = Vector3d.Exclude(up, nose * (1 - k) + top * k).normalized;
+            Vector3d rh = Vector3d.Exclude(fwd, Vector3d.Exclude(up, right)).normalized;
+            Vector3d hv = Vector3d.Exclude(up, v.srf_velocity);
+            f[FlightPacket.DRIFT_R] = (float)Vector3d.Dot(hv, rh);
+            f[FlightPacket.DRIFT_F] = (float)Vector3d.Dot(hv, fwd);
+
+            double g = FlightGlobals.getGeeForceAtPosition(com).magnitude;
+            f[FlightPacket.GRAVITY] = (float)g;
+            f[FlightPacket.MAX_ACCEL] = (float)(MaxThrust(v) / Math.Max(1e-3, v.GetTotalMass()));
+            f[FlightPacket.GFORCE] = (float)v.geeForce;
+            f[FlightPacket.Q] = (float)v.dynamicPressurekPa;
+            f[FlightPacket.ATM] = body.atmosphere ? (float)body.atmosphereDepth : 0;
+            f[FlightPacket.PITCH] = (float)(90 - Vector3d.Angle(nose, up));
+
+            f[FlightPacket.AP] = (float)o.ApA;
+            f[FlightPacket.PE] = (float)o.PeA;
+            f[FlightPacket.T_AP] = (float)o.timeToAp;
+            f[FlightPacket.T_PE] = (float)o.timeToPe;
+            f[FlightPacket.ECC] = (float)o.eccentricity;
+            f[FlightPacket.INC] = (float)o.inclination;
+            f[FlightPacket.PERIOD] = (float)o.period;
+            f[FlightPacket.TRUE_ANOM] = (float)(o.TrueAnomalyAtUT(ut) * 180 / Math.PI);
+            f[FlightPacket.RADIUS] = (float)body.Radius;
+
+            PatchedConicSolver pcs = v.patchedConicSolver;
+            if (pcs != null && pcs.maneuverNodes.Count > 0)
+            {
+                ManeuverNode node = pcs.maneuverNodes[0];
+                Vector3d burn = node.GetBurnVector(o);
+                flags |= 8;
+                f[FlightPacket.NODE_T] = (float)(node.UT - ut);
+                f[FlightPacket.NODE_DV] = (float)burn.magnitude;
+                f[FlightPacket.NODE_DV_TOTAL] = (float)node.DeltaV.magnitude;
+                if (burn.sqrMagnitude > 1e-8)
+                {
+                    Vector3d b = burn.normalized;
+                    f[FlightPacket.BURN_X] = (float)Vector3d.Dot(b, right);
+                    f[FlightPacket.BURN_Y] = (float)Vector3d.Dot(b, top);
+                    f[FlightPacket.BURN_Z] = (float)Vector3d.Dot(b, nose);
+                }
+                Orbit n = node.nextPatch;
+                if (n != null)
+                {
+                    if (n.referenceBody == body)
+                    {
+                        flags |= 16;
+                        f[FlightPacket.NEXT_PE] = (float)n.PeA;
+                        f[FlightPacket.NEXT_ECC] = (float)n.eccentricity;
+                        f[FlightPacket.NEXT_AP] = (float)n.ApA;
+                        double dl = (n.LAN + n.argumentOfPeriapsis) - (o.LAN + o.argumentOfPeriapsis);
+                        f[FlightPacket.NEXT_DLON] = (float)(((dl % 360) + 360) % 360);
+                    }
+                    else flags |= 32;
+                }
+            }
+            p.flags = (byte)flags;
+            return p;
+        }
+
+        /* thrust of the running engines at full throttle (kN), with their thrust limiters and the
+         * current static pressure */
+        private static double MaxThrust(Vessel v)
+        {
+            double thrust = 0;
+            float atm = (float)(v.staticPressurekPa * PhysicsGlobals.KpaToAtmospheres);
+            foreach (ModuleEngines e in v.FindPartModulesImplementing<ModuleEngines>())
+            {
+                if (!e.EngineIgnited || e.flameout || !e.isOperational) continue;
+                float isp = e.atmosphereCurve.Evaluate(atm);
+                thrust += e.maxFuelFlow * 9.80665 * isp * e.thrustPercentage / 100.0;
+            }
+            return thrust;
+        }
+    }
+
+    /* RENDEZVOUS frame: distance to the target over the coming orbit and the closest approach */
+    public static class RendezvousData
+    {
+        public static RendezvousPacket Read(Vessel v)
+        {
+            RendezvousPacket p = new RendezvousPacket();
+            ITargetable tgt = v.targetObject;
+            if (tgt == null || tgt.GetTransform() == null) return p;
+            p.flags = 1;
+            Vector3d d = (Vector3d)tgt.GetTransform().position - v.CoMD;
+            Vector3d relV = v.obt_velocity - tgt.GetObtVelocity();
+            p.dist = (float)d.magnitude;
+            p.relVel = (float)relV.magnitude;
+            p.closing = d.sqrMagnitude > 1e-6 ? (float)Vector3d.Dot(relV, d.normalized) : 0;
+
+            Orbit o = v.orbit, to = tgt.GetOrbit();
+            if (to == null || to.referenceBody != o.referenceBody) return p;
+            p.flags |= 2;
+            p.relInc = (float)Vector3d.Angle(o.GetOrbitNormal(), to.GetOrbitNormal());
+            double ut = Planetarium.GetUniversalTime();
+            double span = o.eccentricity < 1 ? Math.Min(o.period, 30 * 21600.0) : 3600;
+            p.span = (float)span;
+            for (int i = 0; i < 32; i++) p.curve[i] = (float)Dist(o, to, ut + span * i / 31);
+
+            // closest approach: coarse scan, then golden-section refinement around the best sample
+            const int N = 128;
+            double best = double.MaxValue, bt = 0;
+            for (int i = 0; i <= N; i++)
+            {
+                double tt = span * i / N, dd = Dist(o, to, ut + tt);
+                if (dd < best) { best = dd; bt = tt; }
+            }
+            double a = Math.Max(0, bt - span / N), b = Math.Min(span, bt + span / N);
+            const double gr = 0.6180339887;
+            for (int it = 0; it < 30; it++)
+            {
+                double c = b - gr * (b - a), e = a + gr * (b - a);
+                if (Dist(o, to, ut + c) < Dist(o, to, ut + e)) b = e; else a = c;
+            }
+            double tca = (a + b) / 2;
+            p.caTime = (float)tca;
+            p.caDist = (float)Dist(o, to, ut + tca);
+            p.caVel = (float)(o.getOrbitalVelocityAtUT(ut + tca) - to.getOrbitalVelocityAtUT(ut + tca)).magnitude;
+            return p;
+        }
+
+        private static double Dist(Orbit a, Orbit b, double ut)
+        {
+            return (a.getRelativePositionAtUT(ut) - b.getRelativePositionAtUT(ut)).magnitude;
         }
     }
 }

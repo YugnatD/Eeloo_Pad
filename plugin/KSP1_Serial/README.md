@@ -36,7 +36,15 @@ frame   = 0xEE 0x5A | type | len | payload | crc8      (CRC-8 poly 0x07 over typ
 NAVBALL = type 0x01, 97 bytes, little-endian:
           u8 flags (bit0..4 prograde, normal, radial, target, maneuver valid; bits 5-6 speed mode)
           float3 right, top, nose, prograde, normal, radialOut, target, maneuver
+DOCKING = type 0x02, 41 bytes, little-endian, sent with every NAVBALL frame:
+          u8 flags (bit0 target docking port valid, bit1 target set but no usable port)
+          float transX, transY, orientX, orientY, roll, tvelX, tvelY, closureV, closureD, distance
+          (DPAI maths: DockingPortAlignmentIndicator.cs, MIT, (C) 2014 Bryan Fishman)
+FLIGHT  = type 0x03, 137 bytes, 15 Hz: u8 flags, char[8] body, 32 floats (see FlightPacket)
+RENDEZVOUS = type 0x04, 161 bytes, 2 Hz: u8 flags, 8 floats + 32 distance samples (see RendezvousPacket)
 ```
+DOCKING is sent at 30 Hz only while a target is set (1 Hz otherwise): the total stays around
+7 kB/s, ~60 % of the 115200 baud USB-UART link. The link keeps the latest frame of each type.
 All threads only move bytes: the KSP API is used on Unity's main thread (`EelooFlight.Update`).
 
 ## Bench test without KSP

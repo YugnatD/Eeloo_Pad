@@ -2,8 +2,9 @@
 *** Author : Tanguy Dietrich
 *** Name : SerialLink.cs
 *** Description : One USB serial device (e.g. the navball). A background thread owns the port:
-***               it (re)opens it when the board is plugged, writes the latest frame given by the
-***               game (older unsent frames are dropped, the board always gets the freshest state)
+***               it (re)opens it when the board is plugged, writes the latest frame of each type
+***               given by the game (older unsent frames of the same type are dropped, the board
+***               always gets the freshest state of everything)
 ***               and reads what the board prints (its log) so nothing piles up on the USB link.
 ***               No KSP API is used here: the game data are produced on Unity's main thread.
 *****************************************************************************************************/
@@ -23,7 +24,7 @@ namespace EelooPadSerial
         private SerialPort port;
         private Thread thread;
         private volatile bool running;
-        private byte[] pending;                 // latest frame to send (guarded by 'sync')
+        private readonly byte[][] pending = new byte[256][];   // latest frame of each type (guarded by 'sync')
         private readonly object sync = new object();
         private readonly AutoResetEvent wake = new AutoResetEvent(false);
         private readonly StringBuilder rxLine = new StringBuilder();
@@ -51,11 +52,32 @@ namespace EelooPadSerial
             Close();
         }
 
-        /* called from the game: keep only the most recent frame */
+        /* called from the game: keep only the most recent frame of each type (frame[2]) */
         public void Send(byte[] frame)
         {
-            lock (sync) pending = frame;
+            lock (sync) pending[frame[2]] = frame;
             wake.Set();
+        }
+
+        /* all pending frames, in type order, as one buffer (null if none) */
+        private byte[] TakePending()
+        {
+            lock (sync)
+            {
+                int n = 0;
+                for (int t = 0; t < 256; t++) if (pending[t] != null) n += pending[t].Length;
+                if (n == 0) return null;
+                byte[] all = new byte[n];
+                int o = 0;
+                for (int t = 0; t < 256; t++)
+                {
+                    if (pending[t] == null) continue;
+                    Array.Copy(pending[t], 0, all, o, pending[t].Length);
+                    o += pending[t].Length;
+                    pending[t] = null;
+                }
+                return all;
+            }
         }
 
         private void Run()
@@ -71,8 +93,7 @@ namespace EelooPadSerial
                     continue;
                 }
                 wake.WaitOne(50);
-                byte[] f;
-                lock (sync) { f = pending; pending = null; }
+                byte[] f = TakePending();
                 try
                 {
                     if (f != null) port.Write(f, 0, f.Length);
