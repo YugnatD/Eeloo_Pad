@@ -18,6 +18,8 @@ Toutes les cartes : 2 couches, 1,6 mm. Pour chaque carte :
 - `<carte>_soudure_main.csv` : pièces traversantes, non assemblées par JLCPCB (connecteurs, afficheurs, touches, slider, jack) ;
 - `<carte>_pin1_F.png` / `_B.png` : position de la broche 1, en rouge. La face arrière est vue de dessous.
 
+Après l'audit du 2026-12-21, `main` (v2.4) et `top` (v2.2) ont été corrigées et leurs fichiers régénérés : vias sortis des pastilles, 5 V renforcé, C34 rapproché d'IC7, C114 décalé (`tools/kicad_v2/main_v24_audit.py` et `top_v22_vias.py`).
+
 ## À régler avant de commander
 
 1. **HT16K33A-28SSOP (C5444738), 6 par carte `disp`** : stock 0 chez JLCPCB le 2026-12-21. Le précommander (19 pièces minimum, environ 9 $) et attendre son arrivée avant de commander l'assemblage de `disp`. Remplaçant : **VK16K33AA (Vinka), SSOP-28 150 mil**, sans stock chez JLCPCB non plus, donc à acheter ailleurs et à souder à la main (brochage 28 broches identique d'après la fiche VK16K33 ; vérifier celle du VK16K33AA). Les versions 20 et 24 broches ne conviennent pas : il faut 15 lignes de segments.
@@ -28,6 +30,8 @@ Toutes les cartes : 2 couches, 1,6 mm. Pour chaque carte :
 « Corrigé » : la correction de rotation est la même dans deux tables publiques. « À vérifier » : pas de correction fiable connue, l'angle KiCad est envoyé tel quel (converti pour la face arrière). Une pièce mal tournée dans l'aperçu se corrige directement là, puis se reporte dans `ROT` de `tools/kicad_v2/make_fab.py`.
 
 La position de la broche 1 est donnée en regardant la face concernée, carte dans le sens de l'image. Pour les diodes, la broche 1 est la cathode (le trait).
+
+**Note LED (SK6812MINI-EA et SK6812MINI-HS)** : la fiche OPSCO numérote 1 GND, 2 DIN, 3 VDD, 4 DOUT ; notre empreinte numérote 1 VDD, 2 DOUT, 3 GND, 4 DIN. Le câblage est bon, seuls les numéros changent. Le tableau donne donc la position de **GND** (broche 1 du fabricant, pastille 3 chez nous ; coin coupé sur la SK6812MINI-EA). Sur les images `*_pin1_*.png`, le repère des LED est notre pastille 1 (VDD), dans le coin opposé.
 
 ### main
 
@@ -43,7 +47,7 @@ La position de la broche 1 est donnée en regardant la face concernée, carte da
 | IC6 | TCA9617ADGKR | C400707 | avant | haut gauche | 0 | **à vérifier** |
 | IC7 | SN74AHCT1G125DBVR | C7484 | avant | haut gauche | 0 | **à vérifier** |
 | J13 | SC0914_13_ | C2040 | avant | haut gauche | 0 | **à vérifier** |
-| LED8 | SK6812MINI-HS | C2922787 | arrière | bas droite | 180 | **à vérifier** |
+| LED8 | SK6812MINI-HS | C2922787 | arrière | GND : haut gauche (voir note LED) | 180 | **à vérifier** |
 | Q1 | AO3400A | C20917 | avant | bas gauche | 90 | **à vérifier** |
 | U7 | AP63203WU | C780769 | avant | bas droite | 0 | corrigé |
 | U8 | CH334F | C5187527 | avant | haut gauche | 0 | **à vérifier** |
@@ -56,14 +60,14 @@ La position de la broche 1 est donnée en regardant la face concernée, carte da
 | Repères | Pièce | LCSC | Face | Broche 1 | Rotation CPL | État |
 |---|---|---|---|---|---|---|
 | IC2 IC8 | PCA9535PW | C255606 | avant | bas gauche | 0 | corrigé |
-| LED4 LED5 LED9 LED10 LED13 LED14 LED15 LED18 LED19 LED20 LED23 LED24 LED25 | SK6812MINI-EA | C5378731 | arrière | haut droite | 0 | **à vérifier** |
+| LED4 LED5 LED9 LED10 LED13 LED14 LED15 LED18 LED19 LED20 LED23 LED24 LED25 | SK6812MINI-EA | C5378731 | arrière | GND : bas gauche (voir note LED) | 0 | **à vérifier** |
 
 ### key
 
 | Repères | Pièce | LCSC | Face | Broche 1 | Rotation CPL | État |
 |---|---|---|---|---|---|---|
 | IC3 | PCA9535PW | C255606 | avant | bas gauche | 0 | corrigé |
-| LED1 LED2 LED3 LED6 LED7 LED11 LED12 LED16 LED17 LED21 LED22 | SK6812MINI-EA | C5378731 | arrière | haut droite | 0 | **à vérifier** |
+| LED1 LED2 LED3 LED6 LED7 LED11 LED12 LED16 LED17 LED21 LED22 | SK6812MINI-EA | C5378731 | arrière | GND : bas gauche (voir note LED) | 0 | **à vérifier** |
 
 ### disp
 
