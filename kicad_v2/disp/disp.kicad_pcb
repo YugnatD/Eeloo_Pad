@@ -24937,6 +24937,30 @@
 		(layer "Edge.Cuts")
 		(uuid "00b48fff-038a-4e94-bac3-95dea6e49f23")
 	)
+	(gr_text "MAIN J22"
+		(at 167.85119 86.94825 0)
+		(layer "B.SilkS")
+		(uuid "9ec5814f-2c59-4aee-870a-16580cd501ed")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "EELOO PAD DISP v2.1"
+		(at 75.796428 113.41625 0)
+		(layer "B.SilkS")
+		(uuid "270961ac-8211-49d8-acc9-fbce40134e55")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+			(justify mirror)
+		)
+	)
 	(segment
 		(start 215.2926 61.4135)
 		(end 215.2926 62.363499)

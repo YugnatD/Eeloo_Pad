@@ -6803,7 +6803,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "3ad5c2bc-c877-4f03-a9aa-b007e3b23fdb")
 		(property "Reference" "C84"
 			(at 73.762 77.778 0)
@@ -8499,7 +8499,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "911fc864-6bd6-49c1-af4b-4a24a71731aa")
 		(property "Reference" "C83"
 			(at 60.96 77.47 0)
@@ -11448,7 +11448,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C19077576"
+		(property "LCSC Part" "C78414"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -11459,7 +11459,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "hongjiacheng"
+		(property "Manufacturer_Name" "Brightking"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)

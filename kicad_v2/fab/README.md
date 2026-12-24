@@ -1,10 +1,10 @@
 # Eeloo Pad v2 – fichiers de fabrication JLCPCB
 
-Générés le 2026-12-21 depuis `kicad_v2/<carte>/<carte>.kicad_pcb` (0 erreur DRC, 0 liaison manquante sur les 6 cartes).
+Générés le 2026-12-24 depuis `kicad_v2/<carte>/<carte>.kicad_pcb` (0 erreur DRC, 0 liaison manquante sur les 6 cartes).
 
 | Carte | Rôle | Taille (mm) | Faces à assembler | Pièces CMS | Pièces à souder à la main |
 |---|---|---|---|---|---|
-| `main` | carte mère | 100 × 100 | 2 | 132 | 18 |
+| `main` | carte mère | 100 × 100 | 2 | 130 | 18 |
 | `top` | touches du haut | 300 × 55 | 2 | 59 | 19 |
 | `key` | pavé de touches | 44 × 127 | 2 | 40 | 12 |
 | `disp` | afficheurs | 232 × 63 | 1 (arrière) | 48 | 13 |
@@ -20,10 +20,17 @@ Toutes les cartes : 2 couches, 1,6 mm. Pour chaque carte :
 
 Après l'audit du 2026-12-21, `main` (v2.4) et `top` (v2.2) ont été corrigées et leurs fichiers régénérés : vias sortis des pastilles, 5 V renforcé, C34 rapproché d'IC7, C114 décalé (`tools/kicad_v2/main_v24_audit.py` et `top_v22_vias.py`).
 
+Le 2026-12-24 (`main` v2.5, `top` v2.3, les autres v2.1), sans changement de cuivre :
+
+- nom et version de la carte, et rôle de chaque connecteur, écrits sur les 6 cartes (`board_labels.py`) ;
+- `main` : D12 passe à la référence C78414 (même pièce, C19077576 était presque épuisée) ; C83 et C84 ne sont plus montés, car le CH334F a déjà les condensateurs de son quartz (`main_v25.py`).
+
 ## À régler avant de commander
 
-1. **HT16K33A-28SSOP (C5444738), 6 par carte `disp`** : stock 0 chez JLCPCB le 2026-12-21. Le précommander (19 pièces minimum, environ 9 $) et attendre son arrivée avant de commander l'assemblage de `disp`. Remplaçant : **VK16K33AA (Vinka), SSOP-28 150 mil**, sans stock chez JLCPCB non plus, donc à acheter ailleurs et à souder à la main (brochage 28 broches identique d'après la fiche VK16K33 ; vérifier celle du VK16K33AA). Les versions 20 et 24 broches ne conviennent pas : il faut 15 lignes de segments.
-2. **Orientations** : contrôler chaque ligne des tableaux ci-dessous dans l'aperçu de placement JLCPCB, avant de payer.
+1. **HT16K33A-28SSOP (C5444738), 6 par carte `disp`** : stock 0 chez JLCPCB le 2026-12-24. Le précommander (19 pièces minimum, environ 9 $) et attendre son arrivée avant de commander l'assemblage de `disp`. Remplaçant : **VK16K33AA (Vinka), SSOP-28 150 mil**, sans stock chez JLCPCB non plus, donc à acheter ailleurs et à souder à la main (brochage 28 broches identique d'après la fiche VK16K33 ; vérifier celle du VK16K33AA). Les versions 20 et 24 broches ne conviennent pas : il faut 15 lignes de segments.
+2. **AP63203WU-7 (C780769), 1 par carte `main`** : stock 0 chez JLCPCB le 2026-12-24, pas d'équivalent au même brochage trouvé. Le précommander en même temps que le HT16K33A, avant de commander l'assemblage de `main`.
+3. **`top` et `key`** : composants sur les deux faces et moins de 70 mm de large. JLCPCB demandera probablement des bords détachables ; à confirmer au devis.
+4. **Orientations** : contrôler chaque ligne des tableaux ci-dessous dans l'aperçu de placement JLCPCB, avant de payer.
 
 ## Contrôle des orientations
 
@@ -31,7 +38,10 @@ Après l'audit du 2026-12-21, `main` (v2.4) et `top` (v2.2) ont été corrigées
 
 La position de la broche 1 est donnée en regardant la face concernée, carte dans le sens de l'image. Pour les diodes, la broche 1 est la cathode (le trait).
 
-**Note LED (SK6812MINI-EA et SK6812MINI-HS)** : la fiche OPSCO numérote 1 GND, 2 DIN, 3 VDD, 4 DOUT ; notre empreinte numérote 1 VDD, 2 DOUT, 3 GND, 4 DIN. Le câblage est bon, seuls les numéros changent. Le tableau donne donc la position de **GND** (broche 1 du fabricant, pastille 3 chez nous ; coin coupé sur la SK6812MINI-EA). Sur les images `*_pin1_*.png`, le repère des LED est notre pastille 1 (VDD), dans le coin opposé.
+**Note LED** : JLCPCB ne numérote pas les deux modèles de la même façon. Le câblage est bon dans les deux cas.
+
+- SK6812MINI-EA (`top`, `key`) : 1 VDD, 2 DOUT, 3 GND, 4 DIN, comme notre empreinte. La broche 1 est donc **VDD**. Le coin coupé du boîtier est du côté GND, dans le coin opposé.
+- SK6812MINI-HS (LED8, `main`) : 1 GND, 2 DIN, 3 VDD, 4 DOUT, à l'inverse de notre empreinte. La broche 1 de JLCPCB est donc **GND** ; sur `main_pin1_B.png`, le repère rouge est notre pastille 1 (VDD), dans le coin opposé.
 
 ### main
 
@@ -60,14 +70,14 @@ La position de la broche 1 est donnée en regardant la face concernée, carte da
 | Repères | Pièce | LCSC | Face | Broche 1 | Rotation CPL | État |
 |---|---|---|---|---|---|---|
 | IC2 IC8 | PCA9535PW | C255606 | avant | bas gauche | 0 | corrigé |
-| LED4 LED5 LED9 LED10 LED13 LED14 LED15 LED18 LED19 LED20 LED23 LED24 LED25 | SK6812MINI-EA | C5378731 | arrière | GND : bas gauche (voir note LED) | 0 | **à vérifier** |
+| LED4 LED5 LED9 LED10 LED13 LED14 LED15 LED18 LED19 LED20 LED23 LED24 LED25 | SK6812MINI-EA | C5378731 | arrière | VDD : haut droite (voir note LED) | 0 | **à vérifier** |
 
 ### key
 
 | Repères | Pièce | LCSC | Face | Broche 1 | Rotation CPL | État |
 |---|---|---|---|---|---|---|
 | IC3 | PCA9535PW | C255606 | avant | bas gauche | 0 | corrigé |
-| LED1 LED2 LED3 LED6 LED7 LED11 LED12 LED16 LED17 LED21 LED22 | SK6812MINI-EA | C5378731 | arrière | GND : bas gauche (voir note LED) | 0 | **à vérifier** |
+| LED1 LED2 LED3 LED6 LED7 LED11 LED12 LED16 LED17 LED21 LED22 | SK6812MINI-EA | C5378731 | arrière | VDD : haut droite (voir note LED) | 0 | **à vérifier** |
 
 ### disp
 

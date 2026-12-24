@@ -14139,6 +14139,30 @@
 		(layer "Edge.Cuts")
 		(uuid "401722f9-0fb8-46e3-853d-e70db0d05f72")
 	)
+	(gr_text "MAIN J21"
+		(at 327.35119 116.89825 0)
+		(layer "B.SilkS")
+		(uuid "326ce48d-fef7-4f29-b91a-e03fc631bf43")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "EELOO PAD KEY v2.1"
+		(at 342.496428 235.96625 0)
+		(layer "B.SilkS")
+		(uuid "342fdbf9-3b88-419a-9d43-314211ece369")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+			(justify mirror)
+		)
+	)
 	(segment
 		(start 356.637 193.45)
 		(end 356.637 194.53)

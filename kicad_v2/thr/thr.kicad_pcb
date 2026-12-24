@@ -151,67 +151,6 @@
 	(footprint ""
 		(layer "F.Cu")
 		(uuid "46621311-2b6e-47c2-9847-e41f7df979dc")
-		(at 23.2 160)
-		(property "Reference" "H28"
-			(at 0 -4.2 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "a5f7a839-7e2c-4fd4-ac79-b0400f7d564f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MountingHole_3.2mm_M3_Pad"
-			(at 0 4.2 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "d65d7e85-fb68-423f-aa23-beb3e5849042")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "e662bb4e-6fc1-41de-83f2-d24ffa25af63")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "2d48d436-68a0-4e34-86c2-5b3a967be224")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr board_only exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(pad "1" thru_hole circle
-			(at 0 0)
-			(size 6 6)
-			(drill 3.2)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(thermal_bridge_angle 90)
-			(uuid "553b5506-0d60-4635-b42a-a2d7e3dd7226")
-		)
-		(embedded_fonts no)
-	)
-	(footprint ""
-		(layer "F.Cu")
-		(uuid "46621311-2b6e-47c2-9847-e41f7df979dc")
 		(at 23.2 201.5)
 		(property "Reference" "H29"
 			(at 0 -4.2 0)
@@ -251,6 +190,67 @@
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "f9f36c61-fdaf-4b7c-a622-02c34bc640bc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(pad "1" thru_hole circle
+			(at 0 0)
+			(size 6 6)
+			(drill 3.2)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(thermal_bridge_angle 90)
+			(uuid "553b5506-0d60-4635-b42a-a2d7e3dd7226")
+		)
+		(embedded_fonts no)
+	)
+	(footprint ""
+		(layer "F.Cu")
+		(uuid "46621311-2b6e-47c2-9847-e41f7df979dc")
+		(at 23.2 160)
+		(property "Reference" "H28"
+			(at 0 -4.2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "a5f7a839-7e2c-4fd4-ac79-b0400f7d564f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_3.2mm_M3_Pad"
+			(at 0 4.2 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d65d7e85-fb68-423f-aa23-beb3e5849042")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e662bb4e-6fc1-41de-83f2-d24ffa25af63")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2d48d436-68a0-4e34-86c2-5b3a967be224")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1036,6 +1036,30 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "1318516d-7ddf-43a3-b076-4d3542cdb653")
+	)
+	(gr_text "MAIN J11"
+		(at 26.55119 196.29825 0)
+		(layer "B.SilkS")
+		(uuid "152cfde1-c988-4401-bbaf-a695ed64ef9c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "EELOO PAD THR v2.1"
+		(at 23.86625 134.232143 90)
+		(layer "B.SilkS")
+		(uuid "aafe5e63-ecdc-40d6-818a-d21210eb169f")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+			(justify mirror)
+		)
 	)
 	(via
 		(at 32.15 197.45)

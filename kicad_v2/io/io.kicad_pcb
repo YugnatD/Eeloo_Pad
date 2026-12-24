@@ -2620,6 +2620,84 @@
 		(layer "Edge.Cuts")
 		(uuid "8874f2a8-74ac-4473-8fe8-220c6f721720")
 	)
+	(gr_text "MAIN J1"
+		(at 140.675 40.99825 0)
+		(layer "F.SilkS")
+		(uuid "91a70cb8-9b68-4ab7-9ac0-1e4bb79fdfd0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "MAIN J45"
+		(at 149.75119 30.39825 0)
+		(layer "F.SilkS")
+		(uuid "0318ccc8-359c-43b6-804e-f0d5fe72bbdb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "12V DC"
+		(at 165.036905 30.09825 0)
+		(layer "F.SilkS")
+		(uuid "7e92032c-0082-4cf6-bdf9-f92f572e4806")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "USB PC"
+		(at 142.29825 21.255953 90)
+		(layer "F.SilkS")
+		(uuid "792c5553-190a-40e0-8171-7cb38ea24144")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 149.303571 33.76625 0)
+		(layer "F.SilkS")
+		(uuid "14baa1fe-e23e-464f-ac0e-5c42c54bca28")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "-"
+		(at 160.703571 37.16625 0)
+		(layer "F.SilkS")
+		(uuid "d9c3f51f-a8a7-45ea-a4e9-3250ea91e5b2")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+		)
+	)
+	(gr_text "EELOO PAD IO v2.1"
+		(at 138.467857 33.86625 0)
+		(layer "B.SilkS")
+		(uuid "5876d5d6-cd91-40c4-87a6-5c4cb1b2ac3e")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.25)
+			)
+			(justify mirror)
+		)
+	)
 	(segment
 		(start 132.8 24)
 		(end 131.68 24)
