@@ -176,7 +176,7 @@
 					)
 				)
 			)
-			(property "Value" "ESP32-P4-WIFI6-Touch-LCD-3.4C"
+			(property "Value" "ESP32-P4-WIFI6-Touch-LCD-4C"
 				(at 0 -29.21 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -197,7 +197,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-3.4C"
+			(property "Datasheet" "https://www.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4C"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -208,7 +208,7 @@
 					)
 				)
 			)
-			(property "Description" "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C board, 40-pin J8 interface (female 2.54mm socket on the board)"
+			(property "Description" "Waveshare ESP32-P4-WIFI6-Touch-LCD-4C board, 40-pin J8 interface (female 2.54mm socket on the board)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1546,7 +1546,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "ESP32-P4 board (Waveshare 3.4C) on the navball USB = hub port 1.\nU10 pins = J8 socket pins of the board (2x20, 2.54mm). Mate with a MALE 2x20 header.\nFootprint drawn to scale from the manufacturer DXF/STEP: pin 1 = marker square on the board socket; pins 38/40 = 5V.\n3V3 pins are the board's own outputs: left unconnected."
+	(text "ESP32-P4 board (Waveshare 4C) on the navball USB = hub port 1.\nU10 pins = J8 socket pins of the board (2x20, 2.54mm). Mate with a MALE 2x20 header.\nFootprint drawn to scale from the manufacturer DXF/STEP: pin 1 = marker square on the board socket; pins 38/40 = 5V.\n3V3 pins are the board's own outputs: left unconnected."
 		(exclude_from_sim no)
 		(at 60 150 0)
 		(effects
@@ -2687,7 +2687,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "ESP32-P4-WIFI6-Touch-LCD-3.4C"
+		(property "Value" "ESP32-P4-WIFI6-Touch-LCD-4C"
 			(at 137.16 73.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2709,7 +2709,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-3.4C"
+		(property "Datasheet" "https://www.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4C"
 			(at 152.4 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -2764,7 +2764,7 @@
 				)
 			)
 		)
-		(property "Board" "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C (bought separately)"
+		(property "Board" "Waveshare ESP32-P4-WIFI6-Touch-LCD-4C (bought separately)"
 			(at 152.4 101.6 0)
 			(hide yes)
 			(show_name no)

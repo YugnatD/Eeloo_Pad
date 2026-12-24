@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(descr "Male 2x20 2.54mm header for the Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C (female J8 socket on its back). Pin numbering corrected 2026-11-21 after a continuity test on the real module: pin 1 (GND, square pad) at the end away from pins 39/40 (3V3/5V); D-/D+ = pins 13/14. Board outline, 115mm display, holes and connectors from the DXF.")
+	(descr "Male 2x20 2.54mm header for the Waveshare ESP32-P4-WIFI6-Touch-LCD-4C (female J8 socket on its back). Pin numbering corrected 2026-11-21 after a continuity test on the real module: pin 1 (GND, square pad) at the end away from pins 39/40 (3V3/5V); D-/D+ = pins 13/14. Board outline, 115mm display, holes and connectors from the DXF.")
 	(tags "esp32 p4 waveshare header 2x20 display")
 	(property "Reference" "REF**"
 		(at 24.13 -5.5 0)
@@ -13391,7 +13391,7 @@
 	)
 	(fp_circle
 		(center 34.388 -23.203)
-		(end 91.888 -23.203)
+		(end 97.388 -23.203)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -13539,7 +13539,7 @@
 		)
 		(uuid "0caa222f-a25c-4b92-86ac-ead826d58e5b")
 	)
-	(fp_text user "ESP32-P4 3.4C (vue du dessus, ecran = cercle 115mm)"
+	(fp_text user "ESP32-P4 4C (vue du dessus, ecran = cercle 126mm)"
 		(at 34.39 0.8 0)
 		(layer "F.Fab")
 		(effects
@@ -13552,7 +13552,7 @@
 	)
 	(fp_circle
 		(center 34.39 -23.2)
-		(end 91.89 -23.2)
+		(end 97.39 -23.2)
 		(stroke
 			(width 0.25)
 			(type dash)
@@ -13561,7 +13561,7 @@
 		(layer "F.SilkS")
 		(uuid "7c9d8f28-7323-42b9-a105-c16a71f2669a")
 	)
-	(fp_text user "ECRAN 115mm"
+	(fp_text user "ECRAN 126mm"
 		(at 34.39 -83.7 0)
 		(layer "F.SilkS")
 		(effects

@@ -5076,7 +5076,7 @@
 				)
 			)
 		)
-		(property "Value" "ESP32-P4-WIFI6-Touch-LCD-3.4C"
+		(property "Value" "ESP32-P4-WIFI6-Touch-LCD-4C"
 			(at 0 -29.21 0)
 			(effects
 				(font
@@ -5093,7 +5093,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-3.4C"
+		(property "Datasheet" "https://www.waveshare.com/wiki/ESP32-P4-WIFI6-Touch-LCD-4C"
 			(at 0 0 0)
 			(effects
 				(font
@@ -5102,7 +5102,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Waveshare ESP32-P4-WIFI6-Touch-LCD-3.4C board, 40-pin J8 interface (female 2.54mm socket on the board)"
+		(property "Description" "Waveshare ESP32-P4-WIFI6-Touch-LCD-4C board, 40-pin J8 interface (female 2.54mm socket on the board)"
 			(at 0 0 0)
 			(effects
 				(font
