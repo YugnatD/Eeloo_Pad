@@ -27,10 +27,11 @@ Le 2026-12-24 (`main` v2.5, `top` v2.3, les autres v2.1), sans changement de cui
 
 ## À régler avant de commander
 
-1. **HT16K33A-28SSOP (C5444738), 6 par carte `disp`** : stock 0 chez JLCPCB le 2026-12-24. Le précommander (19 pièces minimum, environ 9 $) et attendre son arrivée avant de commander l'assemblage de `disp`. Remplaçant : **VK16K33AA (Vinka), SSOP-28 150 mil**, sans stock chez JLCPCB non plus, donc à acheter ailleurs et à souder à la main (brochage 28 broches identique d'après la fiche VK16K33 ; vérifier celle du VK16K33AA). Les versions 20 et 24 broches ne conviennent pas : il faut 15 lignes de segments.
+1. **HT16K33A-28SSOP (C5444738), 6 par carte `disp`** : stock 0 chez JLCPCB le 2026-12-24. Le précommander (19 pièces minimum, environ 9 $ : assez pour 3 cartes montées, il en faut 30 pour 5) et attendre son arrivée avant de commander l'assemblage de `disp`. Remplaçant : **VK16K33AA (Vinka), SSOP-28 150 mil**, sans stock chez JLCPCB non plus, donc à acheter ailleurs et à souder à la main (brochage 28 broches identique d'après la fiche VK16K33 ; vérifier celle du VK16K33AA). Les versions 20 et 24 broches ne conviennent pas : il faut 15 lignes de segments.
 2. **AP63203WU-7 (C780769), 1 par carte `main`** : stock 0 chez JLCPCB le 2026-12-24, pas d'équivalent au même brochage trouvé. Le précommander (7 pièces minimum, environ 10 $) en même temps que le HT16K33A, avant de commander l'assemblage de `main`.
 3. **`top` et `key`** : composants sur les deux faces et moins de 70 mm de large. JLCPCB ajoute lui-même des bords détachables (vu au devis le 2026-12-24 : `top` passe à 299,5 × 70,5 mm et `key` à 71,35 × 127,05 mm). Ils se cassent à la main, ou l'option « Depaneling » les retire.
-4. **Orientations** : contrôler chaque ligne des tableaux ci-dessous dans l'aperçu de placement JLCPCB, avant de payer.
+4. **Quantités** : 5 circuits imprimés au minimum, mais « PCBA Qty » permet de n'en faire monter que 2. `disp` (une seule face) passe en assemblage Economic ; `main`, `top` et `key` (deux faces) demandent l'assemblage Standard.
+5. **Orientations** : contrôler chaque ligne des tableaux ci-dessous dans l'aperçu de placement JLCPCB, avant de payer.
 
 ## Contrôle des orientations
 
@@ -41,6 +42,8 @@ Le 2026-12-24 (`main` v2.5, `top` v2.3, les autres v2.1), sans changement de cui
 Pour `main`, dix pièces ont été corrigées (`ROT_LCSC`) : C121, IC4, IC5, IC6, IC7, Q1, U7, U8, U9 et U11. Sans cela, C121 aurait été montée à l'envers. U7 n'est pas en stock et n'apparaît donc pas dans l'aperçu : sa correction vient de l'empreinte montrée sur sa fiche (jlcpcb.com/partdetail/C780769, onglet « PCB Footprint/Symbol »), qui donne l'angle zéro de JLCPCB. La même lecture redonne bien les corrections de C7519 et C7484, vues justes dans l'aperçu.
 
 Pour `top` et `key`, les LED SK6812MINI-EA (C5378731) ont été tournées d'un demi-tour (`ROT_LCSC`). Sans cela, le 5 V et la masse étaient inversés sur les 24 LED.
+
+Pour `disp`, les six HT16K33A ont été tournés d'un quart de tour, d'après leur fiche (jlcpcb.com/partdetail/C5444738), comme pour U7 : ils ne sont pas en stock non plus.
 
 La position de la broche 1 est donnée en regardant la face concernée, carte dans le sens de l'image. Pour les diodes, la broche 1 est la cathode (le trait).
 
@@ -89,8 +92,8 @@ La position de la broche 1 est donnée en regardant la face concernée, carte da
 
 | Repères | Pièce | LCSC | Face | Broche 1 | Rotation CPL | État |
 |---|---|---|---|---|---|---|
-| D1 D2 D3 D4 D5 D6 | SD103AWS | C181207 | arrière | bas | 90 | **à vérifier** |
-| U1 U2 U3 U4 U5 U6 | HT16K33A-28SSOP | C5444738 | arrière | bas gauche | 90 | **à vérifier** |
+| D1 D2 D3 D4 D5 D6 | SD103AWS | C181207 | arrière | bas | 90 | **vérifié** le 2026-12-24 |
+| U1 U2 U3 U4 U5 U6 | HT16K33A-28SSOP | C5444738 | arrière | bas gauche | 0 | corrigé d'après la fiche JLCPCB, **à confirmer** dans l'aperçu (stock 0) |
 
 ### io
 
