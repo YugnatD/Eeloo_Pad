@@ -29,7 +29,7 @@ Le 2026-12-24 (`main` v2.5, `top` v2.3, les autres v2.1), sans changement de cui
 
 1. **HT16K33A-28SSOP (C5444738), 6 par carte `disp`** : stock 0 chez JLCPCB le 2026-12-24. Le précommander (19 pièces minimum, environ 9 $) et attendre son arrivée avant de commander l'assemblage de `disp`. Remplaçant : **VK16K33AA (Vinka), SSOP-28 150 mil**, sans stock chez JLCPCB non plus, donc à acheter ailleurs et à souder à la main (brochage 28 broches identique d'après la fiche VK16K33 ; vérifier celle du VK16K33AA). Les versions 20 et 24 broches ne conviennent pas : il faut 15 lignes de segments.
 2. **AP63203WU-7 (C780769), 1 par carte `main`** : stock 0 chez JLCPCB le 2026-12-24, pas d'équivalent au même brochage trouvé. Le précommander (7 pièces minimum, environ 10 $) en même temps que le HT16K33A, avant de commander l'assemblage de `main`.
-3. **`top` et `key`** : composants sur les deux faces et moins de 70 mm de large. JLCPCB ajoute lui-même des bords détachables (`top` passe à 299,5 × 70,5 mm, vu au devis le 2026-12-24 ; `key` à confirmer). Ils se cassent à la main, ou l'option « Depaneling » les retire.
+3. **`top` et `key`** : composants sur les deux faces et moins de 70 mm de large. JLCPCB ajoute lui-même des bords détachables (vu au devis le 2026-12-24 : `top` passe à 299,5 × 70,5 mm et `key` à 71,35 × 127,05 mm). Ils se cassent à la main, ou l'option « Depaneling » les retire.
 4. **Orientations** : contrôler chaque ligne des tableaux ci-dessous dans l'aperçu de placement JLCPCB, avant de payer.
 
 ## Contrôle des orientations
@@ -82,8 +82,8 @@ La position de la broche 1 est donnée en regardant la face concernée, carte da
 
 | Repères | Pièce | LCSC | Face | Broche 1 | Rotation CPL | État |
 |---|---|---|---|---|---|---|
-| IC3 | PCA9535PW | C255606 | avant | bas gauche | 0 | corrigé |
-| LED1 LED2 LED3 LED6 LED7 LED11 LED12 LED16 LED17 LED21 LED22 | SK6812MINI-EA | C5378731 | arrière | VDD : haut droite (voir note LED) | 180 | corrigé comme sur `top`, **à confirmer** dans l'aperçu de `key` |
+| IC3 | PCA9535PW | C255606 | avant | bas gauche | 0 | **vérifié** le 2026-12-24 |
+| LED1 LED2 LED3 LED6 LED7 LED11 LED12 LED16 LED17 LED21 LED22 | SK6812MINI-EA | C5378731 | arrière | VDD : haut droite (voir note LED) | 180 | **vérifié** le 2026-12-24 |
 
 ### disp
 
