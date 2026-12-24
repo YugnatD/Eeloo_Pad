@@ -36,6 +36,8 @@ Le 2026-12-24 (`main` v2.5, `top` v2.3, les autres v2.1), sans changement de cui
 
 « Corrigé » : la correction de rotation est la même dans deux tables publiques. « À vérifier » : pas de correction fiable connue, l'angle KiCad est envoyé tel quel (converti pour la face arrière). Une pièce mal tournée dans l'aperçu se corrige directement là, puis se reporte dans `ROT` de `tools/kicad_v2/make_fab.py`.
 
+« Vérifié » : contrôlé dans l'aperçu de placement JLCPCB, avec le CPL de ce dossier. Pour `io`, deux corrections ont été nécessaires : U13 tournée d'un quart de tour (`ROT_LCSC`), et J27 déplacée de 1,26 mm, car JLCPCB la place par le centre de ses pastilles (`CENTRE`). Attention, JLCPCB **décoche J27** à chaque chargement de la BOM (pièce avec supplément) : la recocher avant de continuer.
+
 La position de la broche 1 est donnée en regardant la face concernée, carte dans le sens de l'image. Pour les diodes, la broche 1 est la cathode (le trait).
 
 **Note LED** : JLCPCB ne numérote pas les deux modèles de la même façon. Le câblage est bon dans les deux cas.
@@ -90,8 +92,8 @@ La position de la broche 1 est donnée en regardant la face concernée, carte da
 
 | Repères | Pièce | LCSC | Face | Broche 1 | Rotation CPL | État |
 |---|---|---|---|---|---|---|
-| J27 | USB-C PC | C2997433 | avant | droite | 180 | **à vérifier** |
-| U13 | USBLC6-2SC6 | C7519 | avant | bas gauche | 90 | **à vérifier** |
+| J27 | USB-C PC | C2997433 | avant | droite | 180 | **vérifié** le 2026-12-24 |
+| U13 | USBLC6-2SC6 | C7519 | avant | bas gauche | 0 | **vérifié** le 2026-12-24 |
 
 ## Regénérer
 

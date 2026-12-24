@@ -17,6 +17,8 @@ with zipfile.ZipFile(f'{OUT}/{N}_gerbers.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(glob.glob(G + '/*')):
         if not f.endswith('.gbrjob'): z.write(f, os.path.basename(f))
 ROT = [(r'^TSOT-23-6', 180), (r'^CP_Elec', 180), (r'^TSSOP-24', 270)]           # two public tables agree
+ROT_LCSC = {'C7519': 270}                                                      # seen in the JLCPCB placement preview
+CENTRE = re.compile(r'^USB_C')                                                 # JLCPCB origin = centre of all the pads, not the KiCad one
 POL = re.compile(r'^(TSOT|SOT|CP_|TSSOP|SOP|SON|QFN|SC0914|Texas|LED_|D_SM|D_SOD|USB_C)')
 NOPOL = {'D12', 'D_SMBJ'}                                                      # SMBJ20CA is bidirectional
 b = pcbnew.LoadBoard(PCB); M = lambda v: v / 1e6
@@ -31,12 +33,15 @@ for f in sorted(b.GetFootprints(), key=key):
     assert l, r + ' has no LCSC number'
     bom.setdefault((l, fp), [f.GetValue(), []])[1].append(r)
     back = f.IsFlipped(); k = f.GetOrientationDegrees() % 360
-    c = next((v for p, v in ROT if re.match(p, fp)), None)
+    c = ROT_LCSC.get(l, next((v for p, v in ROT if re.match(p, fp)), None))
     rot = ((180 - k) if back else k) + (c or 0)
     bb = [p for p in f.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
     x = (min(p.GetBoundingBox().GetLeft() for p in bb) + max(p.GetBoundingBox().GetRight() for p in bb)) / 2
     y = (min(p.GetBoundingBox().GetTop() for p in bb) + max(p.GetBoundingBox().GetBottom() for p in bb)) / 2
     q = f.GetPosition()
+    if CENTRE.match(fp):
+        pb = [p.GetBoundingBox() for p in f.Pads()]
+        q = pcbnew.VECTOR2I((min(z.GetLeft() for z in pb) + max(z.GetRight() for z in pb)) // 2, (min(z.GetTop() for z in pb) + max(z.GetBottom() for z in pb)) // 2)
     cpl.append((r, f'{M(q.x):.4f}mm', f'{-M(q.y):.4f}mm', 'Bottom' if back else 'Top', f'{rot % 360:g}'))
     if POL.match(fp) and r not in NOPOL:
         p1 = next((p for p in f.Pads() if p.GetNumber() in ('1', 'A1')), None); d = p1.GetPosition()
