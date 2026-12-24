@@ -1,0 +1,905 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "scr_case",
+    "expression": "126 mm",
+    "comment": "diametre du boitier rond du module 4C"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "scr_clr",
+    "expression": "0.8 mm",
+    "comment": "jeu radial autour du module dans la poche"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "scr_wclr",
+    "expression": "1 mm",
+    "comment": "jeu radial entre le module et le creux de la paroi du bas"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seam_b",
+    "expression": "247 mm",
+    "comment": "x du joint de la coque dans la moitie basse (hors de la poche ecran)"
+   }
+  },
+  {
+   "command": "parameters.change",
+   "params": {
+    "name": "scr_open",
+    "expression": "103 mm"
+   }
+  },
+  {
+   "command": "parameters.change",
+   "params": {
+    "name": "scr_pocket",
+    "expression": "scr_case + 2*scr_clr"
+   }
+  },
+  {
+   "command": "parameters.change",
+   "params": {
+    "name": "scr_bezel",
+    "expression": "3.63 mm"
+   }
+  },
+  {
+   "command": "parameters.change",
+   "params": {
+    "name": "scr_off",
+    "expression": "14.87 mm"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "MAIN"
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/boards/main_noscreen.step",
+    "flatten": true,
+    "name": "MAIN",
+    "matrix": [
+     1,
+     0,
+     0,
+     "main_dx",
+     0,
+     1,
+     0,
+     "-main_dy",
+     0,
+     0,
+     1,
+     "z_main - pcb_t"
+    ]
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 352,
+    "set": {
+     "base": [
+      "150 mm + main_dx",
+      "-(150 mm + main_dy)",
+      "z_main + scr_off - 2.37 mm"
+     ],
+     "height": "6 mm",
+     "radius": "scr_case/2"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 353,
+    "set": {
+     "corner": [
+      "150 mm + main_dx",
+      "-(150 mm + main_dy) - 4.5 mm",
+      "z_main + scr_off - 6.87 mm"
+     ],
+     "height": "9.2 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 354,
+    "set": {
+     "corner": [
+      "150 mm + main_dx + 37.145 mm",
+      "-(150 mm + main_dy) + 3.5 mm",
+      "z_main + scr_off - 8.375 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 565,
+    "set": {
+     "base": [
+      "112.5 mm + main_dx",
+      "-(187.5 mm + main_dy)",
+      "z_main + scr_off - 11.6 mm"
+     ],
+     "height": "5.23 mm",
+     "radius": "5.05 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 566,
+    "set": {
+     "base": [
+      "187.5 mm + main_dx",
+      "-(187.5 mm + main_dy)",
+      "z_main + scr_off - 11.6 mm"
+     ],
+     "height": "5.23 mm",
+     "radius": "5.05 mm"
+    }
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "ScrBoss1",
+    "diameter": "7.12 mm",
+    "height": "4.1 mm",
+    "base": [
+     "150 mm + main_dx + (-37.5 mm)",
+     "-(150 mm + main_dy + (-37.5 mm))",
+     "z_main + scr_off - 6.37 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "ScreenModule_simpl"
+    ]
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 538,
+    "set": {
+     "base": [
+      "150 mm + main_dx + (-37.5 mm)",
+      "-(150 mm + main_dy + (-37.5 mm))",
+      "z_main"
+     ],
+     "height": "scr_off - 6.37 mm",
+     "radius": "4 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 539,
+    "set": {
+     "base": [
+      "150 mm + main_dx + (-37.5 mm)",
+      "-(150 mm + main_dy + (-37.5 mm))",
+      "z_main - pcb_t - 4 mm"
+     ],
+     "height": "4 mm",
+     "radius": "3.5 mm"
+    }
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "ScrBoss2",
+    "diameter": "7.12 mm",
+    "height": "4.1 mm",
+    "base": [
+     "150 mm + main_dx + (37.5 mm)",
+     "-(150 mm + main_dy + (-37.5 mm))",
+     "z_main + scr_off - 6.37 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "ScreenModule_simpl"
+    ]
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 540,
+    "set": {
+     "base": [
+      "150 mm + main_dx + (37.5 mm)",
+      "-(150 mm + main_dy + (-37.5 mm))",
+      "z_main"
+     ],
+     "height": "scr_off - 6.37 mm",
+     "radius": "4 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 541,
+    "set": {
+     "base": [
+      "150 mm + main_dx + (37.5 mm)",
+      "-(150 mm + main_dy + (-37.5 mm))",
+      "z_main - pcb_t - 4 mm"
+     ],
+     "height": "4 mm",
+     "radius": "3.5 mm"
+    }
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "ScrBoss3",
+    "diameter": "7.12 mm",
+    "height": "4.1 mm",
+    "base": [
+     "150 mm + main_dx + (-37.5 mm)",
+     "-(150 mm + main_dy + (37.5 mm))",
+     "z_main + scr_off - 6.37 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "ScreenModule_simpl"
+    ]
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 542,
+    "set": {
+     "base": [
+      "150 mm + main_dx + (-37.5 mm)",
+      "-(150 mm + main_dy + (37.5 mm))",
+      "z_main"
+     ],
+     "height": "scr_off - 6.37 mm",
+     "radius": "4 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 543,
+    "set": {
+     "base": [
+      "150 mm + main_dx + (-37.5 mm)",
+      "-(150 mm + main_dy + (37.5 mm))",
+      "z_main - pcb_t - 4 mm"
+     ],
+     "height": "4 mm",
+     "radius": "3.5 mm"
+    }
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "ScrBoss4",
+    "diameter": "7.12 mm",
+    "height": "4.1 mm",
+    "base": [
+     "150 mm + main_dx + (37.5 mm)",
+     "-(150 mm + main_dy + (37.5 mm))",
+     "z_main + scr_off - 6.37 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "ScreenModule_simpl"
+    ]
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 544,
+    "set": {
+     "base": [
+      "150 mm + main_dx + (37.5 mm)",
+      "-(150 mm + main_dy + (37.5 mm))",
+      "z_main"
+     ],
+     "height": "scr_off - 6.37 mm",
+     "radius": "4 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 545,
+    "set": {
+     "base": [
+      "150 mm + main_dx + (37.5 mm)",
+      "-(150 mm + main_dy + (37.5 mm))",
+      "z_main - pcb_t - 4 mm"
+     ],
+     "height": "4 mm",
+     "radius": "3.5 mm"
+    }
+   }
+  },
+  {
+   "command": "sketch.move_points",
+   "params": {
+    "sketch": 346,
+    "moves": [
+     {
+      "point": "l1.end",
+      "to": [
+       229.3,
+       -98
+      ]
+     },
+     {
+      "point": "l2.end",
+      "to": [
+       238,
+       -98
+      ]
+     },
+     {
+      "point": "l3.end",
+      "to": [
+       238,
+       -106
+      ]
+     },
+     {
+      "point": "l4.end",
+      "to": [
+       247,
+       -106
+      ]
+     },
+     {
+      "point": "l5.end",
+      "to": [
+       247,
+       -246
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 399,
+    "set": {
+     "base": [
+      "229.3 mm - 4 mm",
+      "-83 mm",
+      "-T/2"
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "height": "8 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 400,
+    "set": {
+     "base": [
+      "seam_b - 4 mm",
+      "-120 mm",
+      "-T/2"
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "height": "8 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 401,
+    "set": {
+     "base": [
+      "seam_b - 4 mm",
+      "-150 mm",
+      "-T/2"
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "height": "8 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 402,
+    "set": {
+     "base": [
+      "seam_b - 4 mm",
+      "-218 mm",
+      "-T/2"
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "height": "8 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 383,
+    "set": {
+     "corner": [
+      "seam_b - 9 mm",
+      "-(iy1 - pad_t/2) - 0.5 mm",
+      "-30 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 384,
+    "set": {
+     "corner": [
+      "seam_b + 9 mm",
+      "-(iy1 - pad_t/2) - 0.5 mm",
+      "-30 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 386,
+    "set": {
+     "corner": [
+      "seam_b",
+      "-(iy1 - pad_t - splice_t/2)",
+      "-30 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 391,
+    "set": {
+     "base": [
+      "seam_b - 9 mm",
+      "-(iy1 - pad_t)",
+      "-30 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 392,
+    "set": {
+     "base": [
+      "seam_b - 9 mm",
+      "-(iy1 - pad_t - splice_t - 1 mm)",
+      "-30 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 393,
+    "set": {
+     "base": [
+      "seam_b + 9 mm",
+      "-(iy1 - pad_t)",
+      "-30 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 394,
+    "set": {
+     "base": [
+      "seam_b + 9 mm",
+      "-(iy1 - pad_t - splice_t - 1 mm)",
+      "-30 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 396,
+    "set": {
+     "base": [
+      "seam_b - 4 mm",
+      "-(iy1 + wall/2 - pin_pad/2)",
+      "-10 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 398,
+    "set": {
+     "base": [
+      "seam_b - 4 mm",
+      "-(iy1 + wall/2 - pin_pad/2)",
+      "-45 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 580,
+    "set": {
+     "base": [
+      "seam_b - 4 mm",
+      "-(iy1 + wall/2 - pin_pad/2)",
+      "-10 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 594,
+    "set": {
+     "base": [
+      "seam_b - 4 mm",
+      "-(iy1 + wall/2 - pin_pad/2)",
+      "-45 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 520,
+    "set": {
+     "corner": [
+      "seam_b - 9 mm",
+      "-(iy1 - (pad_t)/2 + 0.5 mm/2)",
+      "-30 mm + pad_h/2 + (pad_t)/2 - 1 mm/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 521,
+    "set": {
+     "edges": [
+      [
+       238,
+       -233.6,
+       -17.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 523,
+    "set": {
+     "corner": [
+      "seam_b + 9 mm",
+      "-(iy1 - (pad_t)/2 + 0.5 mm/2)",
+      "-30 mm + pad_h/2 + (pad_t)/2 - 1 mm/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 524,
+    "set": {
+     "edges": [
+      [
+       256,
+       -233.6,
+       -17.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 574,
+    "set": {
+     "corner": [
+      "seam_b - 2.5 mm",
+      "-(iy1 - (pin_pad)/2 + 0.5 mm/2)",
+      "-10 mm + 2.1 mm + (pin_pad)/2 - 4.2 mm/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 575,
+    "set": {
+     "edges": [
+      [
+       244.5,
+       -238.4,
+       -6.7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 577,
+    "set": {
+     "corner": [
+      "seam_b + 2.5 mm",
+      "-(iy1 - (pin_pad)/2 + 0.5 mm/2)",
+      "-10 mm + 2.1 mm + (pin_pad)/2 - 4.2 mm/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 578,
+    "set": {
+     "edges": [
+      [
+       249.5,
+       -238.4,
+       -6.7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 588,
+    "set": {
+     "corner": [
+      "seam_b - 2.5 mm",
+      "-(iy1 - (pin_pad)/2 + 0.5 mm/2)",
+      "-45 mm + 2.1 mm + (pin_pad)/2 - 4.2 mm/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 589,
+    "set": {
+     "edges": [
+      [
+       244.5,
+       -238.4,
+       -41.7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 591,
+    "set": {
+     "corner": [
+      "seam_b + 2.5 mm",
+      "-(iy1 - (pin_pad)/2 + 0.5 mm/2)",
+      "-45 mm + 2.1 mm + (pin_pad)/2 - 4.2 mm/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 592,
+    "set": {
+     "edges": [
+      [
+       249.5,
+       -238.4,
+       -41.7
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 376,
+    "set": {
+     "corner": [
+      115,
+      -178,
+      "-(T + rib_h/2) + 0.5 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 377,
+    "set": {
+     "corner": [
+      "seam_b + 3 mm",
+      -178,
+      "-(T + rib_h/2) + 0.5 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 370,
+    "set": {
+     "corner": [
+      79,
+      -125,
+      "-(T + rib_h/2) + 0.5 mm"
+     ],
+     "length": "72"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 372,
+    "set": {
+     "corner": [
+      79,
+      -190,
+      "-(T + rib_h/2) + 0.5 mm"
+     ],
+     "length": "72"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 373,
+    "set": {
+     "corner": [
+      65,
+      -230,
+      "-(T + rib_h/2) + 0.5 mm"
+     ],
+     "length": "100"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 371,
+    "set": {
+     "corner": [
+      285,
+      -125,
+      "-(T + rib_h/2) + 0.5 mm"
+     ],
+     "length": "70"
+    }
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "WallRecess",
+    "diameter": "scr_case + 2*scr_wclr",
+    "height": "9 mm",
+    "base": [
+     "150 mm + main_dx",
+     "-(150 mm + main_dy)",
+     "-T - 9 mm"
+    ],
+    "operation": "new",
+    "body_name": "WallRecess"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "WallRecess_slope",
+    "body": "WallRecess",
+    "edges": [
+     [
+      181.36,
+      -240.17,
+      -13.0
+     ]
+    ],
+    "distance": "1 mm"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "WallRecess_cut",
+    "target": "FrontL",
+    "tools": [
+     "WallRecess"
+    ],
+    "operation": "cut"
+   }
+  }
+ ]
+}

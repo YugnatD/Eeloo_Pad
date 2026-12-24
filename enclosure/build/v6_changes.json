@@ -1,0 +1,432 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "post_in",
+    "expression": "3 mm",
+    "comment": "axe des vis de la carte mere (H5-H8), distance aux bords du PCB"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "main_pilot_l",
+    "expression": "10 mm",
+    "comment": "profondeur des avant-trous des colonnes de la carte mere"
+   }
+  },
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "MAIN"
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/boards/main_noscreen.step",
+    "flatten": true,
+    "name": "MAIN",
+    "matrix": [
+     1,
+     0,
+     0,
+     "main_dx",
+     0,
+     1,
+     0,
+     "-main_dy",
+     0,
+     0,
+     1,
+     "z_main - pcb_t"
+    ]
+   }
+  },
+  {
+   "command": "timeline.delete",
+   "params": {
+    "feature": 471
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 78,
+    "set": {
+     "base": [
+      "100 mm + main_dx + post_in",
+      "-(100 mm + main_dy + post_in)",
+      "z_main"
+     ],
+     "height": "-z_main - T"
+    }
+   }
+  },
+  {
+   "command": "timeline.rename",
+   "params": {
+    "feature": 185,
+    "name": "Pilot_MainPost1"
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 185,
+    "set": {
+     "base": [
+      "100 mm + main_dx + post_in",
+      "-(100 mm + main_dy + post_in)",
+      "z_main - 0.5 mm"
+     ],
+     "height": "main_pilot_l + 0.5 mm",
+     "radius": "pilot_d/2"
+    }
+   }
+  },
+  {
+   "command": "timeline.rename",
+   "params": {
+    "feature": 526,
+    "name": "SCR_main1_screwhead"
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 526,
+    "set": {
+     "base": [
+      "100 mm + main_dx + post_in",
+      "-(100 mm + main_dy + post_in)",
+      "z_main - pcb_t - 2.4 mm"
+     ],
+     "height": "2.4 mm",
+     "radius": "2.85 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.delete",
+   "params": {
+    "feature": 527
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 528,
+    "set": {
+     "base": [
+      "100 mm + main_dx + post_in",
+      "-(100 mm + main_dy + post_in)",
+      "z_main - pcb_t"
+     ],
+     "height": "8 mm",
+     "radius": "1.2 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 79,
+    "set": {
+     "base": [
+      "200 mm + main_dx - post_in",
+      "-(100 mm + main_dy + post_in)",
+      "z_main"
+     ],
+     "height": "-z_main - T"
+    }
+   }
+  },
+  {
+   "command": "timeline.rename",
+   "params": {
+    "feature": 186,
+    "name": "Pilot_MainPost2"
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 186,
+    "set": {
+     "base": [
+      "200 mm + main_dx - post_in",
+      "-(100 mm + main_dy + post_in)",
+      "z_main - 0.5 mm"
+     ],
+     "height": "main_pilot_l + 0.5 mm",
+     "radius": "pilot_d/2"
+    }
+   }
+  },
+  {
+   "command": "timeline.rename",
+   "params": {
+    "feature": 529,
+    "name": "SCR_main2_screwhead"
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 529,
+    "set": {
+     "base": [
+      "200 mm + main_dx - post_in",
+      "-(100 mm + main_dy + post_in)",
+      "z_main - pcb_t - 2.4 mm"
+     ],
+     "height": "2.4 mm",
+     "radius": "2.85 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.delete",
+   "params": {
+    "feature": 530
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 531,
+    "set": {
+     "base": [
+      "200 mm + main_dx - post_in",
+      "-(100 mm + main_dy + post_in)",
+      "z_main - pcb_t"
+     ],
+     "height": "8 mm",
+     "radius": "1.2 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 80,
+    "set": {
+     "base": [
+      "100 mm + main_dx + post_in",
+      "-(200 mm + main_dy - post_in)",
+      "z_main"
+     ],
+     "height": "-z_main - T"
+    }
+   }
+  },
+  {
+   "command": "timeline.rename",
+   "params": {
+    "feature": 187,
+    "name": "Pilot_MainPost3"
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 187,
+    "set": {
+     "base": [
+      "100 mm + main_dx + post_in",
+      "-(200 mm + main_dy - post_in)",
+      "z_main - 0.5 mm"
+     ],
+     "height": "main_pilot_l + 0.5 mm",
+     "radius": "pilot_d/2"
+    }
+   }
+  },
+  {
+   "command": "timeline.rename",
+   "params": {
+    "feature": 532,
+    "name": "SCR_main3_screwhead"
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 532,
+    "set": {
+     "base": [
+      "100 mm + main_dx + post_in",
+      "-(200 mm + main_dy - post_in)",
+      "z_main - pcb_t - 2.4 mm"
+     ],
+     "height": "2.4 mm",
+     "radius": "2.85 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.delete",
+   "params": {
+    "feature": 533
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 534,
+    "set": {
+     "base": [
+      "100 mm + main_dx + post_in",
+      "-(200 mm + main_dy - post_in)",
+      "z_main - pcb_t"
+     ],
+     "height": "8 mm",
+     "radius": "1.2 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 81,
+    "set": {
+     "base": [
+      "200 mm + main_dx - post_in",
+      "-(200 mm + main_dy - post_in)",
+      "z_main"
+     ],
+     "height": "-z_main - T"
+    }
+   }
+  },
+  {
+   "command": "timeline.rename",
+   "params": {
+    "feature": 188,
+    "name": "Pilot_MainPost4"
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 188,
+    "set": {
+     "base": [
+      "200 mm + main_dx - post_in",
+      "-(200 mm + main_dy - post_in)",
+      "z_main - 0.5 mm"
+     ],
+     "height": "main_pilot_l + 0.5 mm",
+     "radius": "pilot_d/2"
+    }
+   }
+  },
+  {
+   "command": "timeline.rename",
+   "params": {
+    "feature": 535,
+    "name": "SCR_main4_screwhead"
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 535,
+    "set": {
+     "base": [
+      "200 mm + main_dx - post_in",
+      "-(200 mm + main_dy - post_in)",
+      "z_main - pcb_t - 2.4 mm"
+     ],
+     "height": "2.4 mm",
+     "radius": "2.85 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.delete",
+   "params": {
+    "feature": 536
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 537,
+    "set": {
+     "base": [
+      "200 mm + main_dx - post_in",
+      "-(200 mm + main_dy - post_in)",
+      "z_main - pcb_t"
+     ],
+     "height": "8 mm",
+     "radius": "1.2 mm"
+    }
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PostClr",
+    "diameter": "scr_pocket",
+    "height": "-z_main - T + 1 mm",
+    "base": [
+     "150 mm + main_dx",
+     "-(150 mm + main_dy)",
+     "z_main - 1 mm"
+    ],
+    "operation": "new",
+    "body_name": "PostClr"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PostClr_wall",
+    "center": [
+     "150 mm + main_dx",
+     "-242 mm",
+     "z_main + 8 mm"
+    ],
+    "length": "140 mm",
+    "width": "20 mm",
+    "height": "30 mm",
+    "operation": "cut",
+    "targets": [
+     "PostClr"
+    ]
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PostClr_cut",
+    "target": "FrontL",
+    "tools": [
+     "PostClr"
+    ],
+    "operation": "cut"
+   }
+  },
+  {
+   "command": "parameters.delete",
+   "params": {
+    "name": "post_out"
+   }
+  },
+  {
+   "command": "parameters.delete",
+   "params": {
+    "name": "post_along"
+   }
+  },
+  {
+   "command": "parameters.delete",
+   "params": {
+    "name": "pcb_clr"
+   }
+  }
+ ]
+}

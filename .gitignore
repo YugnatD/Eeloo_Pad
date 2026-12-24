@@ -55,3 +55,4 @@ __pycache__/
 # ---------- copies de sauvegarde locales (v2, boîtier) ----------
 kicad_v2/*/backup/
 enclosure/backup/
+enclosure/build/checks/slices.json

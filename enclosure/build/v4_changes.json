@@ -1,0 +1,2174 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "post_out",
+    "expression": "2.1 mm",
+    "comment": "axe des vis de la carte mere, hors du bord du PCB"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "post_along",
+    "expression": "4 mm",
+    "comment": "distance axe de vis - coin du PCB, le long du bord"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_clr",
+    "expression": "0.3 mm",
+    "comment": "jeu entre le bord du PCB et l epaulement des colonnes"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_pad",
+    "expression": "1.2 mm",
+    "comment": "surepaisseur interieure des parois autour des trous de pions"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bb4_dy",
+    "expression": "16 mm",
+    "comment": "bossage 4 du couvercle : distance a la paroi du bas (acces au tournevis de la vis H12)"
+   }
+  },
+  {
+   "command": "parameters.change",
+   "params": {
+    "name": "slot_l",
+    "expression": "69 mm"
+   }
+  },
+  {
+   "command": "parameters.change",
+   "params": {
+    "name": "vh_h",
+    "expression": "16.5 mm"
+   }
+  },
+  {
+   "command": "parameters.change",
+   "params": {
+    "name": "vh_ko",
+    "expression": "14 mm"
+   }
+  },
+  {
+   "command": "parameters.change",
+   "params": {
+    "name": "eh_h",
+    "expression": "8.1 mm"
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 78,
+    "set": {
+     "base": [
+      "100 mm + main_dx - post_out",
+      "-(100 mm + main_dy + post_along)",
+      "z_main - (pcb_t - 0.1 mm)"
+     ],
+     "height": "-z_main - T + pcb_t - 0.1 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 185,
+    "set": {
+     "base": [
+      "100 mm + main_dx - post_out",
+      "-(100 mm + main_dy + post_along)",
+      "z_main - pcb_t - 0.5 mm"
+     ],
+     "height": "ins_l + pcb_t + 0.5 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 79,
+    "set": {
+     "base": [
+      "200 mm + main_dx - post_along",
+      "-(100 mm + main_dy - post_out)",
+      "z_main - (pcb_t - 0.1 mm)"
+     ],
+     "height": "-z_main - T + pcb_t - 0.1 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 186,
+    "set": {
+     "base": [
+      "200 mm + main_dx - post_along",
+      "-(100 mm + main_dy - post_out)",
+      "z_main - pcb_t - 0.5 mm"
+     ],
+     "height": "ins_l + pcb_t + 0.5 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 80,
+    "set": {
+     "base": [
+      "100 mm + main_dx + post_along",
+      "-(200 mm + main_dy + post_out)",
+      "z_main - (pcb_t - 0.1 mm)"
+     ],
+     "height": "-z_main - T + pcb_t - 0.1 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 187,
+    "set": {
+     "base": [
+      "100 mm + main_dx + post_along",
+      "-(200 mm + main_dy + post_out)",
+      "z_main - pcb_t - 0.5 mm"
+     ],
+     "height": "ins_l + pcb_t + 0.5 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 81,
+    "set": {
+     "base": [
+      "200 mm + main_dx + post_out",
+      "-(200 mm + main_dy - post_along)",
+      "z_main - (pcb_t - 0.1 mm)"
+     ],
+     "height": "-z_main - T + pcb_t - 0.1 mm"
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 188,
+    "set": {
+     "base": [
+      "200 mm + main_dx + post_out",
+      "-(200 mm + main_dy - post_along)",
+      "z_main - pcb_t - 0.5 mm"
+     ],
+     "height": "ins_l + pcb_t + 0.5 mm"
+    }
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "MainSeat",
+    "length": "100 mm + 2*pcb_clr",
+    "width": "100 mm + 2*pcb_clr",
+    "height": "3 mm",
+    "center": [
+     "150 mm + main_dx",
+     "-(150 mm + main_dy)",
+     "z_main - 1.5 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL"
+    ]
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 85,
+    "set": {
+     "base": [
+      "ix1 - 3.5 mm",
+      "-(iy1 - bb4_dy)",
+      "-D"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 192,
+    "set": {
+     "base": [
+      "ix1 - 3.5 mm",
+      "-(iy1 - bb4_dy)",
+      "-D - 0.5 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 215,
+    "set": {
+     "base": [
+      "ix1 - 3.5 mm",
+      "-(iy1 - bb4_dy)",
+      "-(D + Tb) - 1 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 216,
+    "set": {
+     "base": [
+      "ix1 - 3.5 mm",
+      "-(iy1 - bb4_dy)",
+      "-(D + Tb) - 1 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 430,
+    "set": {
+     "corner": [
+      "ix1 - lip_clr - lip_w/2",
+      "-(133 mm + iy1 - bb4_dy - 5 mm)/2",
+      "-D + lip_h/2 - 0.5 mm"
+     ],
+     "width": "iy1 - bb4_dy - 5 mm - 133 mm"
+    }
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup1",
+    "length": "bb_d",
+    "width": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "ix0 + 3.5 mm",
+     "-(iy0 + (3.5 mm + bb_d/2)/2 - 0.5 mm/2)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup1"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup1_slope",
+    "body": "BossSup1",
+    "edges": [
+     [
+      19.0,
+      -24.5,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup1_join",
+    "target": "FrontL",
+    "tools": [
+     "BossSup1"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup2",
+    "length": "bb_d",
+    "width": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "ix0 + 3.5 mm",
+     "-(iy1 - (3.5 mm + bb_d/2)/2 + 0.5 mm/2)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup2"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup2_slope",
+    "body": "BossSup2",
+    "edges": [
+     [
+      19.0,
+      -232.1,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup2_join",
+    "target": "FrontL",
+    "tools": [
+     "BossSup2"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup3",
+    "length": "bb_d",
+    "width": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "ix1 - 3.5 mm",
+     "-(iy0 + (3.5 mm + bb_d/2)/2 - 0.5 mm/2)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup3"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup3_slope",
+    "body": "BossSup3",
+    "edges": [
+     [
+      364.5,
+      -24.5,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup3_join",
+    "target": "FrontR",
+    "tools": [
+     "BossSup3"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup4",
+    "length": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "width": "bb_d",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "ix1 - (3.5 mm + bb_d/2)/2 + 0.5 mm/2",
+     "-(iy1 - bb4_dy)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup4"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup4_slope",
+    "body": "BossSup4",
+    "edges": [
+     [
+      360.5,
+      -223.6,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup4_join",
+    "target": "FrontR",
+    "tools": [
+     "BossSup4"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup5",
+    "length": "bb_d",
+    "width": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "100 mm",
+     "-(iy0 + (3.5 mm + bb_d/2)/2 - 0.5 mm/2)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup5"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup5_slope",
+    "body": "BossSup5",
+    "edges": [
+     [
+      100,
+      -24.5,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup5_join",
+    "target": "FrontL",
+    "tools": [
+     "BossSup5"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup6",
+    "length": "bb_d",
+    "width": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "180 mm",
+     "-(iy0 + (3.5 mm + bb_d/2)/2 - 0.5 mm/2)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup6"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup6_slope",
+    "body": "BossSup6",
+    "edges": [
+     [
+      180,
+      -24.5,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup6_join",
+    "target": "FrontL",
+    "tools": [
+     "BossSup6"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup7",
+    "length": "bb_d",
+    "width": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "200 mm",
+     "-(iy0 + (3.5 mm + bb_d/2)/2 - 0.5 mm/2)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup7"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup7_slope",
+    "body": "BossSup7",
+    "edges": [
+     [
+      200,
+      -24.5,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup7_join",
+    "target": "FrontL",
+    "tools": [
+     "BossSup7"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup8",
+    "length": "bb_d - 2 mm",
+    "width": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "280 mm",
+     "-(iy0 + (3.5 mm + bb_d/2)/2 - 0.5 mm/2)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup8"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup8_slope",
+    "body": "BossSup8",
+    "edges": [
+     [
+      280,
+      -24.5,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup8_join",
+    "target": "FrontR",
+    "tools": [
+     "BossSup8"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup9",
+    "length": "bb_d",
+    "width": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "100 mm",
+     "-(iy1 - (3.5 mm + bb_d/2)/2 + 0.5 mm/2)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup9"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup9_slope",
+    "body": "BossSup9",
+    "edges": [
+     [
+      100,
+      -232.1,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup9_join",
+    "target": "FrontL",
+    "tools": [
+     "BossSup9"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup10",
+    "length": "bb_d",
+    "width": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "180 mm",
+     "-(iy1 - (3.5 mm + bb_d/2)/2 + 0.5 mm/2)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup10"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup10_slope",
+    "body": "BossSup10",
+    "edges": [
+     [
+      180,
+      -232.1,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup10_join",
+    "target": "FrontL",
+    "tools": [
+     "BossSup10"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup11",
+    "length": "bb_d",
+    "width": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "200 mm",
+     "-(iy1 - (3.5 mm + bb_d/2)/2 + 0.5 mm/2)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup11"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup11_slope",
+    "body": "BossSup11",
+    "edges": [
+     [
+      200,
+      -232.1,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup11_join",
+    "target": "FrontL",
+    "tools": [
+     "BossSup11"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup12",
+    "length": "bb_d",
+    "width": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "300 mm",
+     "-(iy1 - (3.5 mm + bb_d/2)/2 + 0.5 mm/2)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup12"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup12_slope",
+    "body": "BossSup12",
+    "edges": [
+     [
+      300,
+      -232.1,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup12_join",
+    "target": "FrontR",
+    "tools": [
+     "BossSup12"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup13",
+    "length": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "width": "bb_d",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "ix0 + (3.5 mm + bb_d/2)/2 - 0.5 mm/2",
+     "-(128 mm)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup13"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup13_slope",
+    "body": "BossSup13",
+    "edges": [
+     [
+      23.0,
+      -128,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup13_join",
+    "target": "FrontL",
+    "tools": [
+     "BossSup13"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "BossSup14",
+    "length": "(3.5 mm + bb_d/2) + 0.5 mm",
+    "width": "bb_d",
+    "height": "(3.5 mm + bb_d/2) + 1 mm",
+    "center": [
+     "ix1 - (3.5 mm + bb_d/2)/2 + 0.5 mm/2",
+     "-(128 mm)",
+     "-D + bb_h + (3.5 mm + bb_d/2)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "BossSup14"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "BossSup14_slope",
+    "body": "BossSup14",
+    "edges": [
+     [
+      360.5,
+      -128,
+      -33.5
+     ]
+    ],
+    "distance": "3.5 mm + bb_d/2"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "BossSup14_join",
+    "target": "FrontR",
+    "tools": [
+     "BossSup14"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PadSupT1",
+    "length": "14 mm",
+    "width": "(pad_t) + 0.5 mm",
+    "height": "(pad_t) + 1 mm",
+    "center": [
+     "220.3 mm",
+     "-(iy0 + (pad_t)/2 - 0.5 mm/2)",
+     "-30 mm + pad_h/2 + (pad_t)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "PadSupT1"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "PadSupT1_slope",
+    "body": "PadSupT1",
+    "edges": [
+     [
+      220.3,
+      -23,
+      -17.0
+     ]
+    ],
+    "distance": "pad_t"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PadSupT1_join",
+    "target": "FrontL",
+    "tools": [
+     "PadSupT1"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PadSupT2",
+    "length": "14 mm",
+    "width": "(pad_t) + 0.5 mm",
+    "height": "(pad_t) + 1 mm",
+    "center": [
+     "238.3 mm",
+     "-(iy0 + (pad_t)/2 - 0.5 mm/2)",
+     "-30 mm + pad_h/2 + (pad_t)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "PadSupT2"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "PadSupT2_slope",
+    "body": "PadSupT2",
+    "edges": [
+     [
+      238.3,
+      -23,
+      -17.0
+     ]
+    ],
+    "distance": "pad_t"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PadSupT2_join",
+    "target": "FrontR",
+    "tools": [
+     "PadSupT2"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PadSupB1",
+    "length": "14 mm",
+    "width": "(pad_t) + 0.5 mm",
+    "height": "(pad_t) + 1 mm",
+    "center": [
+     "233 mm",
+     "-(iy1 - (pad_t)/2 + 0.5 mm/2)",
+     "-30 mm + pad_h/2 + (pad_t)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "PadSupB1"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "PadSupB1_slope",
+    "body": "PadSupB1",
+    "edges": [
+     [
+      233,
+      -233.6,
+      -17.0
+     ]
+    ],
+    "distance": "pad_t"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PadSupB1_join",
+    "target": "FrontL",
+    "tools": [
+     "PadSupB1"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PadSupB2",
+    "length": "14 mm",
+    "width": "(pad_t) + 0.5 mm",
+    "height": "(pad_t) + 1 mm",
+    "center": [
+     "251 mm",
+     "-(iy1 - (pad_t)/2 + 0.5 mm/2)",
+     "-30 mm + pad_h/2 + (pad_t)/2 - 1 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "PadSupB2"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "PadSupB2_slope",
+    "body": "PadSupB2",
+    "edges": [
+     [
+      251,
+      -233.6,
+      -17.0
+     ]
+    ],
+    "distance": "pad_t"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PadSupB2_join",
+    "target": "FrontR",
+    "tools": [
+     "PadSupB2"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 395,
+    "set": {
+     "base": [
+      "229.3 mm - 4 mm",
+      "-(iy0 - wall/2 + pin_pad/2)",
+      "-16 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 396,
+    "set": {
+     "base": [
+      "242 mm - 4 mm",
+      "-(iy1 + wall/2 - pin_pad/2)",
+      "-10 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 397,
+    "set": {
+     "base": [
+      "229.3 mm - 4 mm",
+      "-(iy0 - wall/2 + pin_pad/2)",
+      "-45 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 398,
+    "set": {
+     "base": [
+      "242 mm - 4 mm",
+      "-(iy1 + wall/2 - pin_pad/2)",
+      "-45 mm"
+     ]
+    }
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PinPadT1L",
+    "length": "5 mm",
+    "width": "(pin_pad) + 0.5 mm",
+    "height": "(pin_pad) + 4.2 mm",
+    "center": [
+     "229.3 mm - 2.5 mm",
+     "-(iy0 + (pin_pad)/2 - 0.5 mm/2)",
+     "-16 mm + 2.1 mm + (pin_pad)/2 - 4.2 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "PinPadT1L"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "PinPadT1L_slope",
+    "body": "PinPadT1L",
+    "edges": [
+     [
+      226.8,
+      -18.2,
+      -12.7
+     ]
+    ],
+    "distance": "pin_pad"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PinPadT1L_join",
+    "target": "FrontL",
+    "tools": [
+     "PinPadT1L"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PinPadT1R",
+    "length": "5 mm",
+    "width": "(pin_pad) + 0.5 mm",
+    "height": "(pin_pad) + 4.2 mm",
+    "center": [
+     "229.3 mm + 2.5 mm",
+     "-(iy0 + (pin_pad)/2 - 0.5 mm/2)",
+     "-16 mm + 2.1 mm + (pin_pad)/2 - 4.2 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "PinPadT1R"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "PinPadT1R_slope",
+    "body": "PinPadT1R",
+    "edges": [
+     [
+      231.8,
+      -18.2,
+      -12.7
+     ]
+    ],
+    "distance": "pin_pad"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PinPadT1R_join",
+    "target": "FrontR",
+    "tools": [
+     "PinPadT1R"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PinRecutT1",
+    "diameter": "pin_d",
+    "height": "8 mm",
+    "base": [
+     "229.3 mm - 4 mm",
+     "-(iy0 - wall/2 + pin_pad/2)",
+     "-16 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL",
+     "FrontR"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PinPadB1L",
+    "length": "5 mm",
+    "width": "(pin_pad) + 0.5 mm",
+    "height": "(pin_pad) + 4.2 mm",
+    "center": [
+     "242 mm - 2.5 mm",
+     "-(iy1 - (pin_pad)/2 + 0.5 mm/2)",
+     "-10 mm + 2.1 mm + (pin_pad)/2 - 4.2 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "PinPadB1L"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "PinPadB1L_slope",
+    "body": "PinPadB1L",
+    "edges": [
+     [
+      239.5,
+      -238.4,
+      -6.7
+     ]
+    ],
+    "distance": "pin_pad"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PinPadB1L_join",
+    "target": "FrontL",
+    "tools": [
+     "PinPadB1L"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PinPadB1R",
+    "length": "5 mm",
+    "width": "(pin_pad) + 0.5 mm",
+    "height": "(pin_pad) + 4.2 mm",
+    "center": [
+     "242 mm + 2.5 mm",
+     "-(iy1 - (pin_pad)/2 + 0.5 mm/2)",
+     "-10 mm + 2.1 mm + (pin_pad)/2 - 4.2 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "PinPadB1R"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "PinPadB1R_slope",
+    "body": "PinPadB1R",
+    "edges": [
+     [
+      244.5,
+      -238.4,
+      -6.7
+     ]
+    ],
+    "distance": "pin_pad"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PinPadB1R_join",
+    "target": "FrontR",
+    "tools": [
+     "PinPadB1R"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PinRecutB1",
+    "diameter": "pin_d",
+    "height": "8 mm",
+    "base": [
+     "242 mm - 4 mm",
+     "-(iy1 + wall/2 - pin_pad/2)",
+     "-10 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL",
+     "FrontR"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PinPadT2L",
+    "length": "5 mm",
+    "width": "(pin_pad) + 0.5 mm",
+    "height": "(pin_pad) + 4.2 mm",
+    "center": [
+     "229.3 mm - 2.5 mm",
+     "-(iy0 + (pin_pad)/2 - 0.5 mm/2)",
+     "-45 mm + 2.1 mm + (pin_pad)/2 - 4.2 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "PinPadT2L"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "PinPadT2L_slope",
+    "body": "PinPadT2L",
+    "edges": [
+     [
+      226.8,
+      -18.2,
+      -41.7
+     ]
+    ],
+    "distance": "pin_pad"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PinPadT2L_join",
+    "target": "FrontL",
+    "tools": [
+     "PinPadT2L"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PinPadT2R",
+    "length": "5 mm",
+    "width": "(pin_pad) + 0.5 mm",
+    "height": "(pin_pad) + 4.2 mm",
+    "center": [
+     "229.3 mm + 2.5 mm",
+     "-(iy0 + (pin_pad)/2 - 0.5 mm/2)",
+     "-45 mm + 2.1 mm + (pin_pad)/2 - 4.2 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "PinPadT2R"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "PinPadT2R_slope",
+    "body": "PinPadT2R",
+    "edges": [
+     [
+      231.8,
+      -18.2,
+      -41.7
+     ]
+    ],
+    "distance": "pin_pad"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PinPadT2R_join",
+    "target": "FrontR",
+    "tools": [
+     "PinPadT2R"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PinRecutT2",
+    "diameter": "pin_d",
+    "height": "8 mm",
+    "base": [
+     "229.3 mm - 4 mm",
+     "-(iy0 - wall/2 + pin_pad/2)",
+     "-45 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL",
+     "FrontR"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PinPadB2L",
+    "length": "5 mm",
+    "width": "(pin_pad) + 0.5 mm",
+    "height": "(pin_pad) + 4.2 mm",
+    "center": [
+     "242 mm - 2.5 mm",
+     "-(iy1 - (pin_pad)/2 + 0.5 mm/2)",
+     "-45 mm + 2.1 mm + (pin_pad)/2 - 4.2 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "PinPadB2L"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "PinPadB2L_slope",
+    "body": "PinPadB2L",
+    "edges": [
+     [
+      239.5,
+      -238.4,
+      -41.7
+     ]
+    ],
+    "distance": "pin_pad"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PinPadB2L_join",
+    "target": "FrontL",
+    "tools": [
+     "PinPadB2L"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PinPadB2R",
+    "length": "5 mm",
+    "width": "(pin_pad) + 0.5 mm",
+    "height": "(pin_pad) + 4.2 mm",
+    "center": [
+     "242 mm + 2.5 mm",
+     "-(iy1 - (pin_pad)/2 + 0.5 mm/2)",
+     "-45 mm + 2.1 mm + (pin_pad)/2 - 4.2 mm/2"
+    ],
+    "operation": "new",
+    "body_name": "PinPadB2R"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "PinPadB2R_slope",
+    "body": "PinPadB2R",
+    "edges": [
+     [
+      244.5,
+      -238.4,
+      -41.7
+     ]
+    ],
+    "distance": "pin_pad"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "PinPadB2R_join",
+    "target": "FrontR",
+    "tools": [
+     "PinPadB2R"
+    ],
+    "operation": "join"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "PinRecutB2",
+    "diameter": "pin_d",
+    "height": "8 mm",
+    "base": [
+     "242 mm - 4 mm",
+     "-(iy1 + wall/2 - pin_pad/2)",
+     "-45 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "FrontL",
+     "FrontR"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "ScrNotch3",
+    "diameter": "10 mm",
+    "height": "5.5 mm",
+    "base": [
+     "112.5 mm + main_dx",
+     "-(187.5 mm + main_dy)",
+     "z_main + 2.9 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "ScreenModule_simpl"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "ScrNotch4",
+    "diameter": "10 mm",
+    "height": "5.5 mm",
+    "base": [
+     "187.5 mm + main_dx",
+     "-(187.5 mm + main_dy)",
+     "z_main + 2.9 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "ScreenModule_simpl"
+    ]
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 459,
+    "set": {
+     "corner": [
+      202.86,
+      -134.87,
+      "z_main - pcb_t - (6.1 mm + eh_h)/2"
+     ],
+     "length": "12.5 mm",
+     "width": "3.8 mm",
+     "height": "eh_h - 6.1 mm"
+    }
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SCR_main1_washer",
+    "diameter": "7 mm",
+    "height": "0.5 mm",
+    "base": [
+     "100 mm + main_dx - post_out",
+     "-(100 mm + main_dy + post_along)",
+     "z_main - pcb_t - 0.5 mm"
+    ],
+    "operation": "new",
+    "body_name": "SCR_main1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SCR_main1_head",
+    "diameter": "5.7 mm",
+    "height": "2.4 mm",
+    "base": [
+     "100 mm + main_dx - post_out",
+     "-(100 mm + main_dy + post_along)",
+     "z_main - pcb_t - 2.9 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "SCR_main1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SCR_main1_shank",
+    "diameter": "3 mm",
+    "height": "8 mm - 0.5 mm + 0.4 mm",
+    "base": [
+     "100 mm + main_dx - post_out",
+     "-(100 mm + main_dy + post_along)",
+     "z_main - pcb_t - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "SCR_main1"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SCR_main2_washer",
+    "diameter": "7 mm",
+    "height": "0.5 mm",
+    "base": [
+     "200 mm + main_dx - post_along",
+     "-(100 mm + main_dy - post_out)",
+     "z_main - pcb_t - 0.5 mm"
+    ],
+    "operation": "new",
+    "body_name": "SCR_main2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SCR_main2_head",
+    "diameter": "5.7 mm",
+    "height": "2.4 mm",
+    "base": [
+     "200 mm + main_dx - post_along",
+     "-(100 mm + main_dy - post_out)",
+     "z_main - pcb_t - 2.9 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "SCR_main2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SCR_main2_shank",
+    "diameter": "3 mm",
+    "height": "8 mm - 0.5 mm + 0.4 mm",
+    "base": [
+     "200 mm + main_dx - post_along",
+     "-(100 mm + main_dy - post_out)",
+     "z_main - pcb_t - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "SCR_main2"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SCR_main3_washer",
+    "diameter": "7 mm",
+    "height": "0.5 mm",
+    "base": [
+     "100 mm + main_dx + post_along",
+     "-(200 mm + main_dy + post_out)",
+     "z_main - pcb_t - 0.5 mm"
+    ],
+    "operation": "new",
+    "body_name": "SCR_main3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SCR_main3_head",
+    "diameter": "5.7 mm",
+    "height": "2.4 mm",
+    "base": [
+     "100 mm + main_dx + post_along",
+     "-(200 mm + main_dy + post_out)",
+     "z_main - pcb_t - 2.9 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "SCR_main3"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SCR_main3_shank",
+    "diameter": "3 mm",
+    "height": "8 mm - 0.5 mm + 0.4 mm",
+    "base": [
+     "100 mm + main_dx + post_along",
+     "-(200 mm + main_dy + post_out)",
+     "z_main - pcb_t - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "SCR_main3"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SCR_main4_washer",
+    "diameter": "7 mm",
+    "height": "0.5 mm",
+    "base": [
+     "200 mm + main_dx + post_out",
+     "-(200 mm + main_dy - post_along)",
+     "z_main - pcb_t - 0.5 mm"
+    ],
+    "operation": "new",
+    "body_name": "SCR_main4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SCR_main4_head",
+    "diameter": "5.7 mm",
+    "height": "2.4 mm",
+    "base": [
+     "200 mm + main_dx + post_out",
+     "-(200 mm + main_dy - post_along)",
+     "z_main - pcb_t - 2.9 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "SCR_main4"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SCR_main4_shank",
+    "diameter": "3 mm",
+    "height": "8 mm - 0.5 mm + 0.4 mm",
+    "base": [
+     "200 mm + main_dx + post_out",
+     "-(200 mm + main_dy - post_along)",
+     "z_main - pcb_t - 0.5 mm"
+    ],
+    "operation": "join",
+    "targets": [
+     "SCR_main4"
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SPACER1",
+    "diameter": "6 mm",
+    "height": "scr_off - 5.85 mm",
+    "base": [
+     "150 mm + main_dx + (-37.5 mm)",
+     "-(150 mm + main_dy + (-37.5 mm))",
+     "z_main"
+    ],
+    "operation": "new",
+    "body_name": "SPACER1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SPACER1_head",
+    "diameter": "5.7 mm",
+    "height": "2.4 mm",
+    "base": [
+     "150 mm + main_dx + (-37.5 mm)",
+     "-(150 mm + main_dy + (-37.5 mm))",
+     "z_main - pcb_t - 2.4 mm"
+    ],
+    "operation": "new",
+    "body_name": "SPACER1_head"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SPACER2",
+    "diameter": "6 mm",
+    "height": "scr_off - 5.85 mm",
+    "base": [
+     "150 mm + main_dx + (37.5 mm)",
+     "-(150 mm + main_dy + (-37.5 mm))",
+     "z_main"
+    ],
+    "operation": "new",
+    "body_name": "SPACER2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SPACER2_head",
+    "diameter": "5.7 mm",
+    "height": "2.4 mm",
+    "base": [
+     "150 mm + main_dx + (37.5 mm)",
+     "-(150 mm + main_dy + (-37.5 mm))",
+     "z_main - pcb_t - 2.4 mm"
+    ],
+    "operation": "new",
+    "body_name": "SPACER2_head"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SPACER3",
+    "diameter": "6 mm",
+    "height": "scr_off - 5.85 mm",
+    "base": [
+     "150 mm + main_dx + (-37.5 mm)",
+     "-(150 mm + main_dy + (37.5 mm))",
+     "z_main"
+    ],
+    "operation": "new",
+    "body_name": "SPACER3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SPACER3_head",
+    "diameter": "5.7 mm",
+    "height": "2.4 mm",
+    "base": [
+     "150 mm + main_dx + (-37.5 mm)",
+     "-(150 mm + main_dy + (37.5 mm))",
+     "z_main - pcb_t - 2.4 mm"
+    ],
+    "operation": "new",
+    "body_name": "SPACER3_head"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SPACER4",
+    "diameter": "6 mm",
+    "height": "scr_off - 5.85 mm",
+    "base": [
+     "150 mm + main_dx + (37.5 mm)",
+     "-(150 mm + main_dy + (37.5 mm))",
+     "z_main"
+    ],
+    "operation": "new",
+    "body_name": "SPACER4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "SPACER4_head",
+    "diameter": "5.7 mm",
+    "height": "2.4 mm",
+    "base": [
+     "150 mm + main_dx + (37.5 mm)",
+     "-(150 mm + main_dy + (37.5 mm))",
+     "z_main - pcb_t - 2.4 mm"
+    ],
+    "operation": "new",
+    "body_name": "SPACER4_head"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J23",
+    "length": "20.4 mm",
+    "width": "8 mm",
+    "height": "17 mm - 9.3 mm",
+    "center": [
+     "293.0 mm + 0 mm",
+     "-(45.0 mm + 0 mm)",
+     "z_top - pcb_t - (9.3 mm + 17 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J23"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J24",
+    "length": "8 mm",
+    "width": "20.4 mm",
+    "height": "17 mm - 9.3 mm",
+    "center": [
+     "332.0 mm + 0 mm",
+     "-(128.5 mm + 0 mm)",
+     "z_top - pcb_t - (9.3 mm + 17 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J24"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J25",
+    "length": "15.4 mm",
+    "width": "8 mm",
+    "height": "17 mm - 9.3 mm",
+    "center": [
+     "176.0 mm + 0 mm",
+     "-(81.0 mm + 0 mm)",
+     "z_disp - pcb_t - (9.3 mm + 17 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J25"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J20",
+    "length": "20.4 mm",
+    "width": "8.0 mm",
+    "height": "17 mm - 9.3 mm",
+    "center": [
+     "154.3 mm + 0 mm",
+     "-(130.4 mm + 0 mm)",
+     "z_main - pcb_t - (9.3 mm + 17 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J20"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J21",
+    "length": "20.4 mm",
+    "width": "8.0 mm",
+    "height": "17 mm - 9.3 mm",
+    "center": [
+     "178.3 mm + 0 mm",
+     "-(130.4 mm + 0 mm)",
+     "z_main - pcb_t - (9.3 mm + 17 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J21"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J22",
+    "length": "8.0 mm",
+    "width": "15.4 mm",
+    "height": "17 mm - 9.3 mm",
+    "center": [
+     "137.1 mm + 0 mm",
+     "-(181.6 mm + 0 mm)",
+     "z_main - pcb_t - (9.3 mm + 17 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J22"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J10",
+    "length": "4.89 mm",
+    "width": "11.08 mm",
+    "height": "14 mm - 0.1 mm",
+    "center": [
+     "210.455 mm + 0 mm",
+     "-(217.97 mm + 0 mm)",
+     "z_main - pcb_t - (0.1 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J10"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J11",
+    "length": "4.89 mm",
+    "width": "11.08 mm",
+    "height": "14 mm - 0.1 mm",
+    "center": [
+     "177.455 mm + 0 mm",
+     "-(217.97 mm + 0 mm)",
+     "z_main - pcb_t - (0.1 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J11"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J14",
+    "length": "4.88 mm",
+    "width": "11.08 mm",
+    "height": "14 mm - 0.1 mm",
+    "center": [
+     "184.06 mm + 0 mm",
+     "-(217.97 mm + 0 mm)",
+     "z_main - pcb_t - (0.1 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J14"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J4",
+    "length": "4.89 mm",
+    "width": "11.08 mm",
+    "height": "14 mm - 0.1 mm",
+    "center": [
+     "157.665 mm + 0 mm",
+     "-(217.97 mm + 0 mm)",
+     "z_main - pcb_t - (0.1 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J5",
+    "length": "4.89 mm",
+    "width": "11.08 mm",
+    "height": "14 mm - 0.1 mm",
+    "center": [
+     "164.255 mm + 0 mm",
+     "-(217.97 mm + 0 mm)",
+     "z_main - pcb_t - (0.1 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J6",
+    "length": "4.89 mm",
+    "width": "11.08 mm",
+    "height": "14 mm - 0.1 mm",
+    "center": [
+     "170.865 mm + 0 mm",
+     "-(217.97 mm + 0 mm)",
+     "z_main - pcb_t - (0.1 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J8b",
+    "length": "4.89 mm",
+    "width": "11.08 mm",
+    "height": "14 mm - 0.1 mm",
+    "center": [
+     "197.255 mm + 0 mm",
+     "-(217.97 mm + 0 mm)",
+     "z_main - pcb_t - (0.1 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J8b"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J9",
+    "length": "4.89 mm",
+    "width": "11.08 mm",
+    "height": "14 mm - 0.1 mm",
+    "center": [
+     "203.865 mm + 0 mm",
+     "-(217.97 mm + 0 mm)",
+     "z_main - pcb_t - (0.1 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J9"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J3",
+    "length": "4.88 mm",
+    "width": "8.58 mm",
+    "height": "14 mm - 0.1 mm",
+    "center": [
+     "151.06 mm + 0 mm",
+     "-(219.22 mm + 0 mm)",
+     "z_main - pcb_t - (0.1 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J7",
+    "length": "4.9 mm",
+    "width": "8.58 mm",
+    "height": "14 mm - 0.1 mm",
+    "center": [
+     "190.66 mm + 0 mm",
+     "-(219.22 mm + 0 mm)",
+     "z_main - pcb_t - (0.1 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J7"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J44",
+    "length": "4.88 mm",
+    "width": "8.59 mm",
+    "height": "14 mm - 6.2 mm",
+    "center": [
+     "135.06 mm + 0 mm",
+     "-(195.915 mm + 0 mm)",
+     "z_main - pcb_t - (6.2 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J44"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J46",
+    "length": "4.88 mm",
+    "width": "8.59 mm",
+    "height": "14 mm - 6.2 mm",
+    "center": [
+     "135.06 mm + 0 mm",
+     "-(204.915 mm + 0 mm)",
+     "z_main - pcb_t - (6.2 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J46"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "PLUG_J26",
+    "length": "11.08 mm",
+    "width": "4.89 mm",
+    "height": "14 mm - 6.2 mm",
+    "center": [
+     "33.2 mm + 0 mm",
+     "-(199.985 mm + 0 mm)",
+     "z_thr - pcb_t - (6.2 mm + 14 mm)/2"
+    ],
+    "operation": "new",
+    "body_name": "PLUG_J26"
+   }
+  }
+ ]
+}

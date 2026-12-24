@@ -30,6 +30,8 @@ Le 2026-12-24 également, `main` passe en **v2.6** : l'écran est le modèle Wav
 - H1 à H4 passent de 3,2 à 4,3 mm (pastille de 7 mm), et deux liaisons sont décalées près de H1 ; BOM et CPL inchangés.
 - Visserie de l'écran, 4 de chaque : vis M4 × 14 à tête cylindrique de 7 mm, sans rondelle côté tête ; entretoise lisse M4 de 8 mm, 8 mm de diamètre maximum ; rondelle M4 de 0,5 mm entre l'entretoise et la carte.
 
+Puis `main` passe en **v2.7** (`main_v27_m3.py`) : 4 trous M3 non métallisés (H5 à H8, 3,2 mm), à 3 mm des bords, pour visser la carte au boîtier. Pistes, BOM et CPL inchangés. Fixation : 4 vis autotaraudeuses M3 × 8, tête de 6 mm au plus.
+
 ## À régler avant de commander
 
 1. **HT16K33A-28SSOP (C5444738), 6 par carte `disp`** : stock 0 chez JLCPCB le 2026-12-24. Le précommander (19 pièces minimum, environ 9 $ : assez pour 3 cartes montées, il en faut 30 pour 5) et attendre son arrivée avant de commander l'assemblage de `disp`. Remplaçant : **VK16K33AA (Vinka), SSOP-28 150 mil**, sans stock chez JLCPCB non plus, donc à acheter ailleurs et à souder à la main (brochage 28 broches identique d'après la fiche VK16K33 ; vérifier celle du VK16K33AA). Les versions 20 et 24 broches ne conviennent pas : il faut 15 lignes de segments.

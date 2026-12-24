@@ -1,0 +1,2110 @@
+{
+ "results": [
+  {
+   "angle_tolerance_deg": 0.001,
+   "groups": [
+    {
+     "depth": 6.0,
+     "diameter": 4.0,
+     "holes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      13,
+      14,
+      17,
+      22,
+      23,
+      24,
+      26,
+      27,
+      29
+     ],
+     "quantity": 16,
+     "through": false
+    },
+    {
+     "depth": 1.6,
+     "diameter": 2.4,
+     "holes": [
+      6,
+      7,
+      11,
+      12
+     ],
+     "quantity": 4,
+     "through": true
+    },
+    {
+     "depth": 1.6,
+     "diameter": 41.0,
+     "holes": [
+      9
+     ],
+     "quantity": 1,
+     "through": true
+    },
+    {
+     "depth": 4.0,
+     "diameter": 2.5,
+     "holes": [
+      10
+     ],
+     "quantity": 1,
+     "through": false
+    },
+    {
+     "depth": 8.0,
+     "diameter": 2.5,
+     "holes": [
+      15,
+      16,
+      20,
+      21
+     ],
+     "quantity": 4,
+     "through": false
+    },
+    {
+     "depth": 10.0,
+     "diameter": 2.5,
+     "holes": [
+      18,
+      19,
+      30,
+      31
+     ],
+     "quantity": 4,
+     "through": false
+    },
+    {
+     "countersink": {
+      "angle_deg": 90.0,
+      "diameter": 152.0
+     },
+     "depth": 4.0,
+     "diameter": 103.0,
+     "holes": [
+      25
+     ],
+     "quantity": 1,
+     "through": true
+    },
+    {
+     "depth": 5.0,
+     "diameter": 4.0,
+     "holes": [
+      28,
+      35
+     ],
+     "quantity": 2,
+     "through": false
+    },
+    {
+     "depth": 4.0,
+     "diameter": 1.9,
+     "holes": [
+      32,
+      33,
+      34,
+      36,
+      37,
+      38,
+      39,
+      40
+     ],
+     "quantity": 8,
+     "through": false
+    }
+   ],
+   "holes": [
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      19.0,
+      -236.1,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      19.0,
+      -128.0,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      19.0,
+      -20.5,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      23.2,
+      -201.5,
+      -12.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      23.2,
+      -160.0,
+      -12.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      23.2,
+      -118.5,
+      -12.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      50.75,
+      -174.7,
+      0.0
+     ],
+     "depth": 1.6,
+     "diameter": 2.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      50.75,
+      -142.2,
+      0.0
+     ],
+     "depth": 1.6,
+     "diameter": 2.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      66.0,
+      -102.0,
+      -12.1
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      67.0,
+      -158.45,
+      0.0
+     ],
+     "depth": 1.6,
+     "diameter": 41.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      75.0,
+      -26.92,
+      -5.0
+     ],
+     "depth": 4.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      83.25,
+      -174.7,
+      0.0
+     ],
+     "depth": 1.6,
+     "diameter": 2.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      83.25,
+      -142.2,
+      0.0
+     ],
+     "depth": 1.6,
+     "diameter": 2.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      100.0,
+      -236.1,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      100.0,
+      -20.5,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      126.0,
+      -38.5,
+      -43.0
+     ],
+     "depth": 8.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      126.0,
+      -21.5,
+      -43.0
+     ],
+     "depth": 8.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      128.0,
+      -82.0,
+      -12.1
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      134.36,
+      -223.17,
+      -20.8
+     ],
+     "depth": 10.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      134.36,
+      -129.17,
+      -20.8
+     ],
+     "depth": 10.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      168.0,
+      -38.5,
+      -43.0
+     ],
+     "depth": 8.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      168.0,
+      -21.5,
+      -43.0
+     ],
+     "depth": 8.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      178.7,
+      -102.0,
+      -12.1
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      180.0,
+      -236.1,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      180.0,
+      -20.5,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      181.36,
+      -176.17,
+      0.0
+     ],
+     "countersink": {
+      "angle_deg": 90.0,
+      "diameter": 152.0
+     },
+     "depth": 4.0,
+     "diameter": 103.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      200.0,
+      -236.1,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      200.0,
+      -20.5,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "body": "FrontL",
+     "center": [
+      220.3,
+      -23.0,
+      -30.0
+     ],
+     "depth": 5.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      224.0,
+      -82.0,
+      -12.1
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      228.36,
+      -223.17,
+      -20.8
+     ],
+     "depth": 10.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontL",
+     "center": [
+      228.36,
+      -129.17,
+      -20.8
+     ],
+     "depth": 10.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontL",
+     "center": [
+      229.1368,
+      -16.1,
+      -45.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontL",
+     "center": [
+      229.1368,
+      -16.1,
+      -16.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontL",
+     "center": [
+      229.3,
+      -83.0,
+      -2.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "body": "FrontL",
+     "center": [
+      238.0,
+      -233.6,
+      -30.0
+     ],
+     "depth": 5.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontL",
+     "center": [
+      246.92,
+      -240.5,
+      -45.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontL",
+     "center": [
+      246.92,
+      -240.5,
+      -10.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontL",
+     "center": [
+      247.0,
+      -218.0,
+      -2.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontL",
+     "center": [
+      247.0,
+      -150.0,
+      -2.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontL",
+     "center": [
+      247.0,
+      -120.0,
+      -2.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "angle_tolerance_deg": 0.001,
+   "groups": [
+    {
+     "depth": 4.0,
+     "diameter": 1.9,
+     "holes": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "quantity": 8,
+     "through": false
+    },
+    {
+     "depth": 5.0,
+     "diameter": 4.0,
+     "holes": [
+      3,
+      9
+     ],
+     "quantity": 2,
+     "through": false
+    },
+    {
+     "depth": 4.0,
+     "diameter": 22.5,
+     "holes": [
+      10
+     ],
+     "quantity": 1,
+     "through": true
+    },
+    {
+     "depth": 4.0,
+     "diameter": 2.5,
+     "holes": [
+      11,
+      20,
+      21,
+      22
+     ],
+     "quantity": 4,
+     "through": false
+    },
+    {
+     "depth": 1.6,
+     "diameter": 2.4,
+     "holes": [
+      12,
+      13,
+      18,
+      19
+     ],
+     "quantity": 4,
+     "through": true
+    },
+    {
+     "depth": 6.0,
+     "diameter": 4.0,
+     "holes": [
+      14,
+      15,
+      17,
+      23,
+      24,
+      25
+     ],
+     "quantity": 6,
+     "through": false
+    },
+    {
+     "depth": 1.6,
+     "diameter": 41.0,
+     "holes": [
+      16
+     ],
+     "quantity": 1,
+     "through": true
+    }
+   ],
+   "holes": [
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontR",
+     "center": [
+      229.3,
+      -83.0,
+      -2.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontR",
+     "center": [
+      229.3,
+      -16.1,
+      -45.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontR",
+     "center": [
+      229.3,
+      -16.1,
+      -16.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "body": "FrontR",
+     "center": [
+      238.3,
+      -23.0,
+      -30.0
+     ],
+     "depth": 5.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontR",
+     "center": [
+      247.0,
+      -240.5,
+      -45.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontR",
+     "center": [
+      247.0,
+      -240.5,
+      -10.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontR",
+     "center": [
+      247.0,
+      -218.0,
+      -2.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontR",
+     "center": [
+      247.0,
+      -150.0,
+      -2.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "body": "FrontR",
+     "center": [
+      247.0,
+      -120.0,
+      -2.0
+     ],
+     "depth": 4.0,
+     "diameter": 1.9,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "body": "FrontR",
+     "center": [
+      256.0,
+      -233.6,
+      -30.0
+     ],
+     "depth": 5.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      270.5,
+      -207.0,
+      0.0
+     ],
+     "depth": 4.0,
+     "diameter": 22.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      273.5,
+      -26.92,
+      -5.0
+     ],
+     "depth": 4.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      279.55,
+      -174.7,
+      0.0
+     ],
+     "depth": 1.6,
+     "diameter": 2.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      279.55,
+      -142.2,
+      0.0
+     ],
+     "depth": 1.6,
+     "diameter": 2.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      280.0,
+      -20.5,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      291.0,
+      -102.0,
+      -12.1
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      295.8,
+      -158.45,
+      0.0
+     ],
+     "depth": 1.6,
+     "diameter": 41.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      300.0,
+      -236.1,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      312.05,
+      -174.7,
+      0.0
+     ],
+     "depth": 1.6,
+     "diameter": 2.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      312.05,
+      -142.2,
+      0.0
+     ],
+     "depth": 1.6,
+     "diameter": 2.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      327.0,
+      -233.5,
+      -5.0
+     ],
+     "depth": 4.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      361.8,
+      -233.5,
+      -5.0
+     ],
+     "depth": 4.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      362.8,
+      -114.8,
+      -5.0
+     ],
+     "depth": 4.0,
+     "diameter": 2.5,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      364.5,
+      -223.6,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      364.5,
+      -128.0,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "FrontR",
+     "center": [
+      364.5,
+      -20.5,
+      -53.0
+     ],
+     "depth": 6.0,
+     "diameter": 4.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "through": false
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "angle_tolerance_deg": 0.001,
+   "groups": [
+    {
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "holes": [
+      0,
+      1,
+      2,
+      5,
+      6,
+      8,
+      9
+     ],
+     "quantity": 7,
+     "through": true
+    },
+    {
+     "depth": 1.0,
+     "diameter": 12.0,
+     "holes": [
+      3,
+      4
+     ],
+     "quantity": 2,
+     "through": false
+    },
+    {
+     "depth": 3.5,
+     "diameter": 10.4,
+     "holes": [
+      7
+     ],
+     "quantity": 1,
+     "through": false
+    }
+   ],
+   "holes": [
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackL",
+     "center": [
+      19.0,
+      -236.1,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 211,
+      "name": "BackScrew2"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackL",
+     "center": [
+      19.0,
+      -128.0,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 233,
+      "name": "BackScrew13"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackL",
+     "center": [
+      19.0,
+      -20.5,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 209,
+      "name": "BackScrew1"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackL",
+     "center": [
+      32.5,
+      -222.6,
+      -56.0
+     ],
+     "depth": 1.0,
+     "diameter": 12.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 432,
+      "name": "Foot2"
+     },
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackL",
+     "center": [
+      32.5,
+      -34.0,
+      -56.0
+     ],
+     "depth": 1.0,
+     "diameter": 12.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 431,
+      "name": "Foot1"
+     },
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackL",
+     "center": [
+      100.0,
+      -236.1,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 225,
+      "name": "BackScrew9"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackL",
+     "center": [
+      100.0,
+      -20.5,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 217,
+      "name": "BackScrew5"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "body": "BackL",
+     "center": [
+      110.0,
+      -205.0,
+      -50.0
+     ],
+     "depth": 3.5,
+     "diameter": 10.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 238,
+      "name": "MotorSeat"
+     },
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackL",
+     "center": [
+      180.0,
+      -236.1,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 227,
+      "name": "BackScrew10"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackL",
+     "center": [
+      180.0,
+      -20.5,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 219,
+      "name": "BackScrew6"
+     },
+     "through": true
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "angle_tolerance_deg": 0.001,
+   "groups": [
+    {
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "holes": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+     ],
+     "quantity": 7,
+     "through": true
+    },
+    {
+     "depth": 1.0,
+     "diameter": 12.0,
+     "holes": [
+      4,
+      5
+     ],
+     "quantity": 2,
+     "through": false
+    }
+   ],
+   "holes": [
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackR",
+     "center": [
+      200.0,
+      -236.1,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 229,
+      "name": "BackScrew11"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackR",
+     "center": [
+      200.0,
+      -20.5,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 221,
+      "name": "BackScrew7"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackR",
+     "center": [
+      280.0,
+      -20.5,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 223,
+      "name": "BackScrew8"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackR",
+     "center": [
+      300.0,
+      -236.1,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 231,
+      "name": "BackScrew12"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackR",
+     "center": [
+      351.0,
+      -222.6,
+      -56.0
+     ],
+     "depth": 1.0,
+     "diameter": 12.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 434,
+      "name": "Foot4"
+     },
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackR",
+     "center": [
+      351.0,
+      -34.0,
+      -56.0
+     ],
+     "depth": 1.0,
+     "diameter": 12.0,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 433,
+      "name": "Foot3"
+     },
+     "through": false
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackR",
+     "center": [
+      364.5,
+      -223.6,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 215,
+      "name": "BackScrew4"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackR",
+     "center": [
+      364.5,
+      -128.0,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 235,
+      "name": "BackScrew14"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "body": "BackR",
+     "center": [
+      364.5,
+      -20.5,
+      -56.0
+     ],
+     "counterbore": {
+      "depth": 1.8,
+      "diameter": 6.5
+     },
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 213,
+      "name": "BackScrew3"
+     },
+     "through": true
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "angle_tolerance_deg": 0.001,
+   "groups": [
+    {
+     "depth": 3.0,
+     "diameter": 3.4,
+     "holes": [
+      0,
+      1
+     ],
+     "quantity": 2,
+     "through": true
+    }
+   ],
+   "holes": [
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "body": "Splice_Top",
+     "center": [
+      220.3,
+      -23.0,
+      -30.0
+     ],
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 388,
+      "name": "SpT1"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "body": "Splice_Top",
+     "center": [
+      238.3,
+      -23.0,
+      -30.0
+     ],
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 390,
+      "name": "SpT2"
+     },
+     "through": true
+    }
+   ],
+   "unchecked": []
+  },
+  {
+   "angle_tolerance_deg": 0.001,
+   "groups": [
+    {
+     "depth": 3.0,
+     "diameter": 3.4,
+     "holes": [
+      0,
+      1
+     ],
+     "quantity": 2,
+     "through": true
+    }
+   ],
+   "holes": [
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "body": "Splice_Bottom",
+     "center": [
+      238.0,
+      -230.6,
+      -30.0
+     ],
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 392,
+      "name": "SpB1"
+     },
+     "through": true
+    },
+    {
+     "axis": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "body": "Splice_Bottom",
+     "center": [
+      256.0,
+      -230.6,
+      -30.0
+     ],
+     "depth": 3.0,
+     "diameter": 3.4,
+     "normal_deviation_deg": 0.0,
+     "off_normal": false,
+     "source_feature": {
+      "id": 394,
+      "name": "SpB2"
+     },
+     "through": true
+    }
+   ],
+   "unchecked": []
+  }
+ ]
+}
