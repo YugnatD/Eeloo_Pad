@@ -28,15 +28,17 @@ Le 2026-12-24 (`main` v2.5, `top` v2.3, les autres v2.1), sans changement de cui
 ## À régler avant de commander
 
 1. **HT16K33A-28SSOP (C5444738), 6 par carte `disp`** : stock 0 chez JLCPCB le 2026-12-24. Le précommander (19 pièces minimum, environ 9 $) et attendre son arrivée avant de commander l'assemblage de `disp`. Remplaçant : **VK16K33AA (Vinka), SSOP-28 150 mil**, sans stock chez JLCPCB non plus, donc à acheter ailleurs et à souder à la main (brochage 28 broches identique d'après la fiche VK16K33 ; vérifier celle du VK16K33AA). Les versions 20 et 24 broches ne conviennent pas : il faut 15 lignes de segments.
-2. **AP63203WU-7 (C780769), 1 par carte `main`** : stock 0 chez JLCPCB le 2026-12-24, pas d'équivalent au même brochage trouvé. Le précommander en même temps que le HT16K33A, avant de commander l'assemblage de `main`.
+2. **AP63203WU-7 (C780769), 1 par carte `main`** : stock 0 chez JLCPCB le 2026-12-24, pas d'équivalent au même brochage trouvé. Le précommander (7 pièces minimum, environ 10 $) en même temps que le HT16K33A, avant de commander l'assemblage de `main`.
 3. **`top` et `key`** : composants sur les deux faces et moins de 70 mm de large. JLCPCB demandera probablement des bords détachables ; à confirmer au devis.
 4. **Orientations** : contrôler chaque ligne des tableaux ci-dessous dans l'aperçu de placement JLCPCB, avant de payer.
 
 ## Contrôle des orientations
 
-« Corrigé » : la correction de rotation est la même dans deux tables publiques. « À vérifier » : pas de correction fiable connue, l'angle KiCad est envoyé tel quel (converti pour la face arrière). Une pièce mal tournée dans l'aperçu se corrige directement là, puis se reporte dans `ROT` de `tools/kicad_v2/make_fab.py`.
+« Corrigé » : la correction de rotation est la même dans deux tables publiques (elles se sont trompées pour C121 et U7 : contrôler aussi ces lignes). « À vérifier » : pas de correction fiable connue, l'angle KiCad est envoyé tel quel (converti pour la face arrière). Une pièce mal tournée dans l'aperçu se corrige directement là, puis se reporte dans `ROT` de `tools/kicad_v2/make_fab.py`.
 
 « Vérifié » : contrôlé dans l'aperçu de placement JLCPCB, avec le CPL de ce dossier. Pour `io`, deux corrections ont été nécessaires : U13 tournée d'un quart de tour (`ROT_LCSC`), et J27 déplacée de 1,26 mm, car JLCPCB la place par le centre de ses pastilles (`CENTRE`). Attention, JLCPCB **décoche J27** à chaque chargement de la BOM (pièce avec supplément) : la recocher avant de continuer.
+
+Pour `main`, dix pièces ont été corrigées (`ROT_LCSC`) : C121, IC4, IC5, IC6, IC7, Q1, U7, U8, U9 et U11. Sans cela, C121 aurait été montée à l'envers. U7 n'est pas en stock et n'apparaît donc pas dans l'aperçu : sa correction vient de l'empreinte montrée sur sa fiche (jlcpcb.com/partdetail/C780769, onglet « PCB Footprint/Symbol »), qui donne l'angle zéro de JLCPCB. La même lecture redonne bien les corrections de C7519 et C7484, vues justes dans l'aperçu.
 
 La position de la broche 1 est donnée en regardant la face concernée, carte dans le sens de l'image. Pour les diodes, la broche 1 est la cathode (le trait).
 
@@ -49,23 +51,23 @@ La position de la broche 1 est donnée en regardant la face concernée, carte da
 
 | Repères | Pièce | LCSC | Face | Broche 1 | Rotation CPL | État |
 |---|---|---|---|---|---|---|
-| C121 | 100uF 35V | C2836437 | arrière | droite | 0 | corrigé |
-| D7 | SS34 | C8678 | avant | droite | 180 | **à vérifier** |
-| D10 | ESD5Z6.0 | C82323 | avant | haut | 270 | **à vérifier** |
-| D11 | SS34 | C8678 | avant | haut | 270 | **à vérifier** |
-| D13 | SS54 | C18199181 | avant | gauche | 0 | **à vérifier** |
-| IC4 | ADS7830IPWR | C161747 | avant | bas gauche | 90 | **à vérifier** |
-| IC5 | W25Q16JVUXIQ_TR | C2843335 | avant | haut droite | 270 | **à vérifier** |
-| IC6 | TCA9617ADGKR | C400707 | avant | haut gauche | 0 | **à vérifier** |
-| IC7 | SN74AHCT1G125DBVR | C7484 | avant | haut gauche | 0 | **à vérifier** |
-| J13 | SC0914_13_ | C2040 | avant | haut gauche | 0 | **à vérifier** |
-| LED8 | SK6812MINI-HS | C2922787 | arrière | GND : haut gauche (voir note LED) | 180 | **à vérifier** |
-| Q1 | AO3400A | C20917 | avant | bas gauche | 90 | **à vérifier** |
-| U7 | AP63203WU | C780769 | avant | bas droite | 0 | corrigé |
-| U8 | CH334F | C5187527 | avant | haut gauche | 0 | **à vérifier** |
-| U9 | USBLC6-2SC6 | C7519 | arrière | haut droite | 270 | **à vérifier** |
-| U11 | USBLC6-2SC6 | C7519 | avant | haut gauche | 0 | **à vérifier** |
-| U12 | LMR33630ADDA | C841384 | avant | haut gauche | 0 | **à vérifier** |
+| C121 | 100uF 35V | C2836437 | arrière | droite | 180 | **vérifié** le 2026-12-24 |
+| D7 | SS34 | C8678 | avant | droite | 180 | **vérifié** le 2026-12-24 |
+| D10 | ESD5Z6.0 | C82323 | avant | haut | 270 | **vérifié** le 2026-12-24 |
+| D11 | SS34 | C8678 | avant | haut | 270 | **vérifié** le 2026-12-24 |
+| D13 | SS54 | C18199181 | avant | gauche | 0 | **vérifié** le 2026-12-24 |
+| IC4 | ADS7830IPWR | C161747 | avant | bas gauche | 0 | **vérifié** le 2026-12-24 |
+| IC5 | W25Q16JVUXIQ_TR | C2843335 | avant | haut droite | 180 | **vérifié** le 2026-12-24 |
+| IC6 | TCA9617ADGKR | C400707 | avant | haut gauche | 270 | **vérifié** le 2026-12-24 |
+| IC7 | SN74AHCT1G125DBVR | C7484 | avant | haut gauche | 180 | **vérifié** le 2026-12-24 |
+| J13 | SC0914_13_ | C2040 | avant | haut gauche | 0 | **vérifié** le 2026-12-24 |
+| LED8 | SK6812MINI-HS | C2922787 | arrière | GND : haut gauche (voir note LED) | 180 | **vérifié** le 2026-12-24 |
+| Q1 | AO3400A | C20917 | avant | bas gauche | 270 | **vérifié** le 2026-12-24 |
+| U7 | AP63203WU | C780769 | avant | bas droite | 90 | corrigé d'après la fiche JLCPCB, **à confirmer** dans l'aperçu (stock 0) |
+| U8 | CH334F | C5187527 | avant | haut gauche | 270 | **vérifié** le 2026-12-24 |
+| U9 | USBLC6-2SC6 | C7519 | arrière | haut droite | 180 | **vérifié** le 2026-12-24 |
+| U11 | USBLC6-2SC6 | C7519 | avant | haut gauche | 270 | **vérifié** le 2026-12-24 |
+| U12 | LMR33630ADDA | C841384 | avant | haut gauche | 0 | **vérifié** le 2026-12-24 |
 
 ### top
 

@@ -16,8 +16,10 @@ run('drill', '-o', G + '/', '--format', 'excellon', '--excellon-units', 'mm', '-
 with zipfile.ZipFile(f'{OUT}/{N}_gerbers.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(glob.glob(G + '/*')):
         if not f.endswith('.gbrjob'): z.write(f, os.path.basename(f))
-ROT = [(r'^TSOT-23-6', 180), (r'^CP_Elec', 180), (r'^TSSOP-24', 270)]           # two public tables agree
-ROT_LCSC = {'C7519': 270}                                                      # seen in the JLCPCB placement preview
+ROT = [(r'^TSSOP-24', 270)]                                                    # two public tables agree (they were wrong for TSOT-23-6 and CP_Elec)
+ROT_LCSC = {'C7519': 270, 'C161747': 270, 'C2843335': 270, 'C400707': 270, 'C5187527': 270, 'C7484': 180, 'C20917': 180,
+            'C2836437': 0,                                                     # seen in the JLCPCB placement preview, wins over ROT
+            'C780769': 270}                                                    # out of stock: read on its jlcpcb.com/partdetail footprint (= JLCPCB zero angle)
 CENTRE = re.compile(r'^USB_C')                                                 # JLCPCB origin = centre of all the pads, not the KiCad one
 POL = re.compile(r'^(TSOT|SOT|CP_|TSSOP|SOP|SON|QFN|SC0914|Texas|LED_|D_SM|D_SOD|USB_C)')
 NOPOL = {'D12', 'D_SMBJ'}                                                      # SMBJ20CA is bidirectional
