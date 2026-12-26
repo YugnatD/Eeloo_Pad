@@ -4,7 +4,7 @@ Générés le 2026-12-24 (`thr`, `io`) et le 2026-12-26 (`main`, `top`, `key`, `
 
 | Carte | Rôle | Taille (mm) | Faces à assembler | Pièces CMS | Pièces à souder à la main |
 |---|---|---|---|---|---|
-| `main` | carte mère | 100 × 100 | 2 | 130 | 18 |
+| `main` | carte mère | 100 × 100 | 2 | 131 | 18 |
 | `top` | touches du haut | 300 × 55 | 2 | 59 | 19 |
 | `key` | pavé de touches | 44 × 127 | 2 | 40 | 12 |
 | `disp` | afficheurs | 232 × 63 | 1 (arrière) | 48 | 13 |
@@ -15,6 +15,7 @@ Toutes les cartes : 2 couches, 1,6 mm. Pour chaque carte :
 
 - `<carte>_gerbers.zip` : à déposer sur la page de commande ;
 - `<carte>_BOM.csv` et `<carte>_CPL.csv` : assemblage des CMS uniquement ;
+- `main_AP63200_BOM.csv` et `main_AP63200_CPL.csv` : à utiliser **ensemble** à la place des deux fichiers normaux de `main` si l'AP63203 manque (voir « Seconde source de U7 ») ;
 - `<carte>_soudure_main.csv` : pièces traversantes, non assemblées par JLCPCB (connecteurs, afficheurs, touches, slider, jack) ;
 - `<carte>_pin1_F.png` / `_B.png` : position de la broche 1, en rouge. La face arrière est vue de dessous.
 
@@ -37,10 +38,30 @@ Le 2026-12-26 : `main` **v2.8**, `top` **v2.4**, `key` **v2.2**, `disp` **v2.2**
 - Les angles droits des pistes sont coupés à 45° (`chamfer_corners.py`, contrôle : `check_corners.py`).
 - `main`, après un audit du routage (`main_v28_vias.py`) : masse du RP2040 et du convertisseur U7 reliée par plusieurs vias, 5 V de l'écran, des afficheurs et du moteur sur 3 vias au lieu d'un, et grille de vias de masse tous les 5 mm comme sur les autres cartes (`gnd_stitch.py`). Contrôle des trous sur les pastilles : `check_via_in_pad.py`.
 
+Puis `main` passe en **v2.9** (`main_v29_ap63200.py`) : seconde source pour le régulateur 3,3 V (U7). Trois emplacements ajoutés (R154, R155, C131) ; C59, C60, C62 et C63 légèrement décalés. Gerbers, BOM et CPL changent.
+
+### Seconde source de U7 (`main`)
+
+L'AP63203 et l'AP63200 ont le même brochage. Le premier est fixé à 3,3 V, le second se règle par deux résistances. Les gerbers sont les mêmes ; on choisit au moment de la commande :
+
+| | AP63203 (par défaut) | AP63200 (secours) |
+|---|---|---|
+| Fichiers | `main_BOM.csv` + `main_CPL.csv` | `main_AP63200_BOM.csv` + `main_AP63200_CPL.csv` |
+| U7 | AP63203WU-7 (C780769) | AP63200WU-7 (C2071868) |
+| L1 | 3,6 µH (C142483) | 6,8 µH (C83425), même empreinte, environ 1 A en continu |
+| R154 | 0 Ω (C21189) | 75 kΩ (C23242) |
+| R155 | non montée | 24 kΩ (C23352) |
+| C131 | non monté | 220 pF (C1603) |
+
+- **Ne pas mélanger les fichiers** : JLCPCB ne définit pas l'angle zéro de la même façon pour les deux puces (rotation CPL 90 pour l'AP63203, 0 pour l'AP63200).
+- **Ne jamais monter un AP63200 avec R154 = 0 Ω** : il sortirait 0,8 V au lieu de 3,3 V.
+- Le montage AP63200 suit la fiche du fabricant (DS41326, tableau 1), mais n'a pas encore été essayé.
+- Fichiers de secours : `python3 tools/kicad_v2/main_ap63200_fab.py kicad_v2 kicad_v2/fab`.
+
 ## À régler avant de commander
 
 1. **HT16K33A-28SSOP (C5444738), 6 par carte `disp`** : stock 0 chez JLCPCB le 2026-12-24. Le précommander (19 pièces minimum, environ 9 $ : assez pour 3 cartes montées, il en faut 30 pour 5) et attendre son arrivée avant de commander l'assemblage de `disp`. Remplaçant : **VK16K33AA (Vinka), SSOP-28 150 mil**, sans stock chez JLCPCB non plus, donc à acheter ailleurs et à souder à la main (brochage 28 broches identique d'après la fiche VK16K33 ; vérifier celle du VK16K33AA). Les versions 20 et 24 broches ne conviennent pas : il faut 15 lignes de segments.
-2. **AP63203WU-7 (C780769), 1 par carte `main`** : stock 0 chez JLCPCB le 2026-12-24, pas d'équivalent au même brochage trouvé. Le précommander (7 pièces minimum, environ 10 $) en même temps que le HT16K33A, avant de commander l'assemblage de `main`.
+2. **AP63203WU-7 (C780769), 1 par carte `main`** : de retour en stock chez JLCPCB le 2026-12-26 (852 commandables), après une rupture le 24. Vérifier le stock au moment du devis ; s'il manque, utiliser les fichiers AP63200.
 3. **`top` et `key`** : composants sur les deux faces et moins de 70 mm de large. JLCPCB ajoute lui-même des bords détachables (vu au devis le 2026-12-24 : `top` passe à 299,5 × 70,5 mm et `key` à 71,35 × 127,05 mm). Ils se cassent à la main, ou l'option « Depaneling » les retire.
 4. **Quantités** : 5 circuits imprimés au minimum, mais « PCBA Qty » permet de n'en faire monter que 2. `disp` (une seule face) passe en assemblage Economic ; `main`, `top` et `key` (deux faces) demandent l'assemblage Standard.
 5. **Orientations** : contrôler chaque ligne des tableaux ci-dessous dans l'aperçu de placement JLCPCB, avant de payer.
@@ -51,11 +72,11 @@ Le 2026-12-26 : `main` **v2.8**, `top` **v2.4**, `key` **v2.2**, `disp` **v2.2**
 
 « Vérifié » : contrôlé dans l'aperçu de placement JLCPCB, avec le CPL de ce dossier. Pour `io`, deux corrections ont été nécessaires : U13 tournée d'un quart de tour (`ROT_LCSC`), et J27 déplacée de 1,26 mm, car JLCPCB la place par le centre de ses pastilles (`CENTRE`). Attention, JLCPCB **décoche J27** à chaque chargement de la BOM (pièce avec supplément) : la recocher avant de continuer.
 
-Pour `main`, dix pièces ont été corrigées (`ROT_LCSC`) : C121, IC4, IC5, IC6, IC7, Q1, U7, U8, U9 et U11. Sans cela, C121 aurait été montée à l'envers. U7 n'est pas en stock et n'apparaît donc pas dans l'aperçu : sa correction vient de l'empreinte montrée sur sa fiche (jlcpcb.com/partdetail/C780769, onglet « PCB Footprint/Symbol »), qui donne l'angle zéro de JLCPCB. La même lecture redonne bien les corrections de C7519 et C7484, vues justes dans l'aperçu.
+Pour `main`, dix pièces ont été corrigées (`ROT_LCSC`) : C121, IC4, IC5, IC6, IC7, Q1, U7, U8, U9 et U11. Sans cela, C121 aurait été montée à l'envers. U7 n'était pas en stock le 24 et n'apparaissait donc pas dans l'aperçu : sa correction vient de l'empreinte montrée sur sa fiche (jlcpcb.com/partdetail/C780769, onglet « PCB Footprint/Symbol »), qui donne l'angle zéro de JLCPCB. La même lecture redonne bien les corrections de C7519 et C7484, vues justes dans l'aperçu. Pour l'AP63200 (C2071868), la fiche montre un angle zéro différent : correction de 180 au lieu de 270.
 
 Pour `top` et `key`, les LED SK6812MINI-EA (C5378731) ont été tournées d'un demi-tour (`ROT_LCSC`). Sans cela, le 5 V et la masse étaient inversés sur les 24 LED.
 
-Pour `disp`, les six HT16K33A ont été tournés d'un quart de tour, d'après leur fiche (jlcpcb.com/partdetail/C5444738), comme pour U7 : ils ne sont pas en stock non plus.
+Pour `disp`, les six HT16K33A ont été tournés d'un quart de tour, d'après leur fiche (jlcpcb.com/partdetail/C5444738), comme pour U7 : ils ne sont pas en stock.
 
 La position de la broche 1 est donnée en regardant la face concernée, carte dans le sens de l'image. Pour les diodes, la broche 1 est la cathode (le trait).
 
@@ -80,7 +101,8 @@ La position de la broche 1 est donnée en regardant la face concernée, carte da
 | J13 | SC0914_13_ | C2040 | avant | haut gauche | 0 | **vérifié** le 2026-12-24 |
 | LED8 | SK6812MINI-HS | C2922787 | arrière | GND : haut gauche (voir note LED) | 180 | **vérifié** le 2026-12-24 |
 | Q1 | AO3400A | C20917 | avant | bas gauche | 270 | **vérifié** le 2026-12-24 |
-| U7 | AP63203WU | C780769 | avant | bas droite | 90 | corrigé d'après la fiche JLCPCB, **à confirmer** dans l'aperçu (stock 0) |
+| U7 | AP63203WU | C780769 | avant | bas droite | 90 | corrigé d'après la fiche JLCPCB, **à confirmer** dans l'aperçu |
+| U7 (secours) | AP63200WU | C2071868 | avant | bas droite | 0 | corrigé d'après la fiche JLCPCB, **à confirmer** dans l'aperçu |
 | U8 | CH334F | C5187527 | avant | haut gauche | 270 | **vérifié** le 2026-12-24 |
 | U9 | USBLC6-2SC6 | C7519 | arrière | haut droite | 180 | **vérifié** le 2026-12-24 |
 | U11 | USBLC6-2SC6 | C7519 | avant | haut gauche | 270 | **vérifié** le 2026-12-24 |
