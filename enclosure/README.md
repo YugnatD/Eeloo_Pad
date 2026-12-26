@@ -1,4 +1,14 @@
-# Eeloo Pad v2 – boîtier, révision v6 (SolidCraft)
+# Eeloo Pad v2 – boîtier, révision v7 (SolidCraft)
+
+## Révision v7 (2026-12-26) : touches GEAR, BRAKE et LIGHT
+
+Seules `FrontL` et la carte `top` (v2.5) changent. Les révisions v6 et v5, juste en dessous, sont toujours valables.
+
+* `top` v2.5 a une LED sous GEAR, BRAKE et LIGHT. Ces trois touches ont reculé de 1.22 mm vers la gauche : BRAKE et LIGHT sont alignées avec la rangée du haut.
+* Leurs trous (14 × 14) et leurs lamages (15.6 × 15.6) suivent : centres à x = 67.361 (GEAR), 86.411 (BRAKE) et 105.461 (LIGHT), y = 60.808.
+* **Ne pas utiliser une façade v6 avec `top` v2.5** : les trois switchs ne tomberaient pas en face des trous.
+* Nouveau contrôle `tools/check_top_front.py` : hauteur libre au-dessus des composants de la face avant de TOP et KEY.
+* Commandes : `tools/gen_v7.py` → `build/v7_changes.json`. Version précédente : `backup/v6/`.
 
 ## Révision v6 (2026-12-24) : carte mère vissée par ses propres trous
 

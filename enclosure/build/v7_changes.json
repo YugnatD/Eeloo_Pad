@@ -1,0 +1,228 @@
+{
+ "commands": [
+  {
+   "command": "component.delete",
+   "params": {
+    "component": "TOP"
+   }
+  },
+  {
+   "command": "file.insert_step",
+   "params": {
+    "path": "/home/tanguy/Desktop/Eeloo_Pad/enclosure/boards/top.step",
+    "flatten": true,
+    "name": "TOP",
+    "link": false,
+    "matrix": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     "z_top - pcb_t"
+    ]
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 103,
+    "set": {
+     "corner": [
+      105.4608,
+      -60.808,
+      "-(T + 1 mm + Tclip)/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 132,
+    "set": {
+     "corner": [
+      105.4608,
+      -60.808,
+      "-T/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 260,
+    "set": {
+     "corner": [
+      105.4608,
+      -60.808,
+      3.3
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 261,
+    "set": {
+     "corner": [
+      105.4608,
+      -60.808,
+      "-mx_pcb/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 262,
+    "set": {
+     "corner": [
+      105.4608,
+      -60.808,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 104,
+    "set": {
+     "corner": [
+      67.3608,
+      -60.808,
+      "-(T + 1 mm + Tclip)/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 133,
+    "set": {
+     "corner": [
+      67.3608,
+      -60.808,
+      "-T/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 263,
+    "set": {
+     "corner": [
+      67.3608,
+      -60.808,
+      3.3
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 264,
+    "set": {
+     "corner": [
+      67.3608,
+      -60.808,
+      "-mx_pcb/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 265,
+    "set": {
+     "corner": [
+      67.3608,
+      -60.808,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 105,
+    "set": {
+     "corner": [
+      86.4108,
+      -60.808,
+      "-(T + 1 mm + Tclip)/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 134,
+    "set": {
+     "corner": [
+      86.4108,
+      -60.808,
+      "-T/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 266,
+    "set": {
+     "corner": [
+      86.4108,
+      -60.808,
+      3.3
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 267,
+    "set": {
+     "corner": [
+      86.4108,
+      -60.808,
+      "-mx_pcb/2"
+     ]
+    }
+   }
+  },
+  {
+   "command": "timeline.edit",
+   "params": {
+    "feature": 268,
+    "set": {
+     "corner": [
+      86.4108,
+      -60.808,
+      11.0
+     ]
+    }
+   }
+  }
+ ]
+}
