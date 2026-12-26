@@ -40,6 +40,11 @@ Le 2026-12-26 : `main` **v2.8**, `top` **v2.4**, `key` **v2.2**, `disp` **v2.2**
 
 Puis `main` passe en **v2.9** (`main_v29_ap63200.py`) : seconde source pour le régulateur 3,3 V (U7). Trois emplacements ajoutés (R154, R155, C131) ; C59, C60, C62 et C63 légèrement décalés. Gerbers, BOM et CPL changent.
 
+Puis `top` passe en **v2.5** (`top_v25_leds.py`) : une LED sous chacune des touches `GEAR` (LED38), `BRAKE` (LED39) et `LIGHT` (LED40), avec un condensateur de 100 nF chacune (C154, C155, C156). Gerbers, BOM et CPL changent.
+
+- Les trois touches reculent de 1,22 mm vers la gauche : `BRAKE` et `LIGHT` sont alignées avec `CTRL0` et `CTRL1`. Les trois trous de la façade du boîtier doivent suivre.
+- Ordre de la chaîne : 16 LED sur `top` (RCS, SAS, AG10 … AG1, CIBLE/ORB, GEAR, BRAKE, LIGHT), puis les 11 de `key`, puis LED8 sur `main`.
+
 ### Seconde source de U7 (`main`)
 
 L'AP63203 et l'AP63200 ont le même brochage. Le premier est fixé à 3,3 V, le second se règle par deux résistances. Les gerbers sont les mêmes ; on choisit au moment de la commande :
@@ -74,7 +79,7 @@ L'AP63203 et l'AP63200 ont le même brochage. Le premier est fixé à 3,3 V, le 
 
 Pour `main`, dix pièces ont été corrigées (`ROT_LCSC`) : C121, IC4, IC5, IC6, IC7, Q1, U7, U8, U9 et U11. Sans cela, C121 aurait été montée à l'envers. U7 n'était pas en stock le 24 et n'apparaissait donc pas dans l'aperçu : sa correction vient de l'empreinte montrée sur sa fiche (jlcpcb.com/partdetail/C780769, onglet « PCB Footprint/Symbol »), qui donne l'angle zéro de JLCPCB. Elle a été vue juste dans l'aperçu le 2026-12-26. La même lecture redonne bien les corrections de C7519 et C7484, vues justes dans l'aperçu. Pour l'AP63200 (C2071868), la fiche montre un angle zéro différent : correction de 180 au lieu de 270.
 
-Pour `top` et `key`, les LED SK6812MINI-EA (C5378731) ont été tournées d'un demi-tour (`ROT_LCSC`). Sans cela, le 5 V et la masse étaient inversés sur les 24 LED.
+Pour `top` et `key`, les LED SK6812MINI-EA (C5378731) ont été tournées d'un demi-tour (`ROT_LCSC`). Sans cela, le 5 V et la masse étaient inversés sur toutes ces LED. Sur `top`, LED38, LED39 et LED40 sont posées à l'envers des autres (demi-tour), donc avec une rotation CPL de 0 au lieu de 180.
 
 Pour `disp`, les six HT16K33A ont été tournés d'un quart de tour, d'après leur fiche (jlcpcb.com/partdetail/C5444738), comme pour U7 : ils ne sont pas en stock.
 
@@ -114,6 +119,7 @@ La position de la broche 1 est donnée en regardant la face concernée, carte da
 |---|---|---|---|---|---|---|
 | IC2 IC8 | PCA9535PW | C255606 | avant | bas gauche | 0 | **vérifié** le 2026-12-24 |
 | LED4 LED5 LED9 LED10 LED13 LED14 LED15 LED18 LED19 LED20 LED23 LED24 LED25 | SK6812MINI-EA | C5378731 | arrière | GND : bas gauche (voir note LED) | 180 | **vérifié** le 2026-12-24 |
+| LED38 LED39 LED40 | SK6812MINI-EA | C5378731 | arrière | GND : haut droite (voir note LED) | 0 | même correction que les autres LED, **à confirmer** dans l'aperçu |
 
 ### key
 
