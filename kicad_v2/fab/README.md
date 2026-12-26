@@ -72,7 +72,7 @@ L'AP63203 et l'AP63200 ont le même brochage. Le premier est fixé à 3,3 V, le 
 
 « Vérifié » : contrôlé dans l'aperçu de placement JLCPCB, avec le CPL de ce dossier. Pour `io`, deux corrections ont été nécessaires : U13 tournée d'un quart de tour (`ROT_LCSC`), et J27 déplacée de 1,26 mm, car JLCPCB la place par le centre de ses pastilles (`CENTRE`). Attention, JLCPCB **décoche J27** à chaque chargement de la BOM (pièce avec supplément) : la recocher avant de continuer.
 
-Pour `main`, dix pièces ont été corrigées (`ROT_LCSC`) : C121, IC4, IC5, IC6, IC7, Q1, U7, U8, U9 et U11. Sans cela, C121 aurait été montée à l'envers. U7 n'était pas en stock le 24 et n'apparaissait donc pas dans l'aperçu : sa correction vient de l'empreinte montrée sur sa fiche (jlcpcb.com/partdetail/C780769, onglet « PCB Footprint/Symbol »), qui donne l'angle zéro de JLCPCB. La même lecture redonne bien les corrections de C7519 et C7484, vues justes dans l'aperçu. Pour l'AP63200 (C2071868), la fiche montre un angle zéro différent : correction de 180 au lieu de 270.
+Pour `main`, dix pièces ont été corrigées (`ROT_LCSC`) : C121, IC4, IC5, IC6, IC7, Q1, U7, U8, U9 et U11. Sans cela, C121 aurait été montée à l'envers. U7 n'était pas en stock le 24 et n'apparaissait donc pas dans l'aperçu : sa correction vient de l'empreinte montrée sur sa fiche (jlcpcb.com/partdetail/C780769, onglet « PCB Footprint/Symbol »), qui donne l'angle zéro de JLCPCB. Elle a été vue juste dans l'aperçu le 2026-12-26. La même lecture redonne bien les corrections de C7519 et C7484, vues justes dans l'aperçu. Pour l'AP63200 (C2071868), la fiche montre un angle zéro différent : correction de 180 au lieu de 270.
 
 Pour `top` et `key`, les LED SK6812MINI-EA (C5378731) ont été tournées d'un demi-tour (`ROT_LCSC`). Sans cela, le 5 V et la masse étaient inversés sur les 24 LED.
 
@@ -101,7 +101,7 @@ La position de la broche 1 est donnée en regardant la face concernée, carte da
 | J13 | SC0914_13_ | C2040 | avant | haut gauche | 0 | **vérifié** le 2026-12-24 |
 | LED8 | SK6812MINI-HS | C2922787 | arrière | GND : haut gauche (voir note LED) | 180 | **vérifié** le 2026-12-24 |
 | Q1 | AO3400A | C20917 | avant | bas gauche | 270 | **vérifié** le 2026-12-24 |
-| U7 | AP63203WU | C780769 | avant | bas droite | 90 | corrigé d'après la fiche JLCPCB, **à confirmer** dans l'aperçu |
+| U7 | AP63203WU | C780769 | avant | bas droite | 90 | **vérifié** le 2026-12-26 |
 | U7 (secours) | AP63200WU | C2071868 | avant | bas droite | 0 | corrigé d'après la fiche JLCPCB, **à confirmer** dans l'aperçu |
 | U8 | CH334F | C5187527 | avant | haut gauche | 270 | **vérifié** le 2026-12-24 |
 | U9 | USBLC6-2SC6 | C7519 | arrière | haut droite | 180 | **vérifié** le 2026-12-24 |
