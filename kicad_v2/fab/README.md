@@ -119,7 +119,7 @@ La position de la broche 1 est donnée en regardant la face concernée, carte da
 |---|---|---|---|---|---|---|
 | IC2 IC8 | PCA9535PW | C255606 | avant | bas gauche | 0 | **vérifié** le 2026-12-24 |
 | LED4 LED5 LED9 LED10 LED13 LED14 LED15 LED18 LED19 LED20 LED23 LED24 LED25 | SK6812MINI-EA | C5378731 | arrière | GND : bas gauche (voir note LED) | 180 | **vérifié** le 2026-12-24 |
-| LED38 LED39 LED40 | SK6812MINI-EA | C5378731 | arrière | GND : haut droite (voir note LED) | 0 | même correction que les autres LED, **à confirmer** dans l'aperçu |
+| LED38 LED39 LED40 | SK6812MINI-EA | C5378731 | arrière | GND : haut droite (voir note LED) | 0 | **vérifié** le 2026-12-26 (vu sur LED39 et LED40 ; LED38 a le même angle) |
 
 ### key
 
